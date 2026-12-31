@@ -1,3 +1,10 @@
+## Gamer Place v0.99.0
+
+- Gaming-History lässt sich jetzt zusätzlich nach einem einzelnen Spiel filtern.
+- Die Spieleauswahl wird direkt aus deiner eigenen Bibliothek aufgebaut; Spiele ohne Einträge bleiben auswählbar.
+- Ein Zurücksetzen-Knopf entfernt alle aktiven Chronikfilter mit einem Schritt.
+- Datums-, Aktivitäts-, Quellen- und Textfilter bleiben kombinierbar.
+
 ## Gamer Place v0.98.0
 
 - Gaming-History kann jetzt nach einem Datumszeitraum gefiltert werden.
