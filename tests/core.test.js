@@ -748,7 +748,10 @@ test("backup validation rejects malformed Smart Sync metadata", () => {
   const validItem = { id: "scan-1", name: "shot.png", fingerprint: "shot.png:100:image/png:1", type: "image/png", size: 100, status: "pending" };
   assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: [validItem] } } }).valid, true);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: [{ ...validItem, name: " " }] } } }).valid, false);
-  assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: Array(31).fill(validItem) } } }).valid, false);
+  const overLimit = Array.from({ length: 31 }, (_, index) => ({ ...validItem, id: `scan-${index + 1}`, fingerprint: `shot-${index + 1}.png:100:image/png:1` }));
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: overLimit } } }).valid, false);
+  const caseVariantDuplicate = [{ ...validItem, fingerprint: "SHOT.PNG:100:IMAGE/PNG:1" }, { ...validItem, id: "scan-2", fingerprint: "shot.png:100:image/png:1" }];
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: caseVariantDuplicate } } }).valid, false);
 });
 
 test("backup validation rejects unknown data keys and duplicate or malformed games", () => {
