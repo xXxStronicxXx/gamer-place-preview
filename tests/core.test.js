@@ -731,7 +731,7 @@ test("backup validation rejects malformed gaming history records", () => {
 
 import { buildGamingStats } from "../src/core/stats.js";
 
-test("gaming history accepts dedicated play-session events and filters them", () => {\n  const session = addHistoryEvent([], { type: "play-session", title: "Spielzeit erfasst: Testspiel", details: "90 Minuten hinzugefügt · Gesamt 1 Std. 30 Min.", gameId: "g1", durationMinutes: 90 }, "session-1");\n  assert.equal(session.added, true);\n  assert.equal(filterHistoryEvents(session.events, { type: "play-session" }).length, 1);\n  assert.equal(filterHistoryEvents(session.events, { type: "note" }).length, 0);\n});\n\ntest("gaming statistics aggregate game status, objectives, achievements and platforms", () => {
+test("gaming history accepts dedicated play-session events and filters them", () => {\n  const session = addHistoryEvent([], { type: "play-session", title: "Spielzeit erfasst: Testspiel", details: "90 Minuten hinzugefügt · Gesamt 1 Std. 30 Min.", gameId: "g1", durationMinutes: 90 }, "session-1");\n  assert.equal(session.added, true);\n  assert.equal(filterHistoryEvents(session.events, { type: "play-session" }).length, 1);\n  assert.equal(filterHistoryEvents(session.events, { type: "note" }).length, 0);\n  assert.equal(session.events[0].durationMinutes, 90);\n  assert.equal(addHistoryEvent([], { type: "play-session", title: "Bad duration", durationMinutes: 1441 }, "bad").added, false);\n});\n\ntest("gaming statistics aggregate game status, objectives, achievements and platforms", () => {
   const stats = buildGamingStats([
     { id:"a",platform:"xbox",progress:"In Arbeit",playtimeMinutes:95,objectives:[{done:true},{done:false}],achievements:[{gamerscore:50,unlocked:true},{gamerscore:100,unlocked:false}] },
     { id:"b",platform:"pc",progress:"Abgeschlossen",playtimeMinutes:125,objectives:[{done:true}],achievements:[{gamerscore:25,unlocked:true}] },
@@ -748,14 +748,14 @@ test("gaming history accepts dedicated play-session events and filters them", ()
   assert.equal(stats.unlockedAchievements,2);
   assert.equal(stats.unlockedGamerscore,75);
   assert.equal(stats.totalGamerscore,175);
-  assert.equal(stats.totalPlaytimeMinutes,220);
+  assert.equal(stats.totalPlaytimeMinutes,220);\n  assert.equal(stats.playSessions,0);
   assert.equal(stats.totalPlaytimeHours,3);
   assert.equal(stats.remainingPlaytimeMinutes,40);
   assert.equal(stats.achievementPercent,67);
   assert.deepEqual(stats.platforms.map(item=>[item.name,item.count]),[["Xbox",2],["PC",1]]);
 });
 
-test("gaming statistics tolerate missing data and do not mutate source arrays", () => {
+test("gaming statistics aggregate structured play-session durations", () => {\n  const stats = buildGamingStats([], [\n    { type: "play-session", durationMinutes: 90, occurredAt: new Date().toISOString() },\n    { type: "play-session", durationMinutes: 30, occurredAt: new Date().toISOString() },\n    { type: "play-session", durationMinutes: 1441, occurredAt: new Date().toISOString() },\n    { type: "note", durationMinutes: 60, occurredAt: new Date().toISOString() }\n  ]);\n  assert.equal(stats.playSessions, 2);\n  assert.equal(stats.sessionMinutes, 120);\n  assert.equal(stats.sessionHours, 2);\n  assert.equal(stats.sessionRemainingMinutes, 0);\n  assert.equal(stats.averageSessionMinutes, 60);\n});\n\ntest("gaming statistics tolerate missing data and do not mutate source arrays", () => {
   const games=[{id:"x",platform:"xbox",progress:"Unknown",playtimeMinutes:"bad",objectives:"bad",achievements:null}];
   const stats=buildGamingStats(games,[{occurredAt:"not-a-date"}]);
   assert.equal(stats.totalGames,1);
