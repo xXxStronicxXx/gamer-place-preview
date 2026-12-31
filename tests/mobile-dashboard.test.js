@@ -20,3 +20,12 @@ test('mobile dashboard sections exist in the page markup', () => {
   }
   assert.match(html, /class="overview-grid"/);
 });
+
+test('mobile dashboard applies compact layouts at both phone breakpoints', () => {
+  const mobilePatch = css.slice(css.lastIndexOf('/* Gamer Place 0.83.4'));
+  assert.match(mobilePatch, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(mobilePatch, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(mobilePatch, /\.overview-grid\s+\.rank-card\s*\{\s*grid-column:\s*1\s*\/\s*-1/);
+  assert.match(mobilePatch, /@media\s*\(max-width:\s*390px\)/);
+  assert.match(mobilePatch, /\.gaming-stat-card\s*\{[^}]*padding:\s*9px\s*!important/s);
+});
