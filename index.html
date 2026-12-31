@@ -154,6 +154,7 @@
             <div class="stats-detail-line"><span>Ziele erledigt</span><strong id="stats-objectives">0 / 0</strong></div><div class="stats-mini-track"><i id="stats-objective-bar"></i></div>
             <div class="stats-detail-line"><span>Erfolge freigeschaltet</span><strong id="stats-achievements">0 / 0</strong></div><div class="stats-mini-track"><i id="stats-achievement-bar"></i></div>
             <div class="stats-detail-line"><span>Gamerscore freigeschaltet</span><strong id="stats-gamerscore">0 G</strong></div>
+            <div class="stats-detail-line"><span>Gesamte Spielzeit</span><strong id="stats-playtime">0 Std. 0 Min.</strong></div>
           </article>
           <article class="gaming-stats-detail"><h3>Plattformverteilung</h3><div id="stats-platforms"><p class="stats-empty">Noch keine Spiele erfasst.</p></div></article>
         </div>
@@ -434,6 +435,15 @@
           <ul id="achievement-list" class="objective-list"></ul>
           <p id="achievement-empty" class="objective-empty">Noch keine Erfolge eingetragen.</p>
           <p class="game-modal-hint">Manuell eingetragene Erfolge – keine automatische Xbox-Synchronisierung.</p>
+        </section>
+        <section class="game-playtime-editor" aria-labelledby="game-playtime-title">
+          <div class="game-objectives-heading"><h3 id="game-playtime-title">Spielzeit</h3><strong id="game-playtime-total">0 Std. 0 Min.</strong></div>
+          <p class="game-modal-hint">Erfasse deine gespielte Zeit manuell. Die Gesamtzeit wird in deinen Gaming-Statistiken mitgezählt.</p>
+          <div class="objective-form">
+            <label class="sr-only" for="game-playtime-input">Zusätzliche Spielzeit in Minuten</label>
+            <input id="game-playtime-input" type="number" min="1" max="1440" step="1" inputmode="numeric" placeholder="Minuten (1–1440)">
+            <button class="primary-button" id="game-playtime-add" type="button">Zeit hinzufügen</button>
+          </div>
         </section>
         <label for="game-notes">Deine Notizen</label>
         <textarea id="game-notes" rows="5" maxlength="2000" placeholder="Zum Beispiel: aktuelle Mission, nächste Ziele oder Fundorte …"></textarea>
