@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [app, css, sports, indie] = await Promise.all([
+const [app, css, sw, sports, indie] = await Promise.all([
   readFile(new URL('../src/app.js', import.meta.url), 'utf8'),
   readFile(new URL('../styles/app.css', import.meta.url), 'utf8'),
+  readFile(new URL('../sw.js', import.meta.url), 'utf8'),
   readFile(new URL('../assets/art-sports.svg', import.meta.url), 'utf8'),
   readFile(new URL('../assets/art-indie.svg', import.meta.url), 'utf8')
 ]);
@@ -22,4 +23,9 @@ test('new category artwork files are standalone original SVG illustrations', () 
     assert.match(artwork, /<\/svg>$/);
     assert.doesNotMatch(artwork, /Nintendo|Xbox|PlayStation|Rockstar|EA Sports|Fortnite|Pokémon/i);
   }
+});
+
+test('new genre artwork is included in the offline app shell', () => {
+  assert.match(sw, /\.\/assets\/art-sports\.svg/);
+  assert.match(sw, /\.\/assets\/art-indie\.svg/);
 });
