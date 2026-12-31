@@ -19,8 +19,8 @@ export function createScanBatch(id = `scan-${Date.now()}`) {
 }
 
 export function addScanFiles(batch, files) {
-  const source = batch && Array.isArray(batch.items) ? batch : createScanBatch();
-  const current = { ...source, items: source.items.filter(item => item && typeof item === "object" && !Array.isArray(item)) };
+  // Treat previously stored batch contents as untrusted, just like imported backups.
+  const current = batch && Array.isArray(batch.items) ? normalizeScanBatch(batch) : createScanBatch();
   const next = [...current.items];
   const rejected = [];
   const seen = new Set(next.map(item => item.fingerprint));
