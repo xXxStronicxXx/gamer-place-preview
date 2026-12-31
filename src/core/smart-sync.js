@@ -66,7 +66,7 @@ export function normalizeScanBatch(input) {
       !["pending", "review"].includes(item.status)) continue;
     const id = item.id.trim().slice(0, 80);
     const name = item.name.trim().slice(0, 180);
-    const fingerprint = item.fingerprint.trim().slice(0, 500);
+    const fingerprint = item.fingerprint.trim().slice(0, 500).toLowerCase();
     if (!id || !name || !fingerprint || seenIds.has(id) || seenFingerprints.has(fingerprint)) continue;
     seenIds.add(id);
     seenFingerprints.add(fingerprint);
