@@ -31,6 +31,9 @@ test("rejects malformed records and caps metadata fields", () => {
   const result = normalizeExternalGame({ id: 2, name: "Game", summary: "x".repeat(1500), first_release_date: "soon" });
   assert.equal(result.summary.length, 1200);
   assert.equal(result.firstReleaseDate, null);
+  assert.equal(normalizeExternalGame({ id: -1, name: "Invalid" }), null);
+  assert.equal(normalizeExternalGame({ id: 3, name: "n".repeat(200) }).name.length, 160);
+  assert.equal(normalizeExternalGame({ id: 4, name: "Game", platforms: [0, -2, 12, 12, "13"] }).platforms.length, 1);
 });
 
 test("deduplicates results and enforces a safe result limit", () => {

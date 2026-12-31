@@ -9,7 +9,7 @@ const safeInteger = value => Number.isSafeInteger(value) && value > 0 ? value : 
 export function normalizeExternalGame(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) return null;
   const id = safeInteger(record.id);
-  const name = cleanText(record.name);
+  const name = cleanText(record.name).slice(0, 160);
   if (!id || !name) return null;
 
   const platforms = Array.isArray(record.platforms)
