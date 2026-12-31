@@ -1,6 +1,6 @@
 # Gamer Place
 
-## Gamer Place v0.39.18
+## Gamer Place v0.40.0\n\n- Spielzeit-Sitzungen speichern ihre Dauer jetzt als strukturierten Wert und werden separat ausgewertet.\n- Gaming-Statistiken zeigen Anzahl, erfasste Sitzungszeit und durchschnittliche Sitzungsdauer.\n- Die Sitzungsdauer wird validiert (1 bis 1.440 Minuten); ungültige Werte werden abgewiesen.\n- Tests decken gültige und ungültige Sitzungsdauer sowie die Statistikaggregation ab.\n\n## Gamer Place v0.39.18
 
 - Manuell erfasste Spielzeit wird als eigener Aktivitätstyp „Spielzeit-Sitzung“ in der Gaming-History gespeichert.
 - Die Chronik kann gezielt nach Spielzeit-Sitzungen gefiltert werden; bestehende Notizen bleiben davon getrennt.
