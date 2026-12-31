@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.44.0
+
+- Jeder Game Hub zeigt jetzt die acht neuesten manuell erfassten Spielzeit-Sitzungen dieses Spiels.
+- Sitzungen werden nach Zeitstempel sortiert; andere Spiele, Notizen und ungültige Zeitstempel bleiben außen vor.
+- Neue Sitzungen erscheinen direkt nach dem Speichern in der Liste.
+- Tests prüfen Spielzuordnung, Sortierung, Begrenzung und ungültige Einträge.
+
 ## Gamer Place v0.43.0
 
 - Rangliste der meistgespielten Titel zeigt jetzt zusätzlich die durchschnittliche Dauer pro Sitzung und den letzten erfassten Spielzeitpunkt.
