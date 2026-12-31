@@ -1,8 +1,14 @@
-# Gamer Place — Foundation
+# Gamer Place
 
-Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
+Dein persönlicher Gaming-Hub für Spielebibliothek, Spielziele, Erfolge, Gamerscore, Rangsystem und Gaming-History.
 
-## Aktueller Entwicklungsstand — v0.35.1
+## Aktueller Entwicklungsstand — v0.39.7
+
+- Dashboard optisch in Richtung des gewünschten Xbox-inspirierten Gamer-Place-Designs überarbeitet: dunkle Oberfläche, grüne Akzente, klare Navigation sowie angepasste Desktop- und Mobilansichten.
+- Die irrtümlich ergänzte appweite Gesamtfortschritts-Kachel wurde wieder entfernt. Der Projektfortschritt wird separat in den Chat-Updates ausgewiesen.
+- GitHub Actions führt automatisierte Tests und Dateiprüfungen vor der GitHub-Pages-Veröffentlichung aus.
+
+
 
 - Die Supabase-Datenbank für Gamer Place ist eingerichtet. Die Migrationen für `player_profiles`, `user_games`, `game_progress`, `game_history`, `xp_ledger` und `coin_ledger` wurden auf das Projekt angewendet.
 - Row Level Security ist auf allen sechs Tabellen aktiviert. Richtlinien begrenzen persönliche Datensätze auf den jeweiligen angemeldeten Nutzer; XP- und Coin-Ledger sind für Browser-Clients nur lesbar.
