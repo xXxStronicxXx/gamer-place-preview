@@ -8,3 +8,15 @@ export function isValidScanMapPin(pin) {
     (pin.gameName === undefined || (typeof pin.gameName === "string" && pin.gameName.length <= 100)) &&
     (pin.createdAt === undefined || (typeof pin.createdAt === "string" && Number.isFinite(Date.parse(pin.createdAt)))));
 }
+
+/** Return exactly the bounded, valid pins that the map UI renders. */
+export function normalizeScanMapPins(pins) {
+  return Array.isArray(pins) ? pins.filter(isValidScanMapPin).slice(0, 500) : [];
+}
+
+/** Remove a rendered pin by its visible index, not its raw-storage index. */
+export function removeScanMapPin(pins, index) {
+  const visiblePins = normalizeScanMapPins(pins);
+  if (!Number.isSafeInteger(index) || index < 0 || index >= visiblePins.length) return visiblePins;
+  return visiblePins.filter((_, position) => position !== index);
+}
