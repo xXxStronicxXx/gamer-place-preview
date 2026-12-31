@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.39.17
+
+- Backup-Import prüft jetzt auch die pro Spiel erfasste Spielzeit auf gültige, sichere Ganzzahlen und begrenzt sie auf 10.000.000 Minuten.
+- Ungültige Spielzeitwerte werden vor der Wiederherstellung abgewiesen; ältere Backups ohne Spielzeit bleiben kompatibel.
+- Statistikberechnung ignoriert fehlerhafte lokale Spielzeitwerte statt sie einzurechnen.
+- Positive, negative, gebrochene, textbasierte und übergroße Werte sind durch Tests abgedeckt.
+
 ## Gamer Place v0.39.16
 
 - Im Game Hub lässt sich die eigene Spielzeit pro Spiel in Minuten ergänzen.
