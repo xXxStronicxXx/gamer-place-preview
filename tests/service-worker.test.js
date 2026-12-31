@@ -68,14 +68,14 @@ test("open modal dialogs keep keyboard focus inside the active dialog", async ()
 test("scan map ignores damaged pins, removes visible entries correctly and limits each image to 500 pins", async () => {
   const mapSource = await readFile(new URL("../src/core/scan-map.js", import.meta.url), "utf8");
   const pinValidationSource = await readFile(new URL("../src/core/scan-map-data.js", import.meta.url), "utf8");
-  assert.match(pinValidationSource, /Number\\.isFinite\\(pin\\.x\\)/);
-  assert.match(pinValidationSource, /Number\\.isFinite\\(pin\\.y\\)/);
+  assert.match(pinValidationSource, /Number\.isFinite\(pin\.x\)/);
+  assert.match(pinValidationSource, /Number\.isFinite\(pin\.y\)/);
   assert.match(pinValidationSource, /normalizeScanMapPins/);
   assert.match(pinValidationSource, /removeScanMapPin/);
-  assert.match(mapSource, /normalizeScanMapPins\\(allPins\\[activeFingerprint\\]\\)/);
-  assert.match(mapSource, /removeScanMapPin\\(latest\\[activeFingerprint\\], index\\)/);
-  assert.match(pinValidationSource, /slice\\(0, 500\\)/);
-  assert.match(mapSource, /pins\\.length >= 500/);
+  assert.match(mapSource, /normalizeScanMapPins\(allPins\[activeFingerprint\]\)/);
+  assert.match(mapSource, /removeScanMapPin\(latest\[activeFingerprint\], index\)/);
+  assert.match(pinValidationSource, /slice\(0, 500\)/);
+  assert.match(mapSource, /pins\.length >= 500/);
 });
 
 
