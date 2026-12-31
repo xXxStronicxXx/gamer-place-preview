@@ -2996,6 +2996,7 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
   .gaming-stats-panel{padding:12px!important}
   .gaming-stat-card,.gaming-stats-detail{background:#222!important;border-color:#343434!important;border-radius:8px!important}
   .mobile-nav{
+    position:fixed!important;inset:auto 0 0!important;
     height:61px!important;justify-content:space-around!important;gap:0!important;
     padding:7px 4px calc(7px + env(safe-area-inset-bottom))!important;
     background:#171717f5!important;border-top:1px solid #303030!important;
