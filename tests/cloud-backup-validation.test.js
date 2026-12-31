@@ -88,3 +88,25 @@ test("backup validation rejects game IDs with surrounding whitespace", () => {
   });
   assert.equal(result.valid, false);
 });
+
+
+test("backup validation rejects padded objective and achievement IDs", () => {
+  const validGame = { id: "game-1", name: "Halo", platform: "xbox" };
+  const invalidGames = [
+    { ...validGame, objectives: [{ id: " objective-1 ", text: "Reach the tower" }] },
+    { ...validGame, achievements: [{ id: " achievement-1 ", name: "First win", gamerscore: 10 }] }
+  ];
+  for (const game of invalidGames) {
+    const result = validateBackup({ ...base, data: { "gamer-place-demo-games": [game] } });
+    assert.equal(result.valid, false);
+  }
+  const valid = validateBackup({
+    ...base,
+    data: { "gamer-place-demo-games": [{
+      ...validGame,
+      objectives: [{ id: "objective-1", text: "Reach the tower" }],
+      achievements: [{ id: "achievement-1", name: "First win", gamerscore: 10 }]
+    }] }
+  });
+  assert.equal(valid.valid, true);
+});
