@@ -888,6 +888,46 @@ function removeGamePlaySession(eventId) {
   showAppMessage("Spielzeit-Sitzung wurde entfernt.", "success");
 }
 
+function updateGamePlaySession(eventId, nextDuration) {
+  if (!activeGameId || typeof eventId !== "string" || !eventId) return false;
+  if (!Number.isInteger(nextDuration) || nextDuration < 1 || nextDuration > 1440) {
+    showAppMessage("Bitte eine Sitzungsdauer zwischen 1 und 1.440 Minuten eingeben.", "error");
+    return false;
+  }
+  const previousHistory = readHistory();
+  const session = previousHistory.find(event => event.id === eventId && event.type === "play-session" && event.gameId === activeGameId);
+  if (!session || !Number.isInteger(session.durationMinutes) || session.durationMinutes < 1) return false;
+  const currentGames = readGames();
+  const current = currentGames.find(item => item.id === activeGameId);
+  if (!current) return false;
+  const nextMinutes = (Number(current.playtimeMinutes) || 0) + nextDuration - session.durationMinutes;
+  if (nextMinutes < 0 || nextMinutes > 10000000) {
+    showAppMessage("Die korrigierte Spielzeit ist außerhalb des erlaubten Bereichs.", "error");
+    return false;
+  }
+  const nextHistory = previousHistory.map(event => event.id === eventId
+    ? { ...event, durationMinutes: nextDuration, details: `${nextDuration} Minuten · Gesamt ${formatPlaytime(nextMinutes)}` }
+    : event);
+  const nextGames = updateGameById(currentGames, activeGameId, { playtimeMinutes: nextMinutes, updatedAt: new Date().toISOString() });
+  if (!writeJson(historyKey, nextHistory)) {
+    showAppMessage("Sitzungsänderung konnte nicht gespeichert werden.", "error");
+    return false;
+  }
+  if (!writeJson("gamer-place-demo-games", nextGames)) {
+    writeJson(historyKey, previousHistory);
+    showAppMessage("Gesamtspielzeit konnte nicht aktualisiert werden. Die Sitzung bleibt unverändert.", "error");
+    return false;
+  }
+  const total = document.querySelector("#game-playtime-total");
+  if (total) total.textContent = formatPlaytime(nextMinutes);
+  const hubPlaytime = document.querySelector("#game-hub-playtime");
+  if (hubPlaytime) hubPlaytime.textContent = formatPlaytime(nextMinutes);
+  renderGamePlaySessions(activeGameId);
+  renderGames();
+  renderHistory();
+  showAppMessage("Spielzeit-Sitzung wurde korrigiert.", "success");
+  return true;
+}
 function renderGamePlaySessions(gameId) {
   const list = document.querySelector("#game-play-session-list");
   if (!list) return;
@@ -915,14 +955,44 @@ function renderGamePlaySessions(gameId) {
     actions.className = "game-play-session-actions";
     const duration = document.createElement("b");
     duration.textContent = `${session.durationMinutes} Min.`;
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "achievement-remove-button game-play-session-edit";
+    edit.textContent = "Bearbeiten";
+    edit.setAttribute("aria-label", `Spielzeit-Sitzung vom ${date.textContent} bearbeiten`);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "achievement-remove-button";
     remove.textContent = "Entfernen";
     remove.setAttribute("aria-label", `Spielzeit-Sitzung vom ${date.textContent} entfernen`);
     remove.addEventListener("click", () => removeGamePlaySession(session.id));
-    actions.append(duration, remove);
-    row.append(details, actions);
+    const editor = document.createElement("div");
+    editor.className = "game-play-session-editor";
+    editor.hidden = true;
+    const input = document.createElement("input");
+    input.type = "number"; input.min = "1"; input.max = "1440"; input.step = "1";
+    input.inputMode = "numeric"; input.value = String(session.durationMinutes);
+    input.setAttribute("aria-label", `Neue Dauer für Sitzung vom ${date.textContent} in Minuten`);
+    const save = document.createElement("button");
+    save.type = "button"; save.className = "secondary-button"; save.textContent = "Speichern";
+    save.addEventListener("click", () => {
+      const value = Number(input.value);
+      if (!Number.isInteger(value) || value < 1 || value > 1440) {
+        showAppMessage("Bitte 1 bis 1.440 Minuten eingeben.", "error");
+        input.focus();
+        return;
+      }
+      updateGamePlaySession(session.id, value);
+    });
+    const cancel = document.createElement("button");
+    cancel.type = "button"; cancel.className = "secondary-button"; cancel.textContent = "Abbrechen";
+    cancel.addEventListener("click", () => { editor.hidden = true; edit.focus(); });
+    edit.addEventListener("click", () => {
+      editor.hidden = false; input.value = String(session.durationMinutes); input.focus(); input.select();
+    });
+    actions.append(duration, edit, remove);
+    editor.append(input, save, cancel);
+    row.append(details, actions, editor);
     list.append(row);
   });
 }

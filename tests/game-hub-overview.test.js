@@ -34,9 +34,9 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
   assert.match(app, /hubAchievements\.textContent/);
 });
 
-test('app and offline cache use release version 0.95.0', () => {
-  assert.match(app, /version:\s*"0\.95\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.95\.0/);
+test('app and offline cache use release version 0.96.0', () => {
+  assert.match(app, /version:\s*"0\.96\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.96\.0/);
 });
 
 
@@ -91,4 +91,16 @@ test("Game Hub playtime sessions can be removed and totals are updated", () => {
   assert.ok(app.includes("previousHistory.filter(event => event.id !== eventId)"));
   assert.ok(app.includes("Die Sitzung bleibt erhalten."));
   assert.ok(css.includes(".game-play-session-actions"));
+});
+
+test("Game Hub playtime sessions can be edited with validated duration and synchronized totals", () => {
+  assert.ok(app.includes("function updateGamePlaySession(eventId, nextDuration)"));
+  assert.ok(app.includes("nextDuration < 1 || nextDuration > 1440"));
+  assert.ok(app.includes("durationMinutes: nextDuration"));
+  assert.ok(app.includes("nextDuration - session.durationMinutes"));
+  assert.ok(app.includes("writeJson(historyKey, previousHistory)"));
+  assert.ok(app.includes('edit.textContent = "Bearbeiten"'));
+  assert.ok(app.includes('save.textContent = "Speichern"'));
+  assert.ok(app.includes('cancel.textContent = "Abbrechen"'));
+  assert.ok(css.includes(".game-play-session-editor"));
 });

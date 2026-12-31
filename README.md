@@ -1,3 +1,10 @@
+## Gamer Place v0.96.0
+
+- Erfasste Spielzeit-Sitzungen lassen sich im Game Hub nachträglich korrigieren.
+- Die Gesamtspielzeit wird automatisch um die Differenz angepasst; Statistiken und Chronik werden neu dargestellt.
+- Dauer-Eingabe ist auf 1 bis 1.440 Minuten begrenzt und mobil sowie per Tastatur bedienbar.
+- Bei einem Fehler beim Speichern der Gesamtspielzeit wird die vorherige Sitzung wiederhergestellt.
+
 ## Gamer Place v0.95.0
 
 - Einzelne Spielzeit-Sitzungen lassen sich im Game Hub nach Sicherheitsabfrage entfernen.
