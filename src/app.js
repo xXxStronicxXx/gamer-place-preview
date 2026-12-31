@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.64.4",
+  version: "0.64.5",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1662,7 +1662,7 @@ function init() {
   document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
   initFeaturedDiscoveries();
-  initAuthUI({ openOnStart: true });
+  initAuthUI();
   initSettings();
   initProfile();
   document.querySelector("#mobile-open-profile")?.addEventListener("click", () => document.querySelector("#open-profile")?.click());
