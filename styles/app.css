@@ -1331,3 +1331,10 @@ body{background:#06090b;color:var(--text);font-family:Inter,ui-sans-serif,system
  .mobile-nav a.active{background:transparent!important;color:#76e58b!important;position:relative}
  .mobile-nav a.active:after{content:"";position:absolute;bottom:0;width:31px;height:3px;border-radius:5px;background:#76e58b}
 }
+
+@media(max-width:760px){
+ .game-tile .game-progress-label{display:block!important;text-align:right;color:#e4ece7;font-size:9px;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+ .mobile-progress-icon{font-size:30px!important}
+ .mobile-progress-icon.gamerscore{font-size:24px!important}
+ .mobile-brand .mobile-controller:before{border-radius:13px 13px 10px 10px}
+}
