@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.42.0
+
+- Gaming-Statistiken zeigen jetzt die fünf meistgespielten Titel anhand zugeordneter, manuell erfasster Spiel-Sitzungen.
+- Pro Spiel werden Sitzungsanzahl und erfasste Minuten aufsummiert; nicht zugeordnete oder andere Chronik-Ereignisse zählen nicht.
+- Die Rangliste ist nach erfasster Spielzeit sortiert und bleibt bei fehlenden Sitzungen leer statt Werte zu erfinden.
+
 ## Gamer Place v0.41.0
 
 - Gaming-Statistiken zeigen jetzt die erfasste Spielaktivität der letzten sieben Tage als Tagesübersicht.
