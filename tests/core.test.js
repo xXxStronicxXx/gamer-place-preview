@@ -857,22 +857,6 @@ test("gaming statistics build a seven-day play-session activity timeline", () =>
 });
 
 
-test("gaming statistics build a seven-day play-session activity timeline", () => {
-  const now = Date.now();
-  const stats = buildGamingStats([], [
-    { type:"play-session", durationMinutes:45, occurredAt:new Date(now).toISOString() },
-    { type:"play-session", durationMinutes:30, occurredAt:new Date(now - 86400000).toISOString() },
-    { type:"note", durationMinutes:90, occurredAt:new Date(now).toISOString() },
-    { type:"play-session", durationMinutes:60, occurredAt:new Date(now - 9 * 86400000).toISOString() }
-  ]);
-  assert.equal(stats.weeklyPlayActivity.length, 7);
-  assert.equal(stats.weeklyPlayActivity[6].minutes, 45);
-  assert.equal(stats.weeklyPlayActivity[6].sessions, 1);
-  assert.equal(stats.weeklyPlayActivity[5].minutes, 30);
-  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.minutes, 0), 75);
-  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.sessions, 0), 2);
-});
-
 
 test("gaming statistics rank the five most-played games by recorded session minutes", () => {
   const games = [{id:"g1",name:"Halo"},{id:"g2",name:"Forza"},{id:"g3",name:"Minecraft"}];
