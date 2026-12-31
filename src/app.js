@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.56.0",
+  version: "0.57.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1402,6 +1402,7 @@ function finishStartupScreen() {
     splash.classList.add("is-leaving");
     window.setTimeout(() => {
       splash.remove();
+      document.documentElement.dataset.gpSplashFinished = "true";
       document.dispatchEvent(new CustomEvent("gamerplace:splash-finished"));
     }, reduced ? 80 : 650);
   }, delay);

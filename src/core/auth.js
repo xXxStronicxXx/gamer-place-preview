@@ -154,6 +154,10 @@ export function initAuthUI({ openOnStart = false } = {}) {
     setMode(mode);
     email.focus();
   };
+  const openAfterSplash = () => {
+    if (document.documentElement.dataset.gpSplashFinished === "true") window.setTimeout(open, 220);
+    else document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
+  };
   const close = () => { modal.hidden = true; openButton.focus(); document.dispatchEvent(new CustomEvent("gamerplace:auth-closed")); };
   openButton.addEventListener("click", open);
   closeButton?.addEventListener("click", close);
@@ -181,7 +185,7 @@ export function initAuthUI({ openOnStart = false } = {}) {
       if (client) {
         const { data } = await client.auth.getSession();
         updateAccountUI(data.session?.user || null);
-        if (openOnStart && !data.session?.user) document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
+        if (openOnStart && !data.session?.user) openAfterSplash();
         const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
           updateAccountUI(session?.user || null);
           if (session?.user && mode === "reset") showStatus("E-Mail bestätigt. Du kannst jetzt dein neues Passwort speichern.", "success");
@@ -189,14 +193,14 @@ export function initAuthUI({ openOnStart = false } = {}) {
         authSubscription = listener.subscription;
       } else {
         updateAccountUI(null);
-        if (openOnStart) document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
+        if (openOnStart) openAfterSplash();
       }
       setMode(mode);
     } catch (error) {
       configured = false;
       updateAccountUI(null);
       showStatus("Die Authentifizierung konnte nicht geladen werden. Bitte versuche es später erneut.", "error");
-      if (openOnStart) document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
+      if (openOnStart) openAfterSplash();
     }
   })();
 
