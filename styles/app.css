@@ -906,3 +906,137 @@ body{background:var(--bg)}
   .library-filter-bar,.history-filters{grid-template-columns:1fr}
   .history-filters label:last-child{grid-column:auto}
 }
+
+
+/* v0.37.0 — reference-led mobile and desktop visual refresh */
+:root{
+ --bg:#07090b;--panel:#111619;--panel2:#171e22;--panel3:#202a2e;
+ --line:#2c383d;--gold:#70d783;--gold2:#a9efb2;--green:#70d783;
+ --text:#f4f6f5;--muted:#a0aaad;--soft:#d1d8d8;
+}
+body{background:radial-gradient(ellipse at 76% 8%,#1b2b30 0,transparent 32%),#07090b}
+.brand-symbol{
+ border:0!important;background:linear-gradient(145deg,#8c999d,#20282c 55%,#090d0f)!important;
+ color:#f1f5f4!important;box-shadow:0 0 0 1px #91a0a4,0 0 18px #65d87a35;
+ text-shadow:0 1px 5px #000;font-weight:950;transform:skew(-7deg)
+}
+.brand-symbol span{color:#70d783!important}
+.brand-name{letter-spacing:.08em}
+.brand-name span{color:#70d783!important}
+.topbar{min-height:64px}
+.mobile-brand{display:flex!important;align-items:center;gap:10px;color:#f4f6f5}
+.mobile-brand .brand-symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;font-size:19px}
+.mobile-brand strong{font-size:12px;letter-spacing:.09em}
+.welcome-row h1{max-width:780px}
+.welcome-row h1 em{color:#fff;font-family:Georgia,serif;font-weight:500}
+.hero-panel{
+ min-height:350px!important;
+ background:
+  linear-gradient(90deg,rgba(4,8,10,.97) 0%,rgba(4,8,10,.88) 35%,rgba(4,8,10,.2) 100%),
+  linear-gradient(0deg,rgba(4,8,10,.48),transparent 62%),
+  url("../assets/hero-ops.svg") center/cover!important;
+ border:1px solid #42514c!important;border-radius:18px!important;
+ box-shadow:0 20px 60px #0009,inset 0 1px #ffffff18!important;
+}
+.hero-panel:before{background:linear-gradient(130deg,transparent 48%,#70d7831a 48.2%,transparent 49%)!important}
+.hero-content h2 em{color:#a7eeb2!important}
+.hero-kicker .live-dot{background:#70d783!important;box-shadow:0 0 14px #70d783}
+.primary-button{background:linear-gradient(135deg,#82e18e,#4ebd68)!important;border-color:#85e292!important;color:#07110a!important;font-weight:850}
+.overview-card,.rank-card{
+ background:linear-gradient(145deg,#182126,#0e1417 76%)!important;
+ border:1px solid #334249!important;border-radius:15px!important;
+ box-shadow:inset 0 1px #ffffff0d,0 12px 30px #0003!important;
+}
+.rank-card{position:relative;overflow:hidden}
+.rank-card:after{content:"";position:absolute;right:-40px;top:-70px;width:220px;height:220px;border:1px solid #70d78320;transform:rotate(42deg);pointer-events:none}
+.rank-badge{border-color:#5b9266!important;color:#c7f4ce!important;background:linear-gradient(145deg,#21372a,#101a14)!important;box-shadow:0 0 20px #70d78320}
+.recent-heading{margin-top:34px}
+.game-tile{
+ border:1px solid #35444a!important;border-radius:14px!important;
+ background-color:#10171a!important;overflow:hidden;
+ box-shadow:0 10px 24px #0004!important;
+}
+.game-placeholder-one{
+ background-image:linear-gradient(0deg,#06090bf2 0%,#06090b65 55%,#06090b05 100%),url("../assets/hero-ops.svg")!important;
+ background-position:center!important;background-size:cover!important;
+}
+.game-placeholder-two{
+ background-image:linear-gradient(0deg,#06090bf2 0%,#06090b65 55%,#06090b05 100%),url("../assets/art-fantasy.svg")!important;
+ background-position:center!important;background-size:cover!important;
+}
+.game-art-label{color:#b4efbd!important;letter-spacing:.16em}
+.game-status{color:#b4efbd!important;border-color:#70d78350!important;background:#0c1a10d9!important}
+.games-library,.gaming-history,.smart-sync-center,.rank-progression,.settings-center,.support-center{
+ background:linear-gradient(145deg,#141c20,#0b1013)!important;border-color:#2d3b40!important;
+}
+.library-game{background:linear-gradient(145deg,#182227,#0d1417)!important;border-color:#34434a!important;border-radius:14px!important}
+.library-game:hover{border-color:#70d783!important;box-shadow:0 0 0 1px #70d78325!important}
+.library-game .game-card-progress span{background:linear-gradient(90deg,#4dbb68,#8ce89a)!important}
+.mobile-nav{
+ background:rgba(7,11,13,.94)!important;border:1px solid #354249!important;
+ border-bottom:0!important;backdrop-filter:blur(20px);
+ box-shadow:0 -12px 42px #0009!important;
+}
+.mobile-nav a.active{background:linear-gradient(145deg,#193323,#101c14)!important;color:#a9efb2!important}
+.mobile-nav a.active span{color:#70d783!important}
+@media(min-width:761px){
+ .sidebar{background:linear-gradient(180deg,#0b1013,#080b0d)!important;border-right:1px solid #304047!important}
+ .main-content{padding-top:0}
+ .right-rail{background:#0b1013!important}
+ .hero-panel{min-height:390px!important}
+ .overview-grid{gap:14px}
+}
+@media(max-width:760px){
+ .main-content{padding:0 14px calc(110px + env(safe-area-inset-bottom))!important}
+ .topbar{
+  display:flex!important;position:sticky!important;top:0;z-index:20;
+  margin:0 -14px!important;padding:8px 14px!important;min-height:58px;
+  background:rgba(7,10,12,.94)!important;backdrop-filter:blur(18px);
+  border-bottom:1px solid #29363b!important;
+ }
+ .breadcrumb,.topbar-search,.topbar-actions{display:none!important}
+ .mobile-brand{display:flex!important}
+ .welcome-row{margin:22px 0 14px!important;display:block!important}
+ .welcome-row .eyebrow{font-size:9px;letter-spacing:.22em}
+ .welcome-row h1{font-size:clamp(27px,7.2vw,34px)!important;line-height:1.04!important;max-width:360px}
+ .welcome-row .welcome-copy{font-size:12px!important;margin-top:8px}
+ .welcome-row .secondary-button{margin-top:12px}
+ .hero-panel{
+  min-height:285px!important;padding:23px 18px!important;
+  background-position:61% center!important;border-radius:17px!important;
+ }
+ .hero-content{max-width:82%!important}
+ .hero-content h2{font-size:clamp(31px,8.5vw,39px)!important;line-height:1.02}
+ .hero-content p{font-size:11px!important;max-width:260px;line-height:1.5}
+ .hero-index{font-size:9px}
+ .section-title-row{margin-top:27px!important}
+ .section-title-row h2{font-size:22px!important}
+ .section-meta{font-size:8px!important;letter-spacing:.14em}
+ .overview-grid{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ .overview-card{min-height:128px!important;padding:13px!important}
+ .rank-card{grid-column:1/-1!important;min-height:160px!important}
+ .rank-main{gap:13px}
+ .rank-badge{width:55px;height:55px}
+ .rank-prestige-button{max-width:100%;margin-top:10px}
+ .recent-games{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+ .recent-game-list{display:contents!important}
+ .game-tile{min-height:190px!important;padding:12px!important;display:flex;align-items:flex-end}
+ .game-tile h3{font-size:14px!important}
+ .game-tile p{font-size:9px!important;line-height:1.45}
+ .activity-tile{grid-column:1/-1!important}
+ .games-library,.gaming-history{padding:13px!important}
+ .library-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .library-game{min-width:0!important;overflow:hidden}
+ .library-game img{width:100%;object-fit:cover}
+ .mobile-nav{position:fixed!important;left:8px!important;right:8px!important;bottom:0!important;z-index:30!important;border-radius:18px 18px 0 0!important;padding:8px 5px calc(8px + env(safe-area-inset-bottom))!important}
+ .mobile-nav a{min-height:48px!important;font-size:9px!important}
+ .mobile-nav a span{font-size:19px!important}
+ .assistant-launcher{bottom:calc(78px + env(safe-area-inset-bottom))!important;right:12px!important}
+}
+@media(max-width:390px){
+ .hero-panel{min-height:265px!important}
+ .hero-content{max-width:88%!important}
+ .hero-content h2{font-size:30px!important}
+ .game-tile{min-height:170px!important}
+ .overview-card{padding:11px!important}
+}
