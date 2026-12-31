@@ -29,11 +29,16 @@ export function buildStableGameIdMap(games, existingMap = {}, createUuid = () =>
     used.add(cloudId.toLowerCase());
   }
 
+  const seenLocalIds = new Set();
   for (const game of source) {
     const localId = typeof game?.id === "string" ? game.id : "";
     if (!localId.trim() || localId.trim() !== localId || localId.length > 120 || reservedKeys.has(localId)) {
       return { valid: false, errors: ["Ein lokales Spiel besitzt keine gültige ID."] };
     }
+    if (seenLocalIds.has(localId)) {
+      return { valid: false, errors: ["Die Spieleliste enthält doppelte lokale IDs."] };
+    }
+    seenLocalIds.add(localId);
     if (Object.prototype.hasOwnProperty.call(next, localId)) continue;
     let cloudId = "";
     try {
