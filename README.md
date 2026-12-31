@@ -1,5 +1,7 @@
 ## Gamer Place v0.99.0 – Qualitätskorrektur
 
+- Datumsfilter der Gaming-History berücksichtigen jetzt echte lokale Kalendertage statt pauschaler 24-Stunden-Fenster. Dadurch bleiben Aktivitäten an Sommerzeit-Umstellungstagen vollständig sichtbar.
+- Regressionstests decken 23-Stunden- und 25-Stunden-Tage sowie ungültige Kalenderdaten ab.
 - Die lokale Cover-Prüfung akzeptiert nur nichtleere, kanonisch codierte Base64-Bilddaten für JPG, PNG und WebP.
 - Leere oder fehlerhaft codierte Bilddaten werden vor dem Speichern abgewiesen.
 - Die maximale Größe ist jetzt konsistent auf 350 KiB begrenzt.
