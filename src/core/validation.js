@@ -1,6 +1,7 @@
 const PLATFORMS = new Set(["xbox", "playstation", "pc", "nintendo", "other"]);
 
 export function validateProfile(input = {}) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const name = typeof input.name === "string" ? input.name.trim() : "";
   const bio = typeof input.bio === "string" ? input.bio.trim() : "";
   if (name.length < 1 || name.length > 40) {
@@ -21,6 +22,7 @@ export function validateProfile(input = {}) {
 }
 
 export function validateGame(input = {}) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const name = typeof input.name === "string" ? input.name.trim() : "";
   const platform = typeof input.platform === "string" ? input.platform : "";
   if (name.length < 1 || name.length > 100) {

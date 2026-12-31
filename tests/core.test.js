@@ -17,6 +17,15 @@ function installStorage(initial = {}) {
   return values;
 }
 
+test("profile and game validators safely reject null and non-object input", () => {
+  assert.equal(validateProfile(null).valid, false);
+  assert.equal(validateProfile([]).valid, false);
+  assert.equal(validateProfile("Player").valid, false);
+  assert.equal(validateGame(null).valid, false);
+  assert.equal(validateGame([]).valid, false);
+  assert.equal(validateGame("Game").valid, false);
+});
+
 test("profile validation trims values and accepts valid limits", () => {
   const result = validateProfile({ name: "  Player One  ", bio: "  Hallo  " });
   assert.equal(result.valid, true);
