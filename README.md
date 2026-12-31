@@ -1,3 +1,9 @@
+## Gamer Place v0.95.0
+
+- Einzelne Spielzeit-Sitzungen lassen sich im Game Hub nach Sicherheitsabfrage entfernen.
+- Die Gesamtspielzeit wird um die Sitzungsdauer reduziert; Gaming-Statistiken und Chronik werden aktualisiert.
+- Bei einem Speicherfehler wird der Chronik-Eintrag wiederhergestellt, damit die Sitzung nicht stillschweigend verloren geht.
+
 ## Gamer Place v0.94.0
 
 - Spielziele können jetzt einzeln und nach Sicherheitsabfrage entfernt werden.
