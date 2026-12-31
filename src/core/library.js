@@ -148,7 +148,7 @@ export function sortGames(games, sortBy = "recent") {
       const statusDifference = (statusOrder[a?.progress || "Nicht begonnen"] ?? 3) -
         (statusOrder[b?.progress || "Nicht begonnen"] ?? 3);
       if (statusDifference) return statusDifference;
-      return collator.compare(String(a?.name || ""), String(b?.name || ""));
+      return collator.compare(textValue(a?.name), textValue(b?.name));
     }
     const aTime = typeof a?.addedAt === "string" ? Date.parse(a.addedAt) || 0 : 0;
     const bTime = typeof b?.addedAt === "string" ? Date.parse(b.addedAt) || 0 : 0;
