@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.39.11
+
+- Backup-Prüfung in ein eigenes, testbares Modul ausgelagert.
+- Unbekannte Datenbereiche, ungültige Plattformen und doppelte Spiel-IDs werden vor der Wiederherstellung abgewiesen.
+- Größenlimits für Spieleliste, Gaming-History und Feedback schützen vor übergroßen Importdaten.
+
 ## Gamer Place v0.39.10
 
 - Im Game Hub kann für jedes Spiel ein eigenes Coverbild (JPG, PNG oder WebP bis 350 KB) hinzugefügt oder entfernt werden.
