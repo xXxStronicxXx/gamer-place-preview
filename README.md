@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.86.0
+
+- Spiele-Kacheln zeigen den Spielstatus zusätzlich direkt auf dem Cover.
+- Statusdarstellung in der Bibliothek farblich nach Offen, In Arbeit und Abgeschlossen differenziert.
+- Bereits erfasste Spielzeit erscheint als kompakte Kennzahl in der jeweiligen Spiele-Kachel.
+- Eigene Cover sowie bestehende Spielziele- und Erfolgsanzeigen bleiben erhalten.
+
 ## Gamer Place v0.85.1
 
 - Game Hub mit kompakter Live-Übersicht für Status, Spielzeit, Ziele und Erfolge ergänzt.
