@@ -1,5 +1,13 @@
 # Gamer Place
 
+## Gamer Place v0.41.0
+
+- Gaming-Statistiken zeigen jetzt die erfasste Spielaktivität der letzten sieben Tage als Tagesübersicht.
+- Jede Tagesanzeige enthält Sitzungsanzahl und erfasste Minuten; Tage ohne Sitzungen bleiben sichtbar.
+- Die Auswertung berücksichtigt ausschließlich gültige, manuell erfasste Spiel-Sitzungen und kennzeichnet damit keine automatisch gemessene Nutzung.
+
+
+
 ## Gamer Place v0.40.0
 
 - Spielzeit-Sitzungen speichern ihre Dauer jetzt als strukturierten Wert und werden separat ausgewertet.
