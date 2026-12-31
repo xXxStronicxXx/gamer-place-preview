@@ -44,9 +44,14 @@ export function searchGames(games, query = "") {
   if (!Array.isArray(games)) return [];
   const normalized = String(query || "").trim().toLocaleLowerCase();
   if (!normalized) return [...games];
-  return games.filter(game => [
-    game?.name, game?.platform, game?.progress, game?.notes
-  ].some(value => String(value || "").toLocaleLowerCase().includes(normalized)));
+  return games.filter(game => {
+    const searchableValues = [
+      game?.name, game?.platform, game?.progress, game?.notes,
+      ...(Array.isArray(game?.objectives) ? game.objectives.map(objective => objective?.text) : []),
+      ...(Array.isArray(game?.achievements) ? game.achievements.map(achievement => achievement?.name) : [])
+    ];
+    return searchableValues.some(value => String(value || "").toLocaleLowerCase().includes(normalized));
+  });
 }
 
 /** Add a user-defined objective to a game without mutating existing data. */
