@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#1b2630"/><stop offset=".48" stop-color="#10171c"/><stop offset="1" stop-color="#050809"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#6acb7b" stop-opacity=".45"/><stop offset="1" stop-color="#6acb7b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="armor" x2="1" y2="1"><stop stop-color="#b9c3c4"/><stop offset=".35" stop-color="#35434a"/><stop offset=".75" stop-color="#10171b"/><stop offset="1" stop-color="#050809"/></linearGradient>
+ <linearGradient id="visor" x2="0" y2="1"><stop stop-color="#e4d59a"/><stop offset="1" stop-color="#66765c"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1180" cy="320" r="340" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M0 590 160 430 280 520 440 350 580 510 760 320 900 520 1060 400 1240 550 1410 360 1600 510V900H0Z" fill="#172329"/>
+<path d="M0 690 210 560 390 670 560 500 760 670 940 530 1110 680 1320 520 1600 660V900H0Z" fill="#0b1114"/>
+<g opacity=".5" fill="#52635d"><path d="M0 760h160v-80H0zm180 0h110v-130H180zm1320 0h100V640h-100z"/></g>
+<g transform="translate(1030 80)">
+ <path d="M190 110c-90-8-142 48-150 140l15 130 40 95 190 5 75-95 15-145c-10-85-80-125-185-130Z" fill="url(#armor)" stroke="#819091" stroke-width="8"/>
+ <path d="M85 225c65-70 210-80 275 0l-30 70-220 5Z" fill="url(#visor)" stroke="#0a1112" stroke-width="15"/>
+ <path d="M120 130 180 65l125 10 70 80-42 45-215-5Z" fill="#253238" stroke="#718083" stroke-width="8"/>
+ <path d="M70 385 10 455l-20 240 115 90 140-70 30-210-55-120Z" fill="url(#armor)" stroke="#536267" stroke-width="8"/>
+ <path d="M305 385 385 440l65 235-90 110-145-80-25-205Z" fill="url(#armor)" stroke="#536267" stroke-width="8"/>
+ <path d="M125 430 260 420l55 160-40 220-165 0-35-215Z" fill="#111a1e" stroke="#657276" stroke-width="9"/>
+ <path d="M150 470h105l20 75-145 0Z" fill="#344348"/>
+ <path d="M155 560h100v18H155z" fill="#71c980" opacity=".8"/>
+ <path d="M25 500 0 620l35 45 45-25 15-130Zm355-5 60 120-30 55-55-30-10-120Z" fill="#1b272c"/>
+</g>
+<path d="M0 835 1600 735" stroke="#70bd7b" stroke-opacity=".35" stroke-width="3"/>
+<path d="M0 0h1600v900H0Z" fill="none" stroke="#b6c5c1" stroke-opacity=".12" stroke-width="4"/>
+</svg>
