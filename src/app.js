@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.35.1",
+  version: "0.37.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -425,6 +425,7 @@ function renderDashboardPreview() {
   const achievementTotal = document.querySelector("#achievement-total");
   if (achievementTotal) achievementTotal.textContent = `${achievementStats.unlocked} / ${achievementStats.total}`;
   renderActivitySummary();
+  renderAchievementsOverview();
   const rail = document.querySelector("#rail-activity-list");
   if (rail) {
     rail.replaceChildren();
@@ -447,6 +448,48 @@ function renderDashboardPreview() {
       });
     }
   }
+}
+
+function renderAchievementsOverview() {
+  const games = readGames();
+  const totals = games.reduce((sum, game) => {
+    const list = Array.isArray(game.achievements) ? game.achievements : [];
+    sum.total += list.length;
+    sum.unlocked += list.filter(item => item && item.unlocked === true).length;
+    sum.score += list.filter(item => item && item.unlocked === true).reduce((n, item) => n + (Number(item.gamerscore) || 0), 0);
+    if (list.length) sum.games += 1;
+    return sum;
+  }, { total: 0, unlocked: 0, score: 0, games: 0 });
+  const put = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+  put('#overview-gamerscore', totals.score.toLocaleString('de-DE') + ' G');
+  put('#overview-achievements', totals.unlocked + ' / ' + totals.total);
+  put('#overview-achievement-games', String(totals.games));
+  const list = document.querySelector('#achievement-game-list');
+  if (!list) return;
+  list.replaceChildren();
+  const withAchievements = games.filter(game => Array.isArray(game.achievements) && game.achievements.length);
+  if (!withAchievements.length) {
+    const empty = document.createElement('div'); empty.className = 'library-empty';
+    const title = document.createElement('strong'); title.textContent = 'Noch keine Erfolge erfasst.';
+    const copy = document.createElement('p'); copy.textContent = 'Öffne einen Game Hub und füge dort deine Erfolge hinzu. Deine Werte werden hier automatisch angezeigt.';
+    empty.append(title, copy); list.append(empty); return;
+  }
+  withAchievements.forEach(game => {
+    const progress = getAchievementProgress(game.achievements);
+    const row = document.createElement('article'); row.className = 'achievement-game-row';
+    const identity = document.createElement('div'); identity.className = 'achievement-game-identity';
+    const mark = document.createElement('span'); mark.className = 'achievement-game-mark'; mark.textContent = game.name.slice(0, 1).toUpperCase();
+    const name = document.createElement('div');
+    const heading = document.createElement('strong'); heading.textContent = game.name;
+    const meta = document.createElement('small'); meta.textContent = progress.unlocked + ' / ' + progress.total + ' Erfolge · ' + progress.unlockedGamerscore.toLocaleString('de-DE') + ' G';
+    name.append(heading, meta); identity.append(mark, name);
+    const percent = document.createElement('strong'); percent.className = 'achievement-percent'; percent.textContent = progress.percent + '%';
+    const track = document.createElement('div'); track.className = 'achievement-progress-track';
+    const fill = document.createElement('span'); fill.style.width = progress.percent + '%'; track.append(fill);
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'achievement-open'; open.textContent = 'Game Hub öffnen ↗';
+    open.addEventListener('click', () => openGameHub(game.id));
+    row.append(identity, percent, track, open); list.append(row);
+  });
 }
 
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
@@ -478,7 +521,14 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
   list.replaceChildren();
   games.forEach(game => {
     const card = document.createElement("article");
-    card.className = "library-game";
+    const gameKey = String(game.name || "").toLowerCase();
+    const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "cover-racing" : /minecraft|elden ring|witcher|red dead|rdr2|cyberpunk|assassin/.test(gameKey) ? "cover-adventure" : /call of duty|warzone|battlefield|rainbow six|ghost recon/.test(gameKey) ? "cover-ops" : /gta|grand theft auto|mafia|watch dogs/.test(gameKey) ? "cover-city" : "cover-default";
+    card.className = "library-game " + artClass;
+    const cover = document.createElement("div"); cover.className = "library-cover-art";
+    const coverBrand = document.createElement("span"); coverBrand.className = "cover-brand"; coverBrand.textContent = game.platform.toUpperCase();
+    const coverTitle = document.createElement("strong"); coverTitle.textContent = game.name;
+    const coverTag = document.createElement("small"); coverTag.textContent = "GAMER PLACE · GAME HUB";
+    cover.append(coverBrand, coverTitle, coverTag);
     const platform = document.createElement("span");
     platform.className = "game-platform";
     platform.textContent = game.platform.toUpperCase();
@@ -531,7 +581,7 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
       track.append(fill);
       progressTracks.push(track);
     }
-    card.append(platform, title, status, stats, ...progressTracks);
+    card.append(cover, platform, title, status, stats, ...progressTracks);
     const open = document.createElement("button");
     open.type = "button";
     open.className = "game-hub-button";
