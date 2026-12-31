@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { validateGame, validateProfile, validateGameCover } from "../src/core/validation.js";
 import { validateBackup } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
+import { MAX_GAMES, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -92,6 +92,15 @@ test("library adds games without mutating the original array", () => {
   assert.equal(result.games.length, 2);
   assert.equal(games.length, 1);
   assert.equal(addGame(games, { id: "3", name: " existing ", platform: "pc" }).reason, "duplicate");
+});
+
+test("library refuses games beyond the shared maximum without changing existing data", () => {
+  const games = Array.from({ length: MAX_GAMES }, (_, index) => ({ id: String(index), name: `Game ${index}`, platform: "pc" }));
+  const result = addGame(games, { id: "overflow", name: "One more", platform: "xbox" });
+  assert.equal(result.added, false);
+  assert.equal(result.reason, "limit");
+  assert.equal(result.games, games);
+  assert.equal(result.games.length, MAX_GAMES);
 });
 
 test("library removes only the requested game", () => {
