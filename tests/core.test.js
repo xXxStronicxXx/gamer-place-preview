@@ -224,7 +224,7 @@ test("manual achievement removal deletes only the selected entry", () => {
 });
 
 
-import { addHistoryEvent, createHistoryEvent, filterHistoryEvents, MAX_HISTORY_EVENTS } from "../src/core/history.js";
+import { addHistoryEvent, createHistoryEvent, filterHistoryEvents, MAX_HISTORY_EVENTS, updateHistoryEventTimestamp } from "../src/core/history.js";
 
 test("gaming history validates events and normalizes timestamps", () => {
   const result = createHistoryEvent({
@@ -1065,4 +1065,26 @@ test("Smart Sync restore preserves manually confirmed items and their detection 
     confidence: 0.9
   });
   assert.equal(getScanBatchSummary(restored).confirmed, 1);
+});
+
+
+test("gaming history updates a session timestamp and re-sorts newest first", () => {
+  const events = [
+    { id: "older", occurredAt: "2026-12-29T10:00:00.000Z" },
+    { id: "session", occurredAt: "2026-12-28T10:00:00.000Z" },
+    { id: "newer", occurredAt: "2026-12-30T10:00:00.000Z" }
+  ];
+  const result = updateHistoryEventTimestamp(events, "session", "2026-12-31T12:30:00+01:00");
+  assert.equal(result.updated, true);
+  assert.deepEqual(result.events.map(event => event.id), ["session", "newer", "older"]);
+  assert.equal(result.events[0].occurredAt, "2026-12-31T11:30:00.000Z");
+  assert.equal(events[1].occurredAt, "2026-12-28T10:00:00.000Z");
+});
+
+test("gaming history timestamp update rejects invalid dates and missing IDs without mutation", () => {
+  const events = [{ id: "session", occurredAt: "2026-12-30T10:00:00.000Z" }];
+  assert.equal(updateHistoryEventTimestamp(events, "session", "not-a-date").reason, "date");
+  assert.equal(updateHistoryEventTimestamp(events, "missing", "2026-12-31T10:00:00Z").reason, "missing");
+  assert.equal(updateHistoryEventTimestamp(null, "session", "2026-12-31T10:00:00Z").reason, "input");
+  assert.equal(events[0].occurredAt, "2026-12-30T10:00:00.000Z");
 });

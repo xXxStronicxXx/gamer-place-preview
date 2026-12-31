@@ -1,3 +1,10 @@
+## Gamer Place v0.97.0
+
+- Spielzeit-Sitzungen lassen sich jetzt auch zeitlich korrigieren: Datum und Uhrzeit können gemeinsam mit der Dauer angepasst werden.
+- Nach einer Änderung wird die Gaming-History automatisch chronologisch neu sortiert.
+- Die Gesamtspielzeit wird weiterhin nur um die Differenz der Sitzungsdauer angepasst; eine reine Datumsänderung verändert keine Minuten.
+- Eingaben werden geprüft und die bestehende Speicher-Rückfalllogik bleibt erhalten.
+
 ## Gamer Place v0.96.0
 
 - Erfasste Spielzeit-Sitzungen lassen sich im Game Hub nachträglich korrigieren.

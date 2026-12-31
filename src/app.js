@@ -3,7 +3,7 @@ import { validateGame, validateGameCover } from "./core/validation.js";
 import { validateBackup } from "./core/backup.js";
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
-import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
+import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.96.0",
+  version: "0.97.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -888,10 +888,21 @@ function removeGamePlaySession(eventId) {
   showAppMessage("Spielzeit-Sitzung wurde entfernt.", "success");
 }
 
-function updateGamePlaySession(eventId, nextDuration) {
+function toLocalDateTimeInput(value) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "";
+  const pad = number => String(number).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function updateGamePlaySession(eventId, nextDuration, nextOccurredAt) {
   if (!activeGameId || typeof eventId !== "string" || !eventId) return false;
   if (!Number.isInteger(nextDuration) || nextDuration < 1 || nextDuration > 1440) {
     showAppMessage("Bitte eine Sitzungsdauer zwischen 1 und 1.440 Minuten eingeben.", "error");
+    return false;
+  }
+  if (typeof nextOccurredAt !== "string" || !Number.isFinite(Date.parse(nextOccurredAt))) {
+    showAppMessage("Bitte ein gültiges Datum und eine Uhrzeit eingeben.", "error");
     return false;
   }
   const previousHistory = readHistory();
@@ -905,7 +916,12 @@ function updateGamePlaySession(eventId, nextDuration) {
     showAppMessage("Die korrigierte Spielzeit ist außerhalb des erlaubten Bereichs.", "error");
     return false;
   }
-  const nextHistory = previousHistory.map(event => event.id === eventId
+  const timestampUpdate = updateHistoryEventTimestamp(previousHistory, eventId, nextOccurredAt);
+  if (!timestampUpdate.updated) {
+    showAppMessage("Datum und Uhrzeit der Sitzung konnten nicht übernommen werden.", "error");
+    return false;
+  }
+  const nextHistory = timestampUpdate.events.map(event => event.id === eventId
     ? { ...event, durationMinutes: nextDuration, details: `${nextDuration} Minuten · Gesamt ${formatPlaytime(nextMinutes)}` }
     : event);
   const nextGames = updateGameById(currentGames, activeGameId, { playtimeMinutes: nextMinutes, updatedAt: new Date().toISOString() });
@@ -973,6 +989,10 @@ function renderGamePlaySessions(gameId) {
     input.type = "number"; input.min = "1"; input.max = "1440"; input.step = "1";
     input.inputMode = "numeric"; input.value = String(session.durationMinutes);
     input.setAttribute("aria-label", `Neue Dauer für Sitzung vom ${date.textContent} in Minuten`);
+    const dateInput = document.createElement("input");
+    dateInput.type = "datetime-local";
+    dateInput.value = toLocalDateTimeInput(session.occurredAt);
+    dateInput.setAttribute("aria-label", `Neues Datum und neue Uhrzeit für Sitzung vom ${date.textContent}`);
     const save = document.createElement("button");
     save.type = "button"; save.className = "secondary-button"; save.textContent = "Speichern";
     save.addEventListener("click", () => {
@@ -982,7 +1002,7 @@ function renderGamePlaySessions(gameId) {
         input.focus();
         return;
       }
-      updateGamePlaySession(session.id, value);
+      updateGamePlaySession(session.id, value, dateInput.value);
     });
     const cancel = document.createElement("button");
     cancel.type = "button"; cancel.className = "secondary-button"; cancel.textContent = "Abbrechen";
@@ -991,7 +1011,7 @@ function renderGamePlaySessions(gameId) {
       editor.hidden = false; input.value = String(session.durationMinutes); input.focus(); input.select();
     });
     actions.append(duration, edit, remove);
-    editor.append(input, save, cancel);
+    editor.append(input, dateInput, save, cancel);
     row.append(details, actions, editor);
     list.append(row);
   });

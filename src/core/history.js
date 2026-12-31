@@ -75,3 +75,20 @@ export function filterHistoryEvents(events, filters = {}) {
     ))
   );
 }
+
+
+/** Update one event timestamp and keep the history newest-first. */
+export function updateHistoryEventTimestamp(events, eventId, occurredAt) {
+  if (!Array.isArray(events) || typeof eventId !== "string" || !eventId.trim()) {
+    return { updated: false, events: Array.isArray(events) ? events : [], reason: "input" };
+  }
+  const timestamp = Date.parse(occurredAt);
+  if (!Number.isFinite(timestamp)) return { updated: false, events, reason: "date" };
+  const index = events.findIndex(event => event?.id === eventId);
+  if (index < 0) return { updated: false, events, reason: "missing" };
+  const updated = events.map((event, position) => position === index
+    ? { ...event, occurredAt: new Date(timestamp).toISOString() }
+    : event
+  ).sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt));
+  return { updated: true, events: updated, reason: null };
+}
