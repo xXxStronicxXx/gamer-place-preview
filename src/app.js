@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.83.3",
+  version: "0.83.4",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
