@@ -50,8 +50,11 @@ export function normalizeExternalGameResults(records, limit = 20) {
  * avoids coupling this module to a specific Supabase client instance.
  */
 export async function searchExternalGameCatalog(query, invoke) {
-  const normalizedQuery = typeof query === "string" ? query.trim() : "";
-  if (!normalizedQuery || normalizedQuery.length > 80) {
+  if (typeof query !== "string" || query.length > 80) {
+    return { games: [], error: "invalid_query" };
+  }
+  const normalizedQuery = query.trim();
+  if (!normalizedQuery) {
     return { games: [], error: "invalid_query" };
   }
   if (typeof invoke !== "function") return { games: [], error: "not_configured" };
@@ -72,7 +75,7 @@ export async function searchExternalGameCatalog(query, invoke) {
  */
 export function mergeExternalCatalogSuggestions(localMatches, externalGames, limit = 8) {
   const safeLimit = Number.isInteger(limit) ? Math.min(20, Math.max(1, limit)) : 8;
-  const local = Array.isArray(localMatches) ? localMatches.filter(game => game && typeof game.name === "string") : [];
+  const local = Array.isArray(localMatches) ? localMatches.slice(0, 500).filter(game => game && typeof game.name === "string") : [];
   const seen = new Set(local.map(game => game.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "")));
   const merged = local.slice(0, safeLimit);
   for (const game of normalizeExternalGameResults(externalGames, safeLimit)) {
