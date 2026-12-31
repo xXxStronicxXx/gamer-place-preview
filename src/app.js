@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats } from "./core/stats.js";
 
 const app = {
-  version: "0.42.0",
+  version: "0.43.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -517,8 +517,11 @@ function renderGamingStats(stats) {
         const rank = document.createElement("span"); rank.className = "stats-top-game-rank"; rank.textContent = String(index + 1).padStart(2,"0");
         const details = document.createElement("div"); details.className = "stats-top-game-details";
         const name = document.createElement("strong"); name.textContent = game.name;
-        const meta = document.createElement("small"); meta.textContent = `${game.sessions} ${game.sessions === 1 ? "Session" : "Sessions"} · ${game.minutes.toLocaleString("de-DE")} Min.`;
-        details.append(name,meta);
+        const meta = document.createElement("small"); meta.textContent = `${game.sessions} ${game.sessions === 1 ? "Session" : "Sessions"} · Ø ${game.averageMinutes.toLocaleString("de-DE")} Min. pro Session`;
+        const lastPlayed = document.createElement("small");
+        lastPlayed.className = "stats-top-game-last-played";
+        lastPlayed.textContent = game.lastPlayedAt ? `Zuletzt: ${new Intl.DateTimeFormat("de-DE", { dateStyle:"medium", timeStyle:"short" }).format(new Date(game.lastPlayedAt))}` : "Zuletzt: kein Zeitstempel erfasst";
+        details.append(name,meta,lastPlayed);
         const time = document.createElement("b"); time.textContent = `${Math.floor(game.minutes/60)} h ${game.minutes%60} min`;
         row.append(rank,details,time); topGames.append(row);
       });
