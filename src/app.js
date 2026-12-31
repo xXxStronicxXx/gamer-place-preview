@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.39.6",
+  version: "0.39.7",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -381,27 +381,6 @@ function renderDashboardPreview() {
   }, { unlocked: 0, total: 0, score: 0, possible: 0 });
   const achievementPercent = achievementTotals.total ? Math.round(achievementTotals.unlocked / achievementTotals.total * 100) : 0;
   const gamerscorePercent = achievementTotals.possible ? Math.round(achievementTotals.score / achievementTotals.possible * 100) : 0;
-  const personalProgress = allGames.reduce((sum, game) => {
-    const objectives = getObjectiveProgress(Array.isArray(game.objectives) ? game.objectives : []);
-    const achievements = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
-    sum.completed += objectives.completed + achievements.unlocked;
-    sum.total += objectives.total + achievements.total;
-    return sum;
-  }, { completed: 0, total: 0 });
-  const personalPercent = personalProgress.total ? Math.round(personalProgress.completed / personalProgress.total * 100) : 0;
-  const mobilePut = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
-  mobilePut("#personal-progress-percent", personalPercent + "%");
-  mobilePut("#personal-progress-count", personalProgress.total
-    ? personalProgress.completed + " / " + personalProgress.total + " Ziele & Erfolge"
-    : "Noch keine Ziele erfasst");
-  mobilePut("#mobile-personal-progress-percent", personalPercent + "%");
-  mobilePut("#mobile-personal-progress-count", personalProgress.total
-    ? personalProgress.completed + " / " + personalProgress.total + " Ziele & Erfolge"
-    : "Noch keine Ziele erfasst");
-  const personalBar = document.querySelector("#personal-progress-bar");
-  const mobilePersonalBar = document.querySelector("#mobile-personal-progress-bar");
-  if (personalBar) personalBar.style.width = personalPercent + "%";
-  if (mobilePersonalBar) mobilePersonalBar.style.width = personalPercent + "%";
   mobilePut("#mobile-achievement-count", achievementTotals.unlocked + " / " + achievementTotals.total + " unlocked");
   mobilePut("#mobile-achievement-percent", achievementPercent + "%");
   mobilePut("#mobile-gamerscore-count", achievementTotals.score.toLocaleString("de-DE") + " / " + achievementTotals.possible.toLocaleString("de-DE"));
