@@ -1018,6 +1018,10 @@ test("backup validation caps scan-map groups, total pins and cloud ID mappings",
   const tooManyMappings = Object.fromEntries(Array.from({ length: 2001 }, (_, index) => [`game-${index}`, "123e4567-e89b-42d3-a456-426614174000"]));
   assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": tooManyMappings } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": { ["x".repeat(121)]: "123e4567-e89b-42d3-a456-426614174000" } } }).valid, false);
+  for (const localId of ["__proto__", "prototype", "constructor", " "]) {
+    const mapping = JSON.parse(JSON.stringify({ [localId]: "123e4567-e89b-42d3-a456-426614174000" }));
+    assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": mapping } }).valid, false, localId);
+  }
 });
 
 

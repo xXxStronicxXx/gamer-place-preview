@@ -56,7 +56,8 @@ export function validateBackup(backup) {
   if (data["gamer-place-cloud-game-id-map"] !== undefined) {
     const mapping = data["gamer-place-cloud-game-id-map"];
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping) || Object.keys(mapping).length > MAX_GAMES || Object.entries(mapping).some(([localId, cloudId]) => !localId || localId.length > 120 || typeof cloudId !== "string" || !uuidPattern.test(cloudId)) || new Set(Object.values(mapping).map(value => String(value).toLowerCase())).size !== Object.keys(mapping).length) {
+    const reservedLocalIds = new Set(["__proto__", "prototype", "constructor"]);
+    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping) || Object.keys(mapping).length > MAX_GAMES || Object.entries(mapping).some(([localId, cloudId]) => !localId.trim() || localId.length > 120 || reservedLocalIds.has(localId) || typeof cloudId !== "string" || !uuidPattern.test(cloudId)) || new Set(Object.values(mapping).map(value => String(value).toLowerCase())).size !== Object.keys(mapping).length) {
       return { valid: false, message: "Die Cloud-ID-Zuordnung im Backup ist ungültig." };
     }
   }
