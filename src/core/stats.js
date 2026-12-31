@@ -32,12 +32,14 @@ export function buildGamingStats(games = [], history = []) {
     if (event?.type !== "play-session" || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440) continue;
     const game = gameById.get(String(event.gameId || ""));
     if (!game) continue;
-    const current = playtimeByGame.get(String(game.id)) || { id:String(game.id), name:String(game.name || "Unbekanntes Spiel"), sessions:0, minutes:0 };
+    const current = playtimeByGame.get(String(game.id)) || { id:String(game.id), name:String(game.name || "Unbekanntes Spiel"), sessions:0, minutes:0, lastPlayedAt:null };
     current.sessions++;
     current.minutes += event.durationMinutes;
+    const occurredAt = Date.parse(event?.occurredAt || "");
+    if (Number.isFinite(occurredAt) && (!current.lastPlayedAt || occurredAt > Date.parse(current.lastPlayedAt))) current.lastPlayedAt = new Date(occurredAt).toISOString();
     playtimeByGame.set(String(game.id), current);
   }
-  const topPlayedGames = [...playtimeByGame.values()].sort((a,b) => b.minutes-a.minutes || b.sessions-a.sessions || a.name.localeCompare(b.name,"de")).slice(0,5);
+  const topPlayedGames = [...playtimeByGame.values()].map(game => ({ ...game, averageMinutes:Math.round(game.minutes / game.sessions) })).sort((a,b) => b.minutes-a.minutes || b.sessions-a.sessions || a.name.localeCompare(b.name,"de")).slice(0,5);
   const now = Date.now();
   const weekStart = now - 7 * 86400000;
   const weeklyPlayActivity = Array.from({length:7}, (_, index) => {
