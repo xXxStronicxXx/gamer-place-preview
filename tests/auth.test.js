@@ -83,3 +83,33 @@ test("authenticated catalog search rejects malformed provider payloads", async (
   };
   assert.equal((await searchAuthenticatedGameCatalog("Example", client)).error, "invalid_response");
 });
+
+
+import { askGamingAssistant } from "../src/core/auth.js";
+
+test("gaming assistant rejects empty prompts and missing sessions safely", async () => {
+  assert.equal((await askGamingAssistant({ message: " " }, null)).error, "unauthorized");
+  const client = { auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) } };
+  assert.equal((await askGamingAssistant({ message: " " }, client)).error, "invalid_message");
+  const noSession = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, noSession)).error, "unauthorized");
+});
+
+test("gaming assistant handles unavailable endpoints and thrown network errors", async () => {
+  const session = { auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) } };
+  const missingEndpoint = { ...session, functions: { invoke: async () => ({ data: null, error: { context: { status: 404 } } }) } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, missingEndpoint)).error, "ai_not_configured");
+  const networkFailure = { ...session, functions: { invoke: async () => { throw new Error("offline"); } } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, networkFailure)).error, "ai_unavailable");
+});
+
+test("gaming assistant returns only a valid answer string", async () => {
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) },
+    functions: { invoke: async (_name, options) => {
+      assert.equal(options.body.message, "Hallo");
+      return { data: { answer: "  Willkommen!  " }, error: null };
+    } }
+  };
+  assert.deepEqual(await askGamingAssistant({ message: " Hallo " }, client), { answer: "Willkommen!" });
+});
