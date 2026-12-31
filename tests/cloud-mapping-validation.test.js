@@ -57,3 +57,22 @@ test("cloud preview emits each objective and achievement key at most once per ga
   ]);
   assert.equal(result.warnings.filter(warning => warning.includes("eindeutige gültige ID")).length, 2);
 });
+
+
+test("cloud preview emits each history deduplication key at most once", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    history: [
+      { type: "note", title: "First note", occurredAt: "2026-12-30T10:00:00Z", dedupeKey: "event-key" },
+      { type: "note", title: "Duplicate note", occurredAt: "2026-12-30T11:00:00Z", dedupeKey: "event-key" },
+      { type: "note", title: "Independent note", occurredAt: "2026-12-30T12:00:00Z", dedupeKey: "other-key" },
+      { type: "note", title: "No dedupe key", occurredAt: "2026-12-30T13:00:00Z" }
+    ]
+  });
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.preview.game_history.map(item => item.title), [
+    "First note", "Independent note", "No dedupe key"
+  ]);
+  assert.equal(result.warnings.filter(warning => warning.includes("doppelter Verlaufseintrag")).length, 1);
+});
