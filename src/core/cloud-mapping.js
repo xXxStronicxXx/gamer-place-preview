@@ -67,6 +67,7 @@ export function buildCloudSyncPreview(input = {}) {
   const mappedGames = [];
   const mappedProgress = [];
   const mappedHistory = [];
+  const seenHistoryDedupeKeys = new Set();
   const seenGameIds = new Set();
   const reservedLocalIds = new Set(["__proto__", "prototype", "constructor"]);
 
@@ -153,6 +154,13 @@ export function buildCloudSyncPreview(input = {}) {
       warnings.push("Ein ungültiger Verlaufseintrag wurde ausgelassen.");
       continue;
     }
+    const rawDedupeKey = textValue(event?.dedupeKey);
+    const dedupeKey = rawDedupeKey && rawDedupeKey.trim() === rawDedupeKey ? rawDedupeKey.slice(0, 180) : null;
+    if (dedupeKey && seenHistoryDedupeKeys.has(dedupeKey)) {
+      warnings.push("Ein doppelter Verlaufseintrag wurde anhand seines Deduplizierungsschlüssels ausgelassen.");
+      continue;
+    }
+    if (dedupeKey) seenHistoryDedupeKeys.add(dedupeKey);
     mappedHistory.push({
       user_id: userId,
       user_game_id: UUID_RE.test(cloudGameId) ? cloudGameId : null,
@@ -161,7 +169,7 @@ export function buildCloudSyncPreview(input = {}) {
       details: textValue(event.details).slice(0, 1000),
       source,
       occurred_at: occurredAt,
-      dedupe_key: textValue(event.dedupeKey) && textValue(event.dedupeKey).trim() === textValue(event.dedupeKey) ? textValue(event.dedupeKey).slice(0, 180) : null
+      dedupe_key: dedupeKey
     });
   }
 
