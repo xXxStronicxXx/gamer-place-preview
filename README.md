@@ -2,7 +2,11 @@
 
 Dein persönlicher Gaming-Hub für Spielebibliothek, Spielziele, Erfolge, Gamerscore, Rangsystem und Gaming-History.
 
-## Aktueller Entwicklungsstand — v0.39.7
+## Aktueller Entwicklungsstand — v0.39.8
+
+- Startseitenbereich „Fortgesetzt spielen“ priorisiert Spiele mit Status „In Arbeit“ vor noch nicht begonnenen oder abgeschlossenen Titeln.
+- Spielkarten zeigen Plattform und persönlichen Spielstatus an.
+
 
 - Dashboard optisch in Richtung des gewünschten Xbox-inspirierten Gamer-Place-Designs überarbeitet: dunkle Oberfläche, grüne Akzente, klare Navigation sowie angepasste Desktop- und Mobilansichten.
 - Die irrtümlich ergänzte appweite Gesamtfortschritts-Kachel wurde wieder entfernt. Der Projektfortschritt wird separat in den Chat-Updates ausgewiesen.
