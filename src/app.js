@@ -1,5 +1,6 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame, validateGameCover } from "./core/validation.js";
+import { validateBackup } from "./core/backup.js";
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
@@ -946,51 +947,7 @@ function exportLocalBackup() {
   showAppMessage("Lokales Backup erstellt. Bewahre die JSON-Datei sicher auf.", "success");
 }
 
-const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins", "gamer-place-rank-state"];
-
-function validateBackup(backup) {
-  if (!backup || typeof backup !== "object" || backup.product !== "Gamer Place" || backup.backupVersion !== 1 || !backup.data || typeof backup.data !== "object" || Array.isArray(backup.data)) {
-    return { valid: false, message: "Diese Datei ist kein unterstütztes Gamer Place-Backup." };
-  }
-  const data = backup.data;
-  if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || typeof game.name !== "string" || typeof game.platform !== "string"))) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
-  if (Array.isArray(data["gamer-place-demo-games"]) && data["gamer-place-demo-games"].some(game => game.coverData !== undefined && !validateGameCover(game.coverData).valid)) return { valid: false, message: "Ein Spiele-Cover im Backup ist ungültig oder zu groß." };
-  if (data["gamer-place-demo-profile"] !== undefined && data["gamer-place-demo-profile"] !== null && (!data["gamer-place-demo-profile"] || typeof data["gamer-place-demo-profile"] !== "object" || typeof data["gamer-place-demo-profile"].name !== "string")) return { valid: false, message: "Das Profil im Backup ist ungültig." };
-  if (data["gamer-place-rank-state"] !== undefined) {
-    const rank = data["gamer-place-rank-state"];
-    if (!rank || typeof rank !== "object" || Array.isArray(rank) ||
-      !Number.isSafeInteger(rank.xp) || rank.xp < 0 ||
-      !Number.isSafeInteger(rank.totalXp) || rank.totalXp < rank.xp ||
-      !Number.isSafeInteger(rank.prestige) || rank.prestige < 0 || rank.prestige > 10 ||
-      (rank.awardedKeys !== undefined && (!Array.isArray(rank.awardedKeys) ||
-        rank.awardedKeys.length > 2000 ||
-        rank.awardedKeys.some(key => typeof key !== "string" || key.length > 180)))) {
-      return { valid: false, message: "Der Rang- und XP-Stand im Backup ist ungültig." };
-    }
-  }
-  if (data["gamer-place-scan-map-pins"] !== undefined) {
-    const pinGroups = data["gamer-place-scan-map-pins"];
-    if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.entries(pinGroups).some(([fingerprint, pins]) =>
-      !fingerprint || fingerprint.length > 500 || !Array.isArray(pins) || pins.length > 500 ||
-      pins.some(pin => !pin || typeof pin !== "object" || !Number.isFinite(pin.x) || pin.x < 0 || pin.x > 1 ||
-        !Number.isFinite(pin.y) || pin.y < 0 || pin.y > 1 || typeof pin.label !== "string" ||
-        pin.label.trim().length < 1 || pin.label.length > 80 ||
-        (pin.gameId !== undefined && typeof pin.gameId !== "string") ||
-        (pin.gameName !== undefined && typeof pin.gameName !== "string"))
-    )) return { valid: false, message: "Die Karten-Pins im Backup sind ungültig." };
-  }
-  if (data["gamer-place-cloud-game-id-map"] !== undefined) {
-    const mapping = data["gamer-place-cloud-game-id-map"];
-    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping) || Object.entries(mapping).some(([localId, cloudId]) => !localId || typeof cloudId !== "string" || !uuidPattern.test(cloudId)) || new Set(Object.values(mapping).map(value => String(value).toLowerCase())).size !== Object.keys(mapping).length) {
-      return { valid: false, message: "Die Cloud-ID-Zuordnung im Backup ist ungültig." };
-    }
-  }
-  for (const key of ["gamer-place-demo-history", "gamer-place-demo-feedback"]) if (data[key] !== undefined && !Array.isArray(data[key])) return { valid: false, message: "Ein Listenbereich im Backup ist ungültig." };
-  if (data["gamer-place-tutorial-complete"] !== undefined && typeof data["gamer-place-tutorial-complete"] !== "string") return { valid: false, message: "Der Tutorial-Status im Backup ist ungültig." };
-  if (data["gamer-place-settings"] !== undefined) {
-    const settings = data["gamer-place-settings"];
-    if (!settings || typeof settings !== "object" || Array.isArray(settings) || !["graphite", "moss", "earth"].includes(settings.theme) || ["reducedMotion", "sounds", "privateProfile"].some(key => settings[key] !== undefined && typeof settings[key] !== "boolean")) return { valid: false, message: "Die Einstellungen im Backup sind ungültig." };
+const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamersind ungültig." };
   }
   return { valid: true };
 }
