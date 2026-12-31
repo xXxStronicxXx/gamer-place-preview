@@ -11,7 +11,7 @@ export function isValidScanMapPin(pin) {
 
 /** Return exactly the bounded, valid pins that the map UI renders. */
 export function normalizeScanMapPins(pins) {
-  return Array.isArray(pins) ? pins.filter(isValidScanMapPin).slice(0, 500) : [];
+  return Array.isArray(pins) ? pins.slice(0, 10000).filter(isValidScanMapPin).slice(0, 500) : [];
 }
 
 /** Remove a rendered pin by its visible index, not its raw-storage index. */
