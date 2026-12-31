@@ -161,3 +161,20 @@ test("cloud preview skips padded progress IDs and omits padded history deduplica
   assert.ok(result.warnings.some(warning => warning.includes("Ziel")));
   assert.ok(result.warnings.some(warning => warning.includes("Erfolg")));
 });
+
+
+test("cloud preview rejects oversized game, history, objective and achievement collections", () => {
+  const base = { userId: "123e4567-e89b-42d3-a456-426614174000", games: [], history: [] };
+  const cases = [
+    { ...base, games: Array.from({ length: 2001 }, () => ({})) },
+    { ...base, history: Array.from({ length: 10001 }, () => ({})) },
+    { ...base, games: [{ objectives: Array.from({ length: 501 }, () => ({})) }] },
+    { ...base, games: [{ achievements: Array.from({ length: 1001 }, () => ({})) }] }
+  ];
+
+  for (const input of cases) {
+    const result = buildCloudSyncPreview(input);
+    assert.equal(result.valid, false);
+    assert.match(result.errors.join(" "), /Datenlimits/);
+  }
+});
