@@ -1,3 +1,11 @@
+## Gamer Place v0.99.2 – Cloud-ID- und Backup-Sicherheit
+
+- Stabile Cloud-Spiel-IDs prüfen jetzt die lokale ID auf Leerzeichen, maximale Länge und reservierte Objektschlüssel.
+- Die Zuordnung ist auf maximal 2.000 Spiele begrenzt; fehlerhafte oder doppelte UUIDs werden weiterhin abgewiesen.
+- Backup-Import weist jetzt auch gefährliche bzw. reservierte Schlüssel in Cloud-ID-Zuordnungen zurück.
+- Neue Tests decken Prototyp-Schlüssel, ungültige lokale IDs, doppelte UUIDs und die Obergrenze ab.
+- Die App-Shell-Version wurde angehoben, damit Browser die aktualisierten Module aus dem neuen Offline-Cache laden.
+
 ## Gamer Place v0.99.1 – Authentifizierungs- und Cloud-Validierung
 
 - Anmeldung und Registrierung verlangen jetzt ausdrücklich ein gültiges Passwort; leere oder fehlende Passwortfelder werden vor dem Aufruf des Auth-Anbieters abgewiesen.
