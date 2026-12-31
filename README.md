@@ -1,3 +1,10 @@
+## Gamer Place v0.93.0
+
+- Spielziele lassen sich im Game Hub nach allen, offenen und erledigten Zielen filtern.
+- Erfolge lassen sich nach allen, gesperrten und freigeschalteten Einträgen filtern.
+- Fortschrittswerte bleiben auf Basis aller Einträge korrekt; leere Filter zeigen einen verständlichen Hinweis.
+- Filter sind mobil bedienbar und werden beim Öffnen eines Game Hubs zurückgesetzt.
+
 ## Gamer Place v0.92.0
 
 - Spielziele und Erfolge zeigen im Game-Hub-Überblick jeweils ihren eigenen Live-Prozentfortschritt.

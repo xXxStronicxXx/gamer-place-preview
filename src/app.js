@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.92.0",
+  version: "0.93.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -924,6 +924,8 @@ function openGameHub(id) {
   renderObjectives(game);
   renderAchievements(game);
   document.querySelector("#new-objective").value = "";
+  document.querySelector("#objective-filter").value = "all";
+  document.querySelector("#achievement-filter").value = "all";
   document.querySelector("#new-achievement").value = "";
   document.querySelector("#new-achievement-score").value = "0";
   showAppModal("game-modal", "#game-progress");
@@ -942,7 +944,9 @@ function renderObjectives(game) {
   document.querySelector("#objective-progress-bar").style.width = `${progress.percent}%`;
   const list = document.querySelector("#objective-list");
   list.replaceChildren();
-  objectives.forEach(objective => {
+  const objectiveFilter = document.querySelector("#objective-filter")?.value || "all";
+  const visibleObjectives = objectives.filter(objective => objectiveFilter === "all" || (objectiveFilter === "open" ? objective.done !== true : objective.done === true));
+  visibleObjectives.forEach(objective => {
     const item = document.createElement("li");
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
@@ -965,7 +969,10 @@ function renderObjectives(game) {
     item.append(label);
     list.append(item);
   });
-  document.querySelector("#objective-empty").hidden = objectives.length > 0;
+  const objectiveEmpty = document.querySelector("#objective-empty");
+  objectiveEmpty.hidden = visibleObjectives.length > 0;
+  if (!objectives.length) objectiveEmpty.textContent = "Noch keine Ziele angelegt.";
+  else if (!visibleObjectives.length) objectiveEmpty.textContent = "Für diesen Filter gibt es keine Spielziele.";
   renderGameHubCompletion(game);
 }
 
@@ -983,7 +990,9 @@ function renderAchievements(game) {
   document.querySelector("#achievement-score-label").textContent = `${progress.unlockedGamerscore} / ${progress.gamerscore} Gamerscore`;
   const list = document.querySelector("#achievement-list");
   list.replaceChildren();
-  achievements.forEach(achievement => {
+  const achievementFilter = document.querySelector("#achievement-filter")?.value || "all";
+  const visibleAchievements = achievements.filter(achievement => achievementFilter === "all" || (achievementFilter === "locked" ? achievement.unlocked !== true : achievement.unlocked === true));
+  visibleAchievements.forEach(achievement => {
     const item = document.createElement("li");
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
@@ -1019,7 +1028,10 @@ function renderAchievements(game) {
     item.append(label, remove);
     list.append(item);
   });
-  document.querySelector("#achievement-empty").hidden = achievements.length > 0;
+  const achievementEmpty = document.querySelector("#achievement-empty");
+  achievementEmpty.hidden = visibleAchievements.length > 0;
+  if (!achievements.length) achievementEmpty.textContent = "Noch keine Erfolge eingetragen.";
+  else if (!visibleAchievements.length) achievementEmpty.textContent = "Für diesen Filter gibt es keine Erfolge.";
   renderGameHubCompletion(game);
 }
 
@@ -1150,6 +1162,7 @@ function initGameHub() {
     renderObjectives(games.find(item => item.id === activeGameId));
     renderGames();
   };
+  document.querySelector("#objective-filter").addEventListener("change", () => { const game = readGames().find(item => item.id === activeGameId); if (game) renderObjectives(game); });
   document.querySelector("#objective-add-button").addEventListener("click", addObjectiveFromInput);
   document.querySelector("#new-objective").addEventListener("keydown", event => {
     if (event.key === "Enter") { event.preventDefault(); addObjectiveFromInput(); }
@@ -1168,6 +1181,7 @@ function initGameHub() {
     renderAchievements(games.find(item => item.id === activeGameId));
     renderGames();
   };
+  document.querySelector("#achievement-filter").addEventListener("change", () => { const game = readGames().find(item => item.id === activeGameId); if (game) renderAchievements(game); });
   document.querySelector("#achievement-add-button").addEventListener("click", addAchievementFromInput);
   document.querySelector("#new-achievement").addEventListener("keydown", event => {
     if (event.key === "Enter") { event.preventDefault(); addAchievementFromInput(); }

@@ -47,7 +47,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
         <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Einstellungen</a>
-        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.92.0</span></div>
+        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.93.0</span></div>
       </div>
     </aside>
 
@@ -523,6 +523,7 @@
             <input id="new-objective" maxlength="120" placeholder="Neues Ziel hinzufügen …" autocomplete="off">
             <button class="primary-button" id="objective-add-button" type="button">Hinzufügen</button>
           </div>
+          <label class="game-list-filter" for="objective-filter">Anzeigen <select id="objective-filter"><option value="all">Alle Spielziele</option><option value="open">Offene Ziele</option><option value="done">Erledigte Ziele</option></select></label>
           <ul id="objective-list" class="objective-list"></ul>
           <p id="objective-empty" class="objective-empty">Noch keine Ziele angelegt.</p>
         </section>
@@ -537,6 +538,7 @@
             <input id="new-achievement-score" type="number" min="0" max="1000" step="1" value="0" inputmode="numeric" aria-label="Gamerscore des Erfolgs">
             <button class="primary-button" id="achievement-add-button" type="button">Hinzufügen</button>
           </div>
+          <label class="game-list-filter" for="achievement-filter">Anzeigen <select id="achievement-filter"><option value="all">Alle Erfolge</option><option value="locked">Gesperrte Erfolge</option><option value="unlocked">Freigeschaltete Erfolge</option></select></label>
           <ul id="achievement-list" class="objective-list"></ul>
           <p id="achievement-empty" class="objective-empty">Noch keine Erfolge eingetragen.</p>
           <p class="game-modal-hint">Manuell eingetragene Erfolge – keine automatische Xbox-Synchronisierung.</p>
