@@ -63,7 +63,7 @@ export function normalizeScanBatch(input) {
       typeof item.name !== "string" || typeof item.fingerprint !== "string" ||
       !ALLOWED_TYPES.has(item.type) || !Number.isFinite(item.size) ||
       item.size <= 0 || item.size > MAX_FILE_BYTES ||
-      !["pending", "review"].includes(item.status)) continue;
+      !["pending", "review", "confirmed"].includes(item.status)) continue;
     const id = item.id.trim().slice(0, 80);
     const name = item.name.trim().slice(0, 180);
     const fingerprint = item.fingerprint.trim().slice(0, 500).toLowerCase();
@@ -73,7 +73,7 @@ export function normalizeScanBatch(input) {
     items.push({
       id, name, fingerprint,
       type: item.type, size: item.size, status: item.status,
-      detected: item.status === "review" && item.detected && typeof item.detected === "object" ? {
+      detected: ["review", "confirmed"].includes(item.status) && item.detected && typeof item.detected === "object" ? {
         gameName: String(item.detected.gameName || "").trim().slice(0, 100),
         summary: String(item.detected.summary || "").trim().slice(0, 300),
         confidence: Number.isFinite(Number(item.detected.confidence)) ? Math.min(1, Math.max(0, Number(item.detected.confidence))) : 0
