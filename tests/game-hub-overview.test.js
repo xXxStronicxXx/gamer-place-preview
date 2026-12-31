@@ -34,7 +34,19 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
   assert.match(app, /hubAchievements\.textContent/);
 });
 
-test('app and offline cache use release version 0.89.0', () => {
+test('app and offline cache use release version 0.90.0', () => {
   assert.match(app, /version:\s*"0\.89\.0"/);
   assert.match(sw, /gamer-place-shell-v0\.89\.0/);
+});
+
+
+test('Game Hub combines objectives and achievements into a live completion percentage', () => {
+  assert.match(html, /id="game-hub-completion"/);
+  assert.match(html, /id="game-hub-completion-bar"/);
+  assert.match(html, /role="progressbar"/);
+  assert.match(app, /function renderGameHubCompletion\(game\)/);
+  assert.match(app, /objectives\.filter\(item => item && item\.done === true\)/);
+  assert.match(app, /achievements\.filter\(item => item && item\.unlocked === true\)/);
+  assert.match(app, /bar\.setAttribute\("aria-valuenow", String\(percent\)\)/);
+  assert.match(css, /\.game-hub-completion-track/);
 });

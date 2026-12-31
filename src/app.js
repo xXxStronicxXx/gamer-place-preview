@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.89.0",
+  version: "0.90.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -962,6 +962,7 @@ function renderObjectives(game) {
     list.append(item);
   });
   document.querySelector("#objective-empty").hidden = objectives.length > 0;
+  renderGameHubCompletion(game);
 }
 
 function renderAchievements(game) {
@@ -1011,6 +1012,24 @@ function renderAchievements(game) {
     list.append(item);
   });
   document.querySelector("#achievement-empty").hidden = achievements.length > 0;
+  renderGameHubCompletion(game);
+}
+
+function renderGameHubCompletion(game) {
+  const objectives = Array.isArray(game.objectives) ? game.objectives : [];
+  const achievements = Array.isArray(game.achievements) ? game.achievements : [];
+  const total = objectives.length + achievements.length;
+  const completed = objectives.filter(item => item && item.done === true).length
+    + achievements.filter(item => item && item.unlocked === true).length;
+  const percent = total ? Math.round((completed / total) * 100) : 0;
+  const value = document.querySelector("#game-hub-completion");
+  const bar = document.querySelector("#game-hub-completion-bar");
+  if (value) value.textContent = total ? `${percent}%` : "Noch offen";
+  if (bar) {
+    bar.style.width = `${percent}%`;
+    bar.setAttribute("aria-valuenow", String(percent));
+    bar.setAttribute("aria-valuetext", total ? `${percent} Prozent abgeschlossen` : "Noch keine Ziele oder Erfolge erfasst");
+  }
 }
 
 function closeGameHub() {

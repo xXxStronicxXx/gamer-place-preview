@@ -1,3 +1,9 @@
+## Gamer Place v0.90.0
+
+- Game Hub zeigt jetzt einen kombinierten Gesamtfortschritt aus erledigten Spielzielen und freigeschalteten Erfolgen.
+- Prozentwert und Fortschrittsbalken aktualisieren sich direkt beim Abhaken oder Freischalten; ohne erfasste Einträge wird kein künstlicher Wert angezeigt.
+- Mobile Darstellung, barrierefreie Fortschrittsbeschreibung und Offline-Cache wurden aktualisiert.
+
 ## Gamer Place v0.89.0
 
 - Game-Hub-Navigation wertet jetzt den gemeinsamen Sichtbarkeitsstand aller Bereiche aus, statt nur die zuletzt gemeldeten Elemente zu vergleichen.
