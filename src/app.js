@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.51.0",
+  version: "0.52.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -51,6 +51,18 @@ function renderTutorialStep() {
   document.querySelector("#tutorial-progress-bar").style.width = `${((app.tutorialStep + 1) / tutorialSteps.length) * 100}%`;
   const next = document.querySelector("#tutorial-next");
   next.innerHTML = app.tutorialStep === tutorialSteps.length - 1 ? "Los geht's <span>↗</span>" : "Weiter <span>→</span>";
+}
+
+function initFeaturedDiscoveries() {
+  document.querySelectorAll("[data-featured-game]").forEach(card => {
+    card.addEventListener("click", () => {
+      const field = document.querySelector("#new-game-name");
+      if (field) {
+        field.value = card.dataset.featuredGame || "";
+        window.setTimeout(() => field.focus(), 120);
+      }
+    });
+  });
 }
 
 function initNavigation() {
@@ -1624,6 +1636,7 @@ function init() {
   document.documentElement.dataset.appVersion = app.version;
   document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
+  initFeaturedDiscoveries();
   initAuthUI();
   initSettings();
   initProfile();
