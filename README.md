@@ -1,3 +1,9 @@
+## Gamer Place v0.89.0
+
+- Game-Hub-Navigation wertet jetzt den gemeinsamen Sichtbarkeitsstand aller Bereiche aus, statt nur die zuletzt gemeldeten Elemente zu vergleichen.
+- Bei gleicher Sichtbarkeit entscheidet zusätzlich die Position im Dialog; angeklickte Bereiche werden sofort aktiv markiert.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden gemeinsam aktualisiert.
+
 # Gamer Place
 
 ## Gamer Place v0.88.0

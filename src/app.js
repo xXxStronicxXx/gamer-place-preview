@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.88.0",
+  version: "0.89.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1047,18 +1047,23 @@ function initGameHub() {
     .map(button => document.getElementById(button.dataset.gameHubTarget))
     .filter(Boolean);
   const gameHubModal = document.querySelector("#game-modal .game-modal");
+  const intersectionState = new Map();
+  const setActiveSection = targetId => {
+    jumpButtons.forEach(button => {
+      const active = button.dataset.gameHubTarget === targetId;
+      button.classList.toggle("is-active", active);
+      if (active) button.setAttribute("aria-current", "location");
+      else button.removeAttribute("aria-current");
+    });
+  };
   if ("IntersectionObserver" in window && gameHubModal && jumpTargets.length) {
     const sectionObserver = new IntersectionObserver(entries => {
-      const visible = entries
+      entries.forEach(entry => intersectionState.set(entry.target.id, entry));
+      const visible = [...intersectionState.values()]
         .filter(entry => entry.isIntersecting)
-        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
-      if (!visible) return;
-      jumpButtons.forEach(button => {
-        const active = button.dataset.gameHubTarget === visible.target.id;
-        button.classList.toggle("is-active", active);
-        if (active) button.setAttribute("aria-current", "location");
-        else button.removeAttribute("aria-current");
-      });
+        .sort((left, right) => right.intersectionRatio - left.intersectionRatio
+          || left.boundingClientRect.top - right.boundingClientRect.top)[0];
+      if (visible) setActiveSection(visible.target.id);
     }, { root: gameHubModal, rootMargin: "-72px 0px -58% 0px", threshold: [0, 0.15, 0.4, 0.7] });
     jumpTargets.forEach(target => sectionObserver.observe(target));
   }
@@ -1066,6 +1071,7 @@ function initGameHub() {
     button.addEventListener("click", () => {
       const target = document.getElementById(button.dataset.gameHubTarget);
       if (!target) return;
+      setActiveSection(target.id);
       target.scrollIntoView({ behavior: "smooth", block: "start" });
       button.blur();
     });
