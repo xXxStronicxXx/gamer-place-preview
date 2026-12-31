@@ -989,3 +989,17 @@ test("backup validation caps scan-map groups, total pins and cloud ID mappings",
   assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": tooManyMappings } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": { ["x".repeat(121)]: "123e4567-e89b-42d3-a456-426614174000" } } }).valid, false);
 });
+
+
+test("backup validation rejects duplicate gaming history IDs and deduplication keys", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  const event = { id: "history-a", title: "Session", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00.000Z" };
+  const duplicateIds = [event, { ...event, title: "Another title" }];
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": duplicateIds } }).valid, false);
+  const duplicateKeys = [
+    { ...event, id: "history-a", dedupeKey: "same-event" },
+    { ...event, id: "history-b", dedupeKey: "same-event" }
+  ];
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": duplicateKeys } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": [event] } }).valid, true);
+});
