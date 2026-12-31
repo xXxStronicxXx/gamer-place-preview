@@ -680,6 +680,14 @@ test("backup validation accepts a supported minimal backup", () => {
   assert.equal(validateBackup({ product: "Gamer Place", backupVersion: 1, data: { "gamer-place-demo-games": [] } }).valid, true);
 });
 
+test("backup validation accepts valid playtime and rejects invalid playtime", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-games": [{ id: "g1", name: "Game", platform: "xbox", playtimeMinutes: 125 }] } }).valid, true);
+  for (const playtimeMinutes of [-1, 1.5, "120", 10000001, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-games": [{ id: "g1", name: "Game", platform: "xbox", playtimeMinutes }] } }).valid, false);
+  }
+});
+
 test("backup validation rejects unknown data keys and duplicate or malformed games", () => {
   const base = { product: "Gamer Place", backupVersion: 1, data: {} };
   assert.equal(validateBackup({ ...base, data: { unexpected: true } }).valid, false);
