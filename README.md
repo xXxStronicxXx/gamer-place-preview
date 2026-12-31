@@ -1,5 +1,10 @@
 # Gamer Place
 
+## Gamer Place v0.84.1
+
+- Mobile Kopfzeile zeigt jetzt direkt den gespeicherten Spielernamen und das Profilbild.
+- Bibliotheks-Zusammenfassung kompakter gestaltet und optisch an die Xbox-App angenähert.
+
 ## Gamer Place v0.84.0
 
 - Mobile Startseite an die Xbox-App angelehnt: kompakter Kopfbereich mit Suche, reduzierte Startansicht und horizontale Game-Kacheln.
