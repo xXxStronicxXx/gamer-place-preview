@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.43.0
+
+- Rangliste der meistgespielten Titel zeigt jetzt zusätzlich die durchschnittliche Dauer pro Sitzung und den letzten erfassten Spielzeitpunkt.
+- Der letzte Spielzeitpunkt stammt ausschließlich aus gültigen Sitzungs-Zeitstempeln; fehlende Zeitstempel werden ausdrücklich gekennzeichnet.
+- Tests prüfen Durchschnitt und neuesten Zeitstempel je Spiel.
+
 ## Gamer Place v0.42.0
 
 - Gaming-Statistiken zeigen jetzt die fünf meistgespielten Titel anhand zugeordneter, manuell erfasster Spiel-Sitzungen.
