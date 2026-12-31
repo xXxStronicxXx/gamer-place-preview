@@ -71,7 +71,7 @@ function initNavigation() {
   function syncActiveNavigation() {
     const currentHash = window.location.hash || "#home";
     const labels = {
-      "#home": "HOME", "#games": "SPIELE & GAME HUBS", "#achievements": "ERFOLGE",
+      "#home": "HOME", "#games": "SPIELE & GAME HUBS", "#gaming-stats": "GAMING-STATISTIKEN", "#achievements": "ERFOLGE",
       "#history": "GAMING-HISTORY", "#scanner": "SMART SYNC", "#rewards": "REWARDS",
       "#community": "COMMUNITY", "#calendar": "KALENDER & NEWS", "#support": "SUPPORT",
       "#settings": "EINSTELLUNGEN"
