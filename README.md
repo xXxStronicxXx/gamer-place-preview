@@ -5,6 +5,7 @@
 - Backup-Prüfung in ein eigenes, testbares Modul ausgelagert.
 - Unbekannte Datenbereiche, ungültige Plattformen und doppelte Spiel-IDs werden vor der Wiederherstellung abgewiesen.
 - Größenlimits für Spieleliste, Gaming-History und Feedback schützen vor übergroßen Importdaten.
+- Die bestehende Backup-Version 1 bleibt kompatibel; die strengere Prüfung läuft vor dem Schreiben lokaler Daten.
 
 ## Gamer Place v0.39.10
 
