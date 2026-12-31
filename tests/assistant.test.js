@@ -63,3 +63,10 @@ test("assistant caps game context and rejects non-string messages", () => {
   assert.equal(context.games.length, 500);
   assert.match(getLocalAssistantReply({}, context), /Schreib mir kurz/);
 });
+
+test("assistant bounds history scanning before filtering malformed entries", () => {
+  const history = Array.from({ length: 10000 }, () => null);
+  history.push({ title: "Beyond input cap" });
+  const context = buildAssistantContext({ history });
+  assert.deepEqual(context.history, []);
+});
