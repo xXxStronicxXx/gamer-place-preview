@@ -34,7 +34,7 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
   assert.match(app, /hubAchievements\.textContent/);
 });
 
-test('app and offline cache use release version 0.96.0', () => {
+test('app and offline cache use release version 0.97.0', () => {
   assert.match(app, /version:\s*"0\.96\.0"/);
   assert.match(sw, /gamer-place-shell-v0\.96\.0/);
 });
@@ -94,7 +94,7 @@ test("Game Hub playtime sessions can be removed and totals are updated", () => {
 });
 
 test("Game Hub playtime sessions can be edited with validated duration and synchronized totals", () => {
-  assert.ok(app.includes("function updateGamePlaySession(eventId, nextDuration)"));
+  assert.ok(app.includes("function updateGamePlaySession(eventId, nextDuration, nextOccurredAt)"));
   assert.ok(app.includes("nextDuration < 1 || nextDuration > 1440"));
   assert.ok(app.includes("durationMinutes: nextDuration"));
   assert.ok(app.includes("nextDuration - session.durationMinutes"));
