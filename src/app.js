@@ -880,7 +880,7 @@ function initGames() {
     const result = addGame(currentGames, candidate);
     if (!result.added) {
       nameInput.setCustomValidity("");
-      showAppMessage("Dieses Spiel ist auf dieser Plattform bereits in deiner Bibliothek.", "error");
+      showAppMessage(result.reason === "limit" ? "Deine Bibliothek hat das Maximum von 2.000 Spielen erreicht." : "Dieses Spiel ist auf dieser Plattform bereits in deiner Bibliothek.", "error");
       return;
     }
     nameInput.setCustomValidity("");
