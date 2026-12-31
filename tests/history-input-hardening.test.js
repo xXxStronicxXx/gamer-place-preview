@@ -22,3 +22,35 @@ test("history search reads only string title and details values", () => {
   ];
   assert.deepEqual(filterHistoryEvents(events, { query: "halo" }).map(event => event.id), ["valid"]);
 });
+
+
+import { addHistoryEvent, updateHistoryEventTimestamp } from "../src/core/history.js";
+
+test("history insertion sorts malformed stored timestamps without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const existing = [
+    { id: "bad", occurredAt: hostile },
+    { id: "older", occurredAt: "2026-12-30T09:00:00.000Z" }
+  ];
+  const result = addHistoryEvent(existing, {
+    title: "New note", type: "note", occurredAt: "2026-12-31T10:00:00.000Z"
+  }, "new");
+  assert.equal(result.added, true);
+  assert.deepEqual(result.events.map(event => event.id), ["new", "older", "bad"]);
+  assert.equal(coerced, false);
+});
+
+test("history timestamp updates sort malformed stored timestamps without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const existing = [
+    { id: "bad", occurredAt: hostile },
+    { id: "target", occurredAt: "2026-12-30T09:00:00.000Z" },
+    { id: "older", occurredAt: "2026-12-29T09:00:00.000Z" }
+  ];
+  const result = updateHistoryEventTimestamp(existing, "target", "2026-12-31T10:00:00.000Z");
+  assert.equal(result.updated, true);
+  assert.deepEqual(result.events.map(event => event.id), ["target", "older", "bad"]);
+  assert.equal(coerced, false);
+});
