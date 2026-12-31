@@ -33,18 +33,20 @@
       <nav class="main-nav">
         <a class="nav-link active" href="#home" aria-current="page"><span class="nav-icon">⌂</span>Home</a>
         <a class="nav-link" href="#games"><span class="nav-icon">▣</span>Spiele</a>
+        <a class="nav-link" href="#games"><span class="nav-icon">◈</span>Game Hubs</a>
         <a class="nav-link" href="#achievements"><span class="nav-icon">🏆</span>Erfolge</a>
         <a class="nav-link" href="#history"><span class="nav-icon">◷</span>Gaming-History</a>
         <a class="nav-link" href="#scanner"><span class="nav-icon">⌗</span>Smart Sync</a>
         <a class="nav-link" href="#rewards"><span class="nav-icon">✧</span>Rewards</a>
         <a class="nav-link" href="#community"><span class="nav-icon">♧</span>Community</a>
+        <a class="nav-link" href="#community"><span class="nav-icon">♙</span>Freunde</a>
         <a class="nav-link" href="#calendar"><span class="nav-icon">▦</span>Kalender & News</a>
         <a class="nav-link" href="#support"><span class="nav-icon">?</span>Support</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
         <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Einstellungen</a>
-        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.51.0</span></div>
+        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.52.0</span></div>
       </div>
     </aside>
 
@@ -98,14 +100,54 @@
         <div class="hero-glow"></div>
         <div class="hero-content">
           <div class="hero-kicker"><span class="live-dot"></span> WILLKOMMEN ZURÜCK</div>
-          <h2>DEIN GAMING-<br><em>ZUHAUSE.</em></h2>
-          <p>Spiele, Erfolge und deine Gaming-Welt – alles an einem Ort.</p>
+          <h2>WILLKOMMEN<br><em>ZURÜCK.</em></h2>
+          <p>Deine Spiele. Deine Erfolge. Deine Gaming-Welt – alles an einem Ort.</p>
           <button class="primary-button" type="button" id="start-setup">Jetzt entdecken <span>↗</span></button>
         </div>
         
         <div class="hero-index">GP <span>—</span> 001</div>
       </section>
 
+      <section class="home-showcase" aria-label="Gamer Place Dashboard">
+        <div class="home-showcase-head">
+          <div><p class="eyebrow">DEINE GAMING-WELT</p><h2>Spiele entdecken</h2><p>Deine Favoriten als visuelle Game Hubs – füge sie deiner eigenen Bibliothek hinzu.</p></div>
+          <a class="text-link" href="#games">Bibliothek öffnen <span>↗</span></a>
+        </div>
+        <div class="showcase-grid">
+          <a class="showcase-game showcase-tactical" href="#games" data-featured-game="Call of Duty">
+            <span class="showcase-art"><span class="showcase-franchise">TACTICAL ACTION</span><b>CALL OF DUTY</b></span>
+            <span class="showcase-game-info"><strong>Call of Duty</strong><small>Taktik · Multiplayer · Kampagne</small></span>
+          </a>
+          <a class="showcase-game showcase-sandbox" href="#games" data-featured-game="Minecraft">
+            <span class="showcase-art"><span class="showcase-franchise">BUILD YOUR WORLD</span><b>MINECRAFT</b></span>
+            <span class="showcase-game-info"><strong>Minecraft</strong><small>Kreativität · Survival · Abenteuer</small></span>
+          </a>
+          <a class="showcase-game showcase-openworld" href="#games" data-featured-game="Grand Theft Auto V">
+            <span class="showcase-art"><span class="showcase-franchise">OPEN WORLD</span><b>GRAND THEFT AUTO</b></span>
+            <span class="showcase-game-info"><strong>Grand Theft Auto</strong><small>Open World · Story · Online</small></span>
+          </a>
+          <a class="showcase-game showcase-racing" href="#games" data-featured-game="Forza Horizon 5">
+            <span class="showcase-art"><span class="showcase-franchise">RACING</span><b>FORZA</b></span>
+            <span class="showcase-game-info"><strong>Forza Horizon</strong><small>Rennen · Tuning · Open Road</small></span>
+          </a>
+          <a class="showcase-game showcase-fantasy" href="#games" data-featured-game="Assassin's Creed">
+            <span class="showcase-art"><span class="showcase-franchise">ACTION ADVENTURE</span><b>ASSASSIN'S CREED</b></span>
+            <span class="showcase-game-info"><strong>Assassin's Creed</strong><small>Geschichte · Erkundung · Action</small></span>
+          </a>
+        </div>
+        <div class="home-feature-panels">
+          <a class="home-feature-card home-community-card" href="#community">
+            <span class="home-feature-icon">♧</span><span class="home-feature-copy"><small>GAMER PLACE COMMUNITY</small><strong>Gemeinsam mehr erleben.</strong><em>Community-Bereich öffnen ↗</em></span>
+          </a>
+          <a class="home-feature-card home-sync-card" href="#scanner">
+            <span class="home-feature-icon">⌗</span><span class="home-feature-copy"><small>SMART SYNC</small><strong>Deinen Fortschritt sammeln.</strong><em>Screenshots & Clips verwalten ↗</em></span>
+          </a>
+          <a class="home-feature-card home-achievement-card" href="#achievements">
+            <span class="home-feature-icon">♜</span><span class="home-feature-copy"><small>ERFOLGE & GAMERSCORE</small><strong>Jeder Erfolg zählt.</strong><em>Deine Erfolge ansehen ↗</em></span>
+          </a>
+        </div>
+        <p class="showcase-disclaimer">Die Karten sind Entdeckungs-Vorschauen. Sie fügen kein Spiel automatisch hinzu und zeigen keine erfundenen Spielstände.</p>
+      </section>
 
       <section class="mobile-library-summary" aria-label="Deine Spielesammlung">
         <div class="mobile-total-games"><span class="mobile-stat-icon">♧</span><div><small>Total Games</small><strong id="mobile-total-games">0</strong></div></div>
@@ -356,7 +398,7 @@
       <p><a href="https://www.igdb.com/partners" target="_blank" rel="noopener noreferrer">IGDB Partnerschaft & Nutzungsbedingungen ↗</a></p>
       <small>Bis zur Freigabe verwenden wir eigene Platzhaltergrafiken. Details stehen in v2/media/RIGHTS_AND_ATTRIBUTION.md.</small>
     </section>
-    <footer class="footer"><span>GAMER PLACE · <b id="app-version">v0.51.0</b></span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span><button class="footer-feedback" type="button" id="export-backup">Lokales Backup erstellen</button><button class="footer-feedback" type="button" id="open-feedback">Feedback & Fehler melden</button><button class="footer-feedback" type="button" id="open-diagnostics">Developer Assistant</button><a class="footer-feedback" href="#media-credits">Bildquellen & Rechte</a></footer>
+    <footer class="footer"><span>GAMER PLACE · <b id="app-version">v0.52.0</b></span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span><button class="footer-feedback" type="button" id="export-backup">Lokales Backup erstellen</button><button class="footer-feedback" type="button" id="open-feedback">Feedback & Fehler melden</button><button class="footer-feedback" type="button" id="open-diagnostics">Developer Assistant</button><a class="footer-feedback" href="#media-credits">Bildquellen & Rechte</a></footer>
     </main>
   </div>
 
