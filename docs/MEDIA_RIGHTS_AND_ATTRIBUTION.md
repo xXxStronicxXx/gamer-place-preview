@@ -70,6 +70,7 @@ RAWG nennt Attributionspflichten und Nutzungsgrenzen für den kostenlosen Zugang
 - [ ] Sichtbare IGDB-Attribution in der Oberfläche eingebaut
 - [ ] Serverumgebung und Secret-Verwaltung festgelegt
 - [ ] Datenschutzprüfung für Server-Logs, IP-Adressen und Suchanfragen abgeschlossen
+- [ ] Verteiltes Per-User-Rate-Limit und belastbares Caching implementiert und getestet
 - [ ] API-Abfragen, Rate Limits, Caching und Fehlerbehandlung getestet
 - [ ] Cover-Nutzung pro Quelle/Medium separat rechtlich geklärt
 - [ ] Keine unzulässigen Bild-URLs oder Medien im Frontend
@@ -79,6 +80,7 @@ RAWG nennt Attributionspflichten und Nutzungsgrenzen für den kostenlosen Zugang
 - [x] Trennung von Metadaten und Bildrechten dokumentiert
 - [x] Technische IGDB-Sicherheitsanforderungen dokumentiert
 - [x] RAWG als nicht hinreichende pauschale Cover-Freigabe bewertet
+- [x] Client-Vertrag für spätere authentifizierte Katalogsuche vorbereitet und lokal getestet
 - [ ] Live-API-Verbindung
 - [ ] Supabase Edge Function / Secrets
 - [ ] Öffentliche Cover-Auslieferung

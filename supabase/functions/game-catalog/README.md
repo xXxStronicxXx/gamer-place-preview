@@ -19,7 +19,9 @@ Never commit real values or a populated `.env` file.
 - Only POST requests with a short search query are accepted.
 - The function obtains and caches a Twitch app access token server-side.
 - IGDB fields are allow-listed; image fields are not queried or returned.
-- Request bodies are streamed and capped at 2 KiB; upstream responses are capped at 256 KiB.\n- Twitch and IGDB requests have a 10-second timeout.\n- Provider errors are returned without leaking upstream response bodies or credentials.\n- A distributed per-user request quota is still required before public production use; in-memory limits would not be reliable across serverless instances.
+- Request bodies are streamed and capped at 2 KiB; upstream responses are capped at 256 KiB.
+- Twitch and IGDB requests have a 10-second timeout.\n- Provider errors are returned without leaking upstream response bodies or credentials.\n- A distributed per-user request quota is still required before public production use; in-memory limits would not be reliable across serverless instances.
+- The current function has no distributed cache or quota store. Add both before enabling public search at scale.
 - CORS is not authentication. The JWT gateway check remains required.
 
 ## Not yet live
