@@ -976,3 +976,16 @@ test("weekly gaming activity includes the full first local calendar day across d
   assert.equal(stats.weeklyPlayActivity[0].date, [firstDay.getFullYear(), String(firstDay.getMonth() + 1).padStart(2, "0"), String(firstDay.getDate()).padStart(2, "0")].join("-"));
   assert.equal(stats.weeklyPlayActivity[0].minutes, 35);
 });
+
+
+test("backup validation caps scan-map groups, total pins and cloud ID mappings", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  const pin = { x: 0.5, y: 0.5, label: "Fundort" };
+  const tooManyPins = Object.fromEntries(Array.from({ length: 21 }, (_, index) => [`map-${index}`, Array(500).fill(pin)]));
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-scan-map-pins": tooManyPins } }).valid, false);
+  const tooManyGroups = Object.fromEntries(Array.from({ length: 2001 }, (_, index) => [`map-${index}`, []]));
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-scan-map-pins": tooManyGroups } }).valid, false);
+  const tooManyMappings = Object.fromEntries(Array.from({ length: 2001 }, (_, index) => [`game-${index}`, "123e4567-e89b-42d3-a456-426614174000"]));
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": tooManyMappings } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-cloud-game-id-map": { ["x".repeat(121)]: "123e4567-e89b-42d3-a456-426614174000" } } }).valid, false);
+});
