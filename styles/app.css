@@ -3116,3 +3116,16 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 .game-hub-jump-nav button:hover,.game-hub-jump-nav button:focus-visible{border-color:#70d783;background:#223329;outline:none}
 #objectives-panel,#achievements-panel,#playtime-panel,#game-notes{scroll-margin-top:58px}
 @media(max-width:600px){.game-hub-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 8px}.game-hub-overview>div{padding:10px}.game-hub-overview strong{font-size:10px}.game-hub-jump-nav{margin-bottom:10px}.game-hub-jump-nav button{padding:8px 11px}}
+
+
+/* Gamer Place v0.86.0 — richer, status-aware game library cards */
+.library-cover-art{min-height:188px}
+.library-cover-art .cover-status{position:absolute;top:11px;right:11px;z-index:2;max-width:calc(100% - 22px);padding:6px 9px;border:1px solid #ffffff24;border-radius:5px;background:#0b1210d9;color:#dce8df;font-size:7px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.library-cover-art .cover-status.is-active{border-color:#6bbd7c88;background:#172b20e8;color:#b9efc2}
+.library-cover-art .cover-status.is-complete{border-color:#bca66c88;background:#2c2819e8;color:#f0d99c}
+.library-cover-art .cover-status.is-pending{border-color:#a2adb588;background:#182027e8;color:#d1dce4}
+.library-game .game-card-status{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:5px 8px;border:1px solid #394640;border-radius:5px;background:#111a15;color:#c7d7ca;font-size:8px;font-weight:750}
+.library-game .game-card-status[data-status="In Arbeit"]{border-color:#52795a;background:#19291d;color:#b9e8c0}
+.library-game .game-card-status[data-status="Abgeschlossen"]{border-color:#75633b;background:#282316;color:#ead69e}
+.library-game .game-card-status[data-status="Nicht begonnen"]{border-color:#394750;background:#172027;color:#c4d0d9}
+.game-card-stats .game-card-playtime{border-color:#42634a;background:#17251b;color:#bce6c2}
