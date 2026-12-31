@@ -2230,3 +2230,91 @@ body{background:#080a0e}
  .showcase-art{height:150px}
  .home-showcase-head>.text-link{font-size:9px}
 }
+
+
+/* v0.53.0 — Xbox-green identity, extended cover library and rich community panels */
+:root{--gold:#70e184;--gold2:#a9efb2;--green:#70e184}
+.primary-button{background:linear-gradient(135deg,#83ef95,#42b85d)!important;border-color:#70e184!important;color:#07130b!important;box-shadow:0 6px 18px #42c85a24!important}
+.primary-button:hover{background:#a1f2ad!important;border-color:#a1f2ad!important}
+.hero-kicker{border-color:#70e18466!important;background:#102719!important;color:#a9efb2!important}
+.hero-kicker .live-dot{background:#70e184!important;box-shadow:0 0 12px #70e18499!important}
+.hero-content h2 em{color:#8eeba0!important}
+.text-link,.feature-arrow{color:#8eeba0!important}
+.rank-badge{border-color:#397e4a!important;background:#10281a!important;color:#a9efb2!important}
+.xp-track span,.rank-command-track span,.stats-mini-track i{background:linear-gradient(90deg,#35b95a,#8df2a0)!important}
+.right-rail .rail-xp span{background:linear-gradient(90deg,#35b95a,#8df2a0)!important;box-shadow:0 0 12px #70e18444!important}
+.mobile-nav a.active{background:linear-gradient(145deg,#173522,#101c14)!important;color:#a9efb2!important}
+.mobile-nav a.active span{color:#70e184!important;filter:drop-shadow(0 0 7px #70e18455)!important}
+.showcase-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.showcase-art{height:190px}
+.showcase-art b{color:#fff}
+.showcase-sandbox .showcase-art{background-image:url("../assets/cover-sandbox.svg")}
+.showcase-western .showcase-art{background-image:url("../assets/cover-western.svg")}
+.showcase-horror .showcase-art{background-image:url("../assets/cover-horror.svg")}
+.showcase-scifi .showcase-art{background-image:url("../assets/cover-scifi.svg")}
+.showcase-game-info small{color:#aab8b0}
+.home-feature-card{border-color:#2b4435;background:linear-gradient(135deg,#17251c,#101820)}
+.home-feature-icon{border-color:#3a7047;background:#13291a;color:#8eeba0}
+.home-feature-copy small{color:#8eeba0}
+.community-showcase,.release-showcase{margin:34px 0;padding:20px;border:1px solid #293a31;border-radius:15px;background:linear-gradient(145deg,#101a16,#0b1115 72%);box-shadow:0 16px 38px #0005}
+.section-subtitle{margin:7px 0 0;color:#9daaa4;font-size:12px}
+.community-feature{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;min-height:180px;overflow:hidden;border:1px solid #2d4435;border-radius:12px;background:#101b16}
+.community-feature-art{position:relative;display:flex;align-items:end;justify-content:space-between;padding:18px;background:linear-gradient(0deg,#060d0ae8,transparent 65%),url("../assets/hero-ops.svg") 66% 45%/cover}
+.community-feature-art span{font-size:clamp(25px,3vw,42px);font-weight:900;line-height:.9;letter-spacing:-.06em;color:#e8f4e9}
+.community-feature-art i{font-size:38px;font-style:normal;color:#8eeba0;text-shadow:0 0 18px #70e18488}
+.community-feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px}
+.community-feature-copy .eyebrow{color:#8eeba0}
+.community-feature-copy h3{margin:5px 0 8px;font-size:clamp(19px,2vw,27px);letter-spacing:-.04em}
+.community-feature-copy p:not(.eyebrow){max-width:470px;color:#aab6ae;font-size:12px;line-height:1.55}
+.community-status,.club-state,.release-state{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid #39784a;border-radius:20px;background:#102719;color:#9aefaa;font-size:8px;font-weight:800;letter-spacing:.08em}
+.community-club-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.community-club{min-width:0;display:grid;gap:7px;padding:14px;border:1px solid #303b37;border-radius:10px;background:linear-gradient(145deg,#18221d,#10151a)}
+.club-symbol{width:34px;height:34px;display:grid;place-items:center;border:1px solid #39784a;border-radius:9px;background:#102719;color:#8eeba0;font-size:19px}
+.community-club strong{font-size:12px}
+.community-club small{font-size:9px;color:#9eaaa2}
+.community-club .club-state{justify-self:start;margin-top:2px;font-size:7px}
+.community-disclaimer{margin:12px 0 0;color:#7e8d84;font-size:9px}
+.release-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.release-feature{min-height:185px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;overflow:hidden;padding:17px;border:1px solid #303b37;border-radius:11px;background:linear-gradient(0deg,#080d0bee,#0b1214a8 62%,#0b121455)}
+.release-feature:before{content:"";position:absolute;inset:0;opacity:.8;background-size:cover;background-position:center;z-index:0}
+.release-news:before{background-image:url("../assets/cover-scifi.svg")}
+.release-calendar:before{background-image:url("../assets/cover-racing.svg")}
+.release-updates:before{background-image:url("../assets/cover-ops.svg")}
+.release-feature>*{position:relative;z-index:1}
+.release-icon{font-size:24px;color:#8eeba0;margin-bottom:12px}
+.release-feature>small{font-size:8px;letter-spacing:.15em;color:#a9efb2;font-weight:800}
+.release-feature>strong{font-size:15px;margin-top:5px}
+.release-feature>p{font-size:10px;line-height:1.45;color:#c1cbc4;margin:6px 0 10px}
+.release-state{font-size:7px}
+.cover-western .library-cover-art{background-image:url("../assets/cover-western.svg")}
+.cover-horror .library-cover-art{background-image:url("../assets/cover-horror.svg")}
+.cover-scifi .library-cover-art{background-image:url("../assets/cover-scifi.svg")}
+.cover-sandbox .library-cover-art{background-image:url("../assets/cover-sandbox.svg")}
+.cover-anime .library-cover-art{background-image:url("../assets/cover-anime.svg")}
+.game-art-western{background-image:url("../assets/cover-western.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-horror{background-image:url("../assets/cover-horror.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-scifi{background-image:url("../assets/cover-scifi.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-sandbox{background-image:url("../assets/cover-sandbox.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-anime{background-image:url("../assets/cover-anime.svg")!important;background-size:cover!important;background-position:center!important}
+.game-status,.game-art-label{color:#a9efb2!important}
+.game-tile-status.is-active{border-color:#397e4a!important;background:#102719!important;color:#a9efb2!important}
+.game-card-progress span,.game-progress span{background:linear-gradient(90deg,#35b95a,#8df2a0)!important}
+@media(max-width:1180px){.community-club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .showcase-art{height:165px}
+ .community-showcase,.release-showcase{margin:25px 0;padding:13px;border-radius:12px}
+ .community-feature{grid-template-columns:1fr}
+ .community-feature-art{min-height:135px}
+ .community-feature-copy{padding:16px}
+ .community-feature-copy h3{font-size:20px}
+ .community-feature-copy p:not(.eyebrow){font-size:11px}
+ .community-club-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .community-club{padding:11px}
+ .community-club strong{font-size:11px}
+ .community-club small{font-size:8px;line-height:1.35}
+ .community-club .club-state{font-size:6px}
+ .release-feature-grid{grid-template-columns:1fr;gap:9px}
+ .release-feature{min-height:135px}
+}
+@media(max-width:390px){.showcase-art{height:145px}.community-club-grid{grid-template-columns:1fr 1fr}}
