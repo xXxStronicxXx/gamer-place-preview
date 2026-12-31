@@ -44,7 +44,7 @@ export function setScanDetection(batch, itemId, detection) {
   if (!batch || !Array.isArray(batch.items) || !batch.items.some(item => item && typeof item === "object" && item.id === itemId)) return batch;
   const allowed = detection && typeof detection === "object" && !Array.isArray(detection) ? detection : {};
   const confidence = allowed.confidence;
-  return { ...batch, items: batch.items.map(item => item.id === itemId ? {
+  return { ...batch, items: batch.items.map(item => item && item.id === itemId ? {
     ...item, status: "review", detected: {
       gameName: typeof allowed.gameName === "string" ? allowed.gameName.trim().slice(0, 100) : "",
       summary: typeof allowed.summary === "string" ? allowed.summary.trim().slice(0, 300) : "",
