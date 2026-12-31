@@ -29,3 +29,31 @@ test("cloud preview does not coerce objective or achievement completion flags", 
     "completed", "unknown", "unknown"
   ]);
 });
+
+
+test("cloud preview emits each objective and achievement key at most once per game", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{
+      id: "local-game-1",
+      name: "Halo",
+      platform: "xbox",
+      objectives: [
+        { id: "objective-1", done: true },
+        { id: "objective-1", done: false },
+        { id: "objective-2", done: false }
+      ],
+      achievements: [
+        { id: "achievement-1", unlocked: true },
+        { id: "achievement-1", unlocked: false }
+      ]
+    }],
+    gameIdMap: { "local-game-1": "123e4567-e89b-42d3-a456-426614174001" }
+  });
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.preview.game_progress.map(item => item.item_key), [
+    "objective-1", "objective-2", "achievement-1"
+  ]);
+  assert.equal(result.warnings.filter(warning => warning.includes("eindeutige gültige ID")).length, 2);
+});
