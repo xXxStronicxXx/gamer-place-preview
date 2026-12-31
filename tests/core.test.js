@@ -796,7 +796,6 @@ test("backup validation rejects malformed gaming history records", () => {
 });
 
 
-import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
 test("gaming history accepts dedicated play-session events and filters them", () => {
   const session = addHistoryEvent([], { type: "play-session", title: "Spielzeit erfasst: Testspiel", details: "90 Minuten hinzugefügt · Gesamt 1 Std. 30 Min.", gameId: "g1", durationMinutes: 90 }, "session-1");
