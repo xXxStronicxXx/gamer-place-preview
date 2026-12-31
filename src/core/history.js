@@ -63,7 +63,7 @@ export function filterHistoryEvents(events, filters = {}) {
   const source = String(filters.source || "");
   const query = String(filters.query || "").trim().toLocaleLowerCase();
   const localDayBoundary = (value, addDays = 0) => {
-    if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
     const [year, month, day] = value.split("-").map(Number);
     const date = new Date(year, month - 1, day);
     if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
