@@ -31,6 +31,6 @@ test('Game Hub section buttons retain smooth scrolling and active state updates'
 });
 
 test('app and offline cache use release version 0.90.0', () => {
-  assert.match(app, /version:\s*"0\.89\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.89\.0/);
+  assert.match(app, /version:\s*"0\.90\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.90\.0/);
 });
