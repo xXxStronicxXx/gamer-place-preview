@@ -56,9 +56,17 @@ export function buildGamingStats(games = [], history = []) {
   const topPlayedGames = [...playtimeByGame.values()].map(game => ({ ...game, averageMinutes:Math.round(game.minutes / game.sessions) })).sort((a,b) => b.minutes-a.minutes || b.sessions-a.sessions || a.name.localeCompare(b.name,"de")).slice(0,5);
   const now = Date.now();
   const weekStart = now - 7 * 86400000;
+  const localDateKey = date => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+  };
   const weeklyPlayActivity = Array.from({length:7}, (_, index) => {
-    const date = new Date(now - (6 - index) * 86400000);
-    return { date: date.toISOString().slice(0,10), label: new Intl.DateTimeFormat("de-DE", { weekday:"short", timeZone:"UTC" }).format(date).replace(".", ""), sessions:0, minutes:0 };
+    const date = new Date(now);
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() - (6 - index));
+    return { date: localDateKey(date), label: new Intl.DateTimeFormat("de-DE", { weekday:"short" }).format(date).replace(".", ""), sessions:0, minutes:0 };
   });
   const activityByDate = new Map(weeklyPlayActivity.map(day => [day.date, day]));
   for (const event of events) {
@@ -67,13 +75,13 @@ export function buildGamingStats(games = [], history = []) {
       stats.sessionMinutes += event.durationMinutes;
       const sessionTime = Date.parse(event?.occurredAt || "");
       if (Number.isFinite(sessionTime) && sessionTime >= weekStart && sessionTime <= now) {
-        const day = activityByDate.get(new Date(sessionTime).toISOString().slice(0,10));
+        const day = activityByDate.get(localDateKey(new Date(sessionTime)));
         if (day) { day.sessions++; day.minutes += event.durationMinutes; }
       }
     }
     const time = Date.parse(event?.occurredAt || "");
-    if (!Number.isFinite(time) || time < weekStart || time > Date.now()) continue;
-    stats.activeDays.add(new Date(time).toISOString().slice(0, 10));
+    if (!Number.isFinite(time) || time < weekStart || time > now) continue;
+    stats.activeDays.add(localDateKey(new Date(time)));
     stats.recentEvents++;
   }
   const names = { xbox:"Xbox", playstation:"PlayStation", pc:"PC", nintendo:"Nintendo", other:"Andere" };
