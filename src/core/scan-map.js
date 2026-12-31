@@ -28,7 +28,7 @@ export function initScanMap(picker) {
     let games = [];
     try { const saved = JSON.parse(localStorage.getItem("gamer-place-demo-games") || "[]"); games = Array.isArray(saved) ? saved : []; } catch { games = []; }
     gameSelect.replaceChildren(new Option("Kein Spiel zugeordnet", ""));
-    games.forEach(game => { if (game && typeof game.id === "string" && typeof game.name === "string") gameSelect.add(new Option(game.name, game.id)); });
+    games.slice(0, 2000).forEach(game => { if (game && typeof game.id === "string" && typeof game.name === "string") gameSelect.add(new Option(game.name, game.id)); });
     if (games.some(game => game?.id === selected)) gameSelect.value = selected;
   }
 
