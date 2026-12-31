@@ -38,3 +38,13 @@ test('mobile home uses a compact Xbox-inspired feed instead of the oversized her
   assert.match(redesign, /\.showcase-grid\s*\{[^}]*overflow-x:\s*auto/s);
   assert.match(redesign, /\.mobile-nav\s*\{[^}]*position:\s*fixed/s);
 });
+
+
+test('mobile header reflects the saved player identity and keeps search accessible', () => {
+  const redesign = css.slice(css.lastIndexOf('/* Gamer Place 0.84.1'));
+  assert.match(html, /id="mobile-player-name"/);
+  assert.match(html, /id="mobile-open-profile"/);
+  assert.match(redesign, /\.mobile-player-name\s*\{/);
+  assert.match(redesign, /\.mobile-brand \.mobile-avatar\s*\{[^}]*order:\s*-1/s);
+  assert.match(redesign, /\.topbar-search\s*\{[^}]*order:\s*4/s);
+});
