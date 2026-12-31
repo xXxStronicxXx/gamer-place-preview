@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.85.0",
+  version: "0.85.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -883,6 +883,8 @@ function openGameHub(id) {
   activeGameId = id;
   document.querySelector("#game-modal-title").textContent = game.name;
   document.querySelector("#game-modal-platform").textContent = game.platform.toUpperCase();
+  document.querySelector("#game-hub-status").textContent = game.progress || "Nicht begonnen";
+  document.querySelector("#game-hub-playtime").textContent = formatPlaytime(game.playtimeMinutes || 0);
   app.gameCoverData = validateGameCover(game.coverData).value;
   renderGameCoverPreview(app.gameCoverData);
   document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
@@ -901,6 +903,8 @@ function renderObjectives(game) {
   const objectives = Array.isArray(game.objectives) ? game.objectives : [];
   const progress = getObjectiveProgress(objectives);
   document.querySelector("#objective-progress-label").textContent = `${progress.completed} / ${progress.total} erledigt`;
+  const hubObjectives = document.querySelector("#game-hub-objectives");
+  if (hubObjectives) hubObjectives.textContent = `${progress.completed} / ${progress.total}`;
   document.querySelector("#objective-progress-bar").style.width = `${progress.percent}%`;
   const list = document.querySelector("#objective-list");
   list.replaceChildren();
@@ -934,6 +938,8 @@ function renderAchievements(game) {
   const achievements = Array.isArray(game.achievements) ? game.achievements : [];
   const progress = getAchievementProgress(achievements);
   document.querySelector("#achievement-progress-label").textContent = `${progress.unlocked} / ${progress.total} freigeschaltet`;
+  const hubAchievements = document.querySelector("#game-hub-achievements");
+  if (hubAchievements) hubAchievements.textContent = `${progress.unlocked} / ${progress.total}`;
   document.querySelector("#achievement-progress-bar").style.width = `${progress.percent}%`;
   document.querySelector("#achievement-score-label").textContent = `${progress.unlockedGamerscore} / ${progress.gamerscore} Gamerscore`;
   const list = document.querySelector("#achievement-list");
@@ -996,6 +1002,8 @@ function addGamePlaytime(minutes) {
   if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielzeit konnte nicht gespeichert werden.", "error"); return; }
   input.value = "";
   document.querySelector("#game-playtime-total").textContent = formatPlaytime(next);
+  const hubPlaytime = document.querySelector("#game-hub-playtime");
+  if (hubPlaytime) hubPlaytime.textContent = formatPlaytime(next);
   recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId, durationMinutes: minutes });
   renderGames();
   renderHistory();
@@ -1004,6 +1012,14 @@ function addGamePlaytime(minutes) {
 }
 
 function initGameHub() {
+  document.querySelectorAll("[data-game-hub-target]").forEach(button => {
+    button.addEventListener("click", () => {
+      const target = document.getElementById(button.dataset.gameHubTarget);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      button.blur();
+    });
+  });
   document.querySelector("#game-playtime-add").addEventListener("click", () => {
     addGamePlaytime(Number(document.querySelector("#game-playtime-input").value));
   });
