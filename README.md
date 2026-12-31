@@ -1,5 +1,13 @@
 # Gamer Place
 
+## Gamer Place v0.49.0
+
+- Hero-Bereich mit stärkerer cineastischer Bildstaffelung, besserer Textlesbarkeit und abgestimmtem Xbox-Grün verfeinert.
+- Spielkacheln erhalten klarere Statuskennzeichnung, stärkere Bildabdunklung und bessere Lesbarkeit der Titel.
+- Dezente Hover-Rückmeldung für Desktop; reduzierte Bewegung bleibt berücksichtigt.
+- Rechte Spielerleiste und XP-Anzeige visuell an das Dashboard angepasst.
+- App-Version, sichtbare Build-Kennung und Service-Worker-Cache synchronisiert.
+
 ## Gamer Place v0.48.0
 
 - Mobile Navigation auf vier gleich breite Tabs mit klarer Icon-/Text-Hierarchie verfeinert.
