@@ -90,3 +90,20 @@ test("scan batch helpers safely ignore malformed entries", () => {
 function requireScanSummary(batch) {
   return getScanBatchSummary(batch);
 }
+
+
+test("scan batch summary counts only structurally valid items without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const batch = {
+    id: "batch",
+    items: [
+      { id: "valid", fingerprint: "shot", name: "shot.png", type: "image/png", size: 10, status: "pending" },
+      { id: hostile, fingerprint: "bad", name: "bad.png", type: "image/png", size: 10, status: "pending" },
+      { id: "bad-status", fingerprint: "bad-status", name: "bad-status.png", type: "image/png", size: 10, status: hostile },
+      { id: "bad-size", fingerprint: "bad-size", name: "bad-size.png", type: "image/png", size: Infinity, status: "review" }
+    ]
+  };
+  assert.deepEqual(getScanBatchSummary(batch), { total: 1, pending: 1, review: 0, confirmed: 0 });
+  assert.equal(coerced, false);
+});
