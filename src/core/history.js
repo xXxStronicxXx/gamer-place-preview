@@ -9,6 +9,7 @@ const ALLOWED_TYPES = new Set([
   "collectible-found", "note", "play-session", "manual-sync-confirmed", "level-up", "prestige"
 ]);
 const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
+const textValue = value => typeof value === "string" ? value : "";
 export const MAX_HISTORY_EVENTS = 10000;
 
 export function createHistoryEvent(input, id = `history-${Date.now()}`) {
@@ -63,10 +64,10 @@ export function addHistoryEvent(events, input, id) {
 export function filterHistoryEvents(events, filters = {}) {
   if (!Array.isArray(events)) return [];
   filters = filters && typeof filters === "object" && !Array.isArray(filters) ? filters : {};
-  const type = String(filters.type || "");
-  const gameId = String(filters.gameId || "");
-  const source = String(filters.source || "");
-  const query = String(filters.query || "").trim().toLocaleLowerCase();
+  const type = textValue(filters.type);
+  const gameId = textValue(filters.gameId);
+  const source = textValue(filters.source);
+  const query = textValue(filters.query).trim().toLocaleLowerCase();
   const localDayBoundary = (value, addDays = 0) => {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
     const [year, month, day] = value.split("-").map(Number);
@@ -87,7 +88,7 @@ export function filterHistoryEvents(events, filters = {}) {
     (!source || event.source === source) &&
     Date.parse(event.occurredAt) >= from && Date.parse(event.occurredAt) < to &&
     (!query || [event.title, event.details].some(value =>
-      String(value || "").toLocaleLowerCase().includes(query)
+      textValue(value).toLocaleLowerCase().includes(query)
     ))
   );
 }
