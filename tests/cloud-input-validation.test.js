@@ -111,3 +111,30 @@ test("cloud preview normalizes supported string and numeric timestamps once", ()
   assert.equal(result.preview.user_games[0].created_at, "2026-12-30T10:00:00.000Z");
   assert.equal(typeof result.preview.user_games[0].updated_at, "string");
 });
+
+
+test("cloud preview ignores malformed nested text values without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{
+      id: "local-1", name: "Example", platform: "xbox",
+      objectives: [{ id: hostile, done: true }],
+      achievements: [{ id: hostile, unlocked: true }]
+    }],
+    history: [{
+      type: hostile, source: hostile, title: hostile, details: hostile,
+      occurredAt: "2026-12-31T12:00:00.000Z", dedupeKey: hostile
+    }],
+    gameIdMap: { "local-1": "123e4567-e89b-42d3-a456-426614174001" },
+    profile: { name: hostile, bio: hostile, avatarStyle: hostile, background: hostile }
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.user_games.length, 1);
+  assert.equal(result.preview.game_progress.length, 0);
+  assert.equal(result.preview.game_history.length, 0);
+  assert.equal(result.preview.player_profiles[0].display_name, "Player");
+  assert.equal(result.preview.player_profiles[0].bio, "");
+  assert.equal(coerced, false);
+});
