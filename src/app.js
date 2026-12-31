@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.65.0",
+  version: "0.66.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -794,12 +794,16 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
     remove.textContent = "Aus Bibliothek entfernen";
     remove.setAttribute("aria-label", `${game.name} entfernen`);
     remove.addEventListener("click", () => {
+      if (!window.confirm(`„${game.name}“ wirklich aus deiner Bibliothek entfernen? Spielziele, Erfolge und Notizen dieses lokalen Eintrags werden dabei ebenfalls entfernt.`)) return;
       const remaining = removeGameById(readGames(), game.id);
       if (!writeJson("gamer-place-demo-games", remaining)) {
         showAppMessage("Spiel konnte nicht entfernt werden. Bitte prüfe den Gerätespeicher.", "error");
         return;
       }
+      recordHistory({ type: "game-removed", title: `Spiel entfernt: ${game.name}`, details: `Plattform: ${game.platform}`, gameId: game.id, dedupeKey: `game-removed:${game.id}:${Date.now()}` });
       renderGames();
+      renderHistory();
+      showAppMessage("Spiel wurde aus deiner lokalen Bibliothek entfernt.", "success");
     });
     card.append(open, remove);
     list.append(card);
