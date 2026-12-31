@@ -765,6 +765,21 @@ test("gaming statistics aggregate game status, objectives, achievements and plat
   assert.deepEqual(stats.platforms.map(item=>[item.name,item.count]),[["Xbox",2],["PC",1]]);
 });
 
+test("most-played games include latest session timestamp and average duration", () => {
+  const games = [{ id:"g1", name:"Halo" }, { id:"g2", name:"Forza" }];
+  const history = [
+    { type:"play-session", gameId:"g1", durationMinutes:60, occurredAt:"2026-12-29T18:00:00.000Z" },
+    { type:"play-session", gameId:"g1", durationMinutes:90, occurredAt:"2026-12-30T20:30:00.000Z" },
+    { type:"play-session", gameId:"g2", durationMinutes:45, occurredAt:"2026-12-28T10:00:00.000Z" }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.equal(stats.topPlayedGames[0].name, "Halo");
+  assert.equal(stats.topPlayedGames[0].minutes, 150);
+  assert.equal(stats.topPlayedGames[0].averageMinutes, 75);
+  assert.equal(stats.topPlayedGames[0].lastPlayedAt, "2026-12-30T20:30:00.000Z");
+  assert.equal(stats.topPlayedGames[1].averageMinutes, 45);
+});
+
 test("gaming statistics aggregate structured play-session durations", () => {
   const stats = buildGamingStats([], [
     { type: "play-session", durationMinutes: 90, occurredAt: new Date().toISOString() },
