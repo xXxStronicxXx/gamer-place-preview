@@ -25,3 +25,11 @@ test("all in-page navigation links resolve or use the known profile modal hash",
   const missing = [...new Set(targets.filter(target => !ids.has(target)))];
   assert.deepEqual(missing, ["profile"], "the profile link is the only intentional modal hash");
 });
+
+
+test("gaming history exposes a per-game filter and a one-step filter reset", () => {
+  assert.match(html, /id="history-game"/);
+  assert.match(html, /id="history-reset"/);
+  assert.match(app, /filterHistoryEvents\(readHistory\(\), \{ type, source, gameId, query, from, to \}\)/);
+  assert.match(app, /#history-reset/);
+});
