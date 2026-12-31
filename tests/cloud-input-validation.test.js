@@ -138,3 +138,26 @@ test("cloud preview ignores malformed nested text values without coercion", () =
   assert.equal(result.preview.player_profiles[0].bio, "");
   assert.equal(coerced, false);
 });
+
+
+test("cloud preview skips padded progress IDs and omits padded history deduplication keys", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{
+      id: "local-1", name: "Example", platform: "xbox",
+      objectives: [{ id: " objective-1 ", done: true }],
+      achievements: [{ id: "achievement-1 ", unlocked: true }]
+    }],
+    history: [{
+      id: "history-1", type: "note", source: "manual", title: "Note",
+      occurredAt: "2026-12-31T12:00:00.000Z", dedupeKey: " duplicate-key "
+    }],
+    gameIdMap: { "local-1": "123e4567-e89b-42d3-a456-426614174001" }
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.game_progress.length, 0);
+  assert.equal(result.preview.game_history.length, 1);
+  assert.equal(result.preview.game_history[0].dedupe_key, null);
+  assert.ok(result.warnings.some(warning => warning.includes("Ziel")));
+  assert.ok(result.warnings.some(warning => warning.includes("Erfolg")));
+});
