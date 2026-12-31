@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats } from "./core/stats.js";
 
 const app = {
-  version: "0.39.18",
+  version: "0.40.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -500,7 +500,7 @@ function renderGamingStats(stats) {
   put("#stats-objectives", stats.completedObjectives + " / " + stats.totalObjectives);
   put("#stats-achievements", stats.unlockedAchievements + " / " + stats.totalAchievements);
   put("#stats-gamerscore", stats.unlockedGamerscore.toLocaleString("de-DE") + " G");
-  put("#stats-playtime", stats.totalPlaytimeHours.toLocaleString("de-DE") + " Std. " + stats.remainingPlaytimeMinutes + " Min.");
+  put("#stats-playtime", stats.totalPlaytimeHours.toLocaleString("de-DE") + " Std. " + stats.remainingPlaytimeMinutes + " Min.");\n  put("#stats-sessions", String(stats.playSessions));\n  put("#stats-session-time", stats.sessionHours + " Std. " + stats.sessionRemainingMinutes + " Min.");\n  put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
   put("#stats-completion-percent", stats.completionPercent + "%");
@@ -823,7 +823,7 @@ function initGameHub() {
     if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielzeit konnte nicht gespeichert werden.", "error"); return; }
     input.value = "";
     document.querySelector("#game-playtime-total").textContent = formatPlaytime(next);
-    recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId });
+    recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId, durationMinutes: minutes });
     renderGames();
     renderHistory();
     showAppMessage("Spielzeit wurde gespeichert.", "success");
