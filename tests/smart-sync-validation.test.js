@@ -193,7 +193,7 @@ test("Smart Sync stops scanning file collections after the first item beyond its
   assert.equal(result.added, 30);
   assert.equal(result.rejected.length, 1);
   assert.equal(result.rejected[0].reason, "limit");
-  assert.equal(visited, MAX_ITEMS + 1);
+  assert.equal(visited, 31);
 });
 
 test("Smart Sync mutators leave oversized untrusted batches untouched", () => {
