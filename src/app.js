@@ -131,7 +131,9 @@ function renderProfile(profile) {
   const avatarMarks = { initials: profile?.name ? initials(profile.name) : "GP", pilot: "✦", ghost: "◈", crown: "♛", bolt: "ϟ", orbit: "◎" };
   const mark = avatarMarks[profile?.avatarStyle || "initials"] || avatarMarks.initials;
   document.querySelectorAll(".profile-chip strong").forEach(node => node.textContent = name);
-  document.querySelectorAll(".profile-chip .avatar, #rail-avatar, #profile-preview-avatar").forEach(node => {
+  const mobileName = document.querySelector("#mobile-player-name");
+  if (mobileName) mobileName.textContent = name;
+  document.querySelectorAll(".profile-chip .avatar, #rail-avatar, #profile-preview-avatar, #mobile-open-profile").forEach(node => {
     node.textContent = mark;
     node.style.backgroundImage = profile?.avatarData ? `url("${profile.avatarData}")` : "";
     node.classList.toggle("has-custom-image", Boolean(profile?.avatarData));
