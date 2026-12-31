@@ -15,8 +15,9 @@ const HISTORY_TYPES = new Set([
 const HISTORY_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 
 function safeDate(value, fallback = null) {
-  const date = value ? new Date(value) : null;
-  return date && Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
+  if ((typeof value !== "string" && typeof value !== "number") || !value) return fallback;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
 }
 
 function cleanObject(value) {
@@ -69,14 +70,16 @@ export function buildCloudSyncPreview(input = {}) {
     seenGameIds.add(normalizedCloudId);
     const gameData = { ...game, localId };
     delete gameData.id;
+    const createdAt = safeDate(game.addedAt);
+    const updatedAt = safeDate(game.updatedAt);
     mappedGames.push({
       id: cloudId,
       user_id: userId,
       game_name: gameName,
       platform,
       game_data: gameData,
-      ...(safeDate(game.addedAt) ? { created_at: safeDate(game.addedAt) } : {}),
-      ...(safeDate(game.updatedAt) ? { updated_at: safeDate(game.updatedAt) } : {})
+      ...(createdAt ? { created_at: createdAt } : {}),
+      ...(updatedAt ? { updated_at: updatedAt } : {})
     });
 
     for (const objective of Array.isArray(game.objectives) ? game.objectives : []) {
@@ -130,6 +133,7 @@ export function buildCloudSyncPreview(input = {}) {
   }
 
   if (profile.avatarData) warnings.push("Das Profilbild (lokale Base64-Daten) ist bewusst nicht Teil der Vorschau.");
+  const profileUpdatedAt = safeDate(profile.updatedAt);
   const profileRow = {
     user_id: userId,
     display_name: String(profile.name || "Player").trim().slice(0, 40) || "Player",
@@ -143,7 +147,7 @@ export function buildCloudSyncPreview(input = {}) {
         prestige: Number.isSafeInteger(rank.prestige) && rank.prestige >= 0 ? rank.prestige : 0
       }
     },
-    ...(safeDate(profile.updatedAt) ? { updated_at: safeDate(profile.updatedAt) } : {})
+    ...(profileUpdatedAt ? { updated_at: profileUpdatedAt } : {})
   };
 
   if (games.length !== mappedGames.length) warnings.push("Mindestens ein Spiel konnte wegen fehlender oder doppelter UUID nicht abgebildet werden.");
