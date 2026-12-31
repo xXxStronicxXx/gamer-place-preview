@@ -24,8 +24,9 @@ export function addScanFiles(batch, files) {
   const next = [...current.items];
   const rejected = [];
   const seen = new Set(next.map(item => item.fingerprint));
-  for (const file of Array.from(files || [])) {
-    if (next.length >= MAX_ITEMS) { rejected.push({ name: file?.name || "Datei", reason: "limit" }); continue; }
+  const source = files && typeof files[Symbol.iterator] === "function" ? files : [];
+  for (const file of source) {
+    if (next.length >= MAX_ITEMS) { rejected.push({ name: "Weitere Dateien", reason: "limit" }); break; }
     const validation = validateScanFile(file);
     if (!validation.valid) { rejected.push({ name: file?.name || "Datei", reason: validation.reason }); continue; }
     if (typeof file.name !== "string" || !file.name.trim()) { rejected.push({ name: "Datei", reason: "name" }); continue; }
@@ -41,7 +42,7 @@ export function addScanFiles(batch, files) {
 }
 
 export function setScanDetection(batch, itemId, detection) {
-  if (!batch || !Array.isArray(batch.items) || !batch.items.some(item => item && typeof item === "object" && item.id === itemId)) return batch;
+  if (!batch || !Array.isArray(batch.items) || batch.items.length > MAX_ITEMS || !batch.items.some(item => item && typeof item === "object" && item.id === itemId)) return batch;
   const allowed = detection && typeof detection === "object" && !Array.isArray(detection) ? detection : {};
   const confidence = allowed.confidence;
   return { ...batch, items: batch.items.map(item => item && item.id === itemId ? {
@@ -59,7 +60,7 @@ export function getScanBatchSummary(batch) {
 }
 
 export function removeScanItem(batch, itemId) {
-  if (!batch || !Array.isArray(batch.items)) return batch;
+  if (!batch || !Array.isArray(batch.items) || batch.items.length > MAX_ITEMS) return batch;
   return { ...batch, items: batch.items.filter(item => !item || typeof item !== "object" || item.id !== itemId) };
 }
 
