@@ -6,7 +6,7 @@
 
 const ALLOWED_TYPES = new Set([
   "game-added", "game-status", "objective-completed", "achievement-unlocked",
-  "collectible-found", "note", "manual-sync-confirmed", "level-up", "prestige"
+  "collectible-found", "note", "play-session", "manual-sync-confirmed", "level-up", "prestige"
 ]);
 const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 export const MAX_HISTORY_EVENTS = 10000;
