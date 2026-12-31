@@ -28,3 +28,10 @@ test("game cover validation enforces the documented encoded-size ceiling", () =>
   const tooLarge = "data:image/png;base64," + "A".repeat(477868);
   assert.equal(validateGameCover(tooLarge).valid, false);
 });
+
+
+test("game cover rejects oversized payloads before base64 validation", () => {
+  const result = validateGameCover("data:image/png;base64," + "A".repeat(2_000_000));
+  assert.equal(result.valid, false);
+  assert.match(result.message, /350 KB/);
+});
