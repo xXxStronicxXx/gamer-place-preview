@@ -1003,3 +1003,12 @@ test("backup validation rejects duplicate gaming history IDs and deduplication k
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": duplicateKeys } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": [event] } }).valid, true);
 });
+
+
+test("backup validation rejects duplicate and blank rank award keys", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  const valid = { xp: 20, totalXp: 20, prestige: 0, awardedKeys: ["achievement:one", "session:two"] };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-rank-state": valid } }).valid, true);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-rank-state": { ...valid, awardedKeys: ["achievement:one", "achievement:one"] } } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-rank-state": { ...valid, awardedKeys: ["   "] } } }).valid, false);
+});
