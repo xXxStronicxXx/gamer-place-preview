@@ -2924,3 +2924,91 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
   .gaming-stat-card{padding:9px!important}
   .gaming-stat-card>strong{font-size:21px!important}
 }
+
+
+/* Gamer Place 0.84.0 — Xbox-inspired mobile home feed */
+@media(max-width:760px){
+  body{background:#101010!important;color:#f5f5f5}
+  .main-content{padding:0 14px 88px!important;background:#101010}
+  .topbar{
+    height:auto!important;min-height:58px;gap:10px;flex-wrap:wrap;
+    margin:0 -14px!important;padding:9px 14px 12px!important;
+    background:#101010!important;border-bottom:0!important;
+    backdrop-filter:none!important;
+  }
+  .mobile-brand{display:flex;order:0;flex:1;min-width:0;gap:9px;font-size:13px;letter-spacing:0}
+  .mobile-brand .mobile-controller{width:24px;height:24px;color:#f5f5f5}
+  .mobile-brand strong{font-size:14px;font-weight:750;letter-spacing:-.02em}
+  .mobile-brand .mobile-bell{display:none}
+  .mobile-brand .mobile-avatar{
+    width:30px;height:30px;margin-left:auto;border:1px solid #3c3c3c;
+    border-radius:50%;background:#242424;color:#fff;font-size:10px;font-weight:800;
+  }
+  .topbar-search{
+    display:flex!important;order:2;flex:0 0 100%;height:39px;margin:0;
+    padding:0 12px;border:1px solid #343434;border-radius:8px;
+    background:#1b1b1b;color:#a8a8a8;
+  }
+  .topbar-search input{width:100%;min-width:0;border:0!important;outline:0;background:transparent!important;color:#f5f5f5;font-size:12px}
+  .topbar-search input::placeholder{color:#969696}
+  .topbar-actions{display:none!important}
+  .welcome-row,.hero-panel{display:none!important}
+  .home-showcase{margin:8px 0 0!important;gap:0}
+  .home-showcase-head{
+    align-items:center!important;gap:8px;margin:0 0 11px!important;padding:0!important;
+  }
+  .home-showcase-head .eyebrow{display:none}
+  .home-showcase-head h2{font-size:19px!important;line-height:1.2;letter-spacing:-.035em}
+  .home-showcase-head p:not(.eyebrow){display:none}
+  .home-showcase-head .text-link{margin:0 0 0 auto!important;font-size:10px;white-space:nowrap;color:#c5c5c5}
+  .showcase-grid{
+    display:flex!important;gap:9px!important;margin:0 -14px!important;
+    padding:0 14px 17px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+  }
+  .showcase-grid::-webkit-scrollbar{display:none}
+  .showcase-game{
+    flex:0 0 78%!important;max-width:310px;min-width:0;scroll-snap-align:start;
+    overflow:hidden;border:0!important;border-radius:8px!important;background:#202020!important;
+  }
+  .showcase-art{
+    height:190px!important;min-height:190px!important;border-radius:8px 8px 0 0!important;
+    background-size:cover!important;background-position:center!important;
+  }
+  .showcase-art:before{opacity:.82}
+  .showcase-art b{font-size:clamp(17px,5vw,24px)!important;letter-spacing:-.04em}
+  .showcase-franchise{font-size:8px!important}
+  .showcase-game-info{padding:9px 11px 11px!important;background:#202020}
+  .showcase-game-info strong{font-size:12px!important}
+  .showcase-game-info small{font-size:9px!important;color:#aaa}
+  .home-feature-panels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:2px 0 18px!important}
+  .home-feature-card{min-height:112px!important;padding:12px!important;border-radius:8px!important;background:#1b1b1b!important;border:1px solid #303030!important}
+  .home-feature-card h3{font-size:12px!important}
+  .home-feature-card p{font-size:9px!important;color:#aaa!important}
+  .mobile-library-summary{margin-top:5px!important}
+  .section-title-row{margin:22px 0 11px!important}
+  .section-title-row h2{font-size:18px!important}
+  .overview-grid{gap:8px!important;margin-top:8px!important}
+  .overview-card,.gaming-stats-panel,.rank-progression{
+    border-color:#303030!important;border-radius:9px!important;
+    background:#1b1b1b!important;box-shadow:none!important;
+  }
+  .gaming-stats-panel{padding:12px!important}
+  .gaming-stat-card,.gaming-stats-detail{background:#222!important;border-color:#343434!important;border-radius:8px!important}
+  .mobile-nav{
+    height:61px!important;justify-content:space-around!important;gap:0!important;
+    padding:7px 4px calc(7px + env(safe-area-inset-bottom))!important;
+    background:#171717f5!important;border-top:1px solid #303030!important;
+    backdrop-filter:blur(16px)!important;
+  }
+  .mobile-nav a{min-width:0!important;flex:1;gap:3px!important;color:#a3a3a3!important;font-size:8px!important}
+  .mobile-nav a span{font-size:18px!important;line-height:1}
+  .mobile-nav a.active{color:#fff!important}
+  .mobile-nav a.active span{color:#9bf00b!important}
+}
+@media(max-width:390px){
+  .showcase-game{flex-basis:84%!important}
+  .showcase-art{height:174px!important;min-height:174px!important}
+  .home-feature-panels{gap:7px!important}
+  .home-feature-card{min-height:106px!important;padding:10px!important}
+}
