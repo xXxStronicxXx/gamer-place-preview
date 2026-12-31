@@ -2867,3 +2867,60 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 
 .playtime-quick-actions{display:flex;flex-wrap:wrap;gap:7px;grid-column:1/-1}
 .playtime-quick-actions .secondary-button{min-height:34px;padding:0 12px;font-size:10px}
+
+/* Gamer Place 0.83.2 — mobile dashboard stats and rank restored */
+@media(max-width:760px){
+  .overview-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin:10px 0 16px;
+  }
+  .overview-grid .rank-card{grid-column:1/-1}
+  .overview-card{min-width:0;padding:13px;border-radius:12px}
+  .overview-card .card-topline{font-size:8px}
+  .overview-card .metric{font-size:27px}
+  .overview-card .metric-caption{font-size:10px;line-height:1.4}
+  .overview-card .text-link{font-size:9px}
+  .rank-main{gap:10px}
+  .rank-badge{width:42px;height:42px;flex:0 0 42px}
+  .rank-main strong{font-size:15px}
+  .rank-main small,.rank-card .muted,.rank-card .xp-line{font-size:9px}
+  .gaming-stats-panel{
+    display:block!important;
+    margin:18px 0 22px;
+    padding:13px;
+    border:1px solid #2d4231;
+    border-radius:14px;
+    background:linear-gradient(145deg,#141e18,#101713);
+  }
+  .gaming-stats-panel>.section-title-row{margin-top:0!important}
+  .gaming-stats-panel>.section-title-row .section-meta{display:none}
+  .gaming-stats-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .gaming-stat-card{min-width:0;min-height:105px!important;padding:11px!important}
+  .gaming-stat-card>span{font-size:7px!important;letter-spacing:.08em!important}
+  .gaming-stat-card>strong{font-size:24px!important;margin:10px 0 4px!important}
+  .gaming-stat-card>small{font-size:9px;line-height:1.35}
+  .gaming-stats-detail-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+  .gaming-stats-detail{min-width:0;padding:12px}
+  .gaming-stats-detail h3{font-size:12px;margin-bottom:10px}
+  .stats-detail-line{gap:8px;font-size:9px}
+  .rank-progression{
+    display:block!important;
+    margin:18px 0 22px;
+    padding:13px!important;
+  }
+  .rank-progression>.section-title-row{margin-top:0!important}
+  .rank-progression>.section-title-row .section-meta{display:none}
+}
+@media(max-width:390px){
+  .overview-grid{gap:7px}
+  .overview-card{padding:10px}
+  .gaming-stats-panel{padding:10px}
+  .gaming-stat-card{padding:9px!important}
+  .gaming-stat-card>strong{font-size:21px!important}
+}
