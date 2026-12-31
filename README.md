@@ -12,6 +12,13 @@
 
 # Gamer Place
 
+## Version 0.91.0
+
+- Gesamtfortschritt im Game Hub: Die Progressbar trägt jetzt selbst die ARIA-Werte für Screenreader.
+- Der sichtbare Füllbalken ist vom semantischen Fortschrittselement getrennt.
+- App-Version und Offline-Cache auf 0.91.0 aktualisiert.
+
+
 ## Gamer Place v0.88.0
 
 - Die Game-Hub-Navigation markiert beim Scrollen automatisch den gerade sichtbaren Bereich.
