@@ -1040,3 +1040,171 @@ body{background:radial-gradient(ellipse at 76% 8%,#1b2b30 0,transparent 32%),#07
  .game-tile{min-height:170px!important}
  .overview-card{padding:11px!important}
 }
+
+
+/* v0.38 — full reference-inspired product UI */
+:root{--bg:#06090b;--panel:#10171b;--panel2:#151e22;--line:#334148;--green:#63d879;--green-soft:#a2efb1;--text:#f5f7f6;--muted:#a5afb2}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:#06090b;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app-layout{display:grid;grid-template-columns:224px minmax(0,1fr) 286px;max-width:1800px;margin:0 auto;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 14px;background:linear-gradient(180deg,#0b1115,#070a0c);border-right:1px solid #26343a;z-index:10}
+.brand{height:64px;margin-bottom:30px}
+.brand-symbol{width:44px;height:40px;display:grid;place-items:center;border:1px solid #74868a!important;border-radius:10px;background:linear-gradient(145deg,#9aa6a8,#273136 48%,#070b0d)!important;color:#f5f7f6!important;box-shadow:0 0 20px #5fe27b2c!important;font-size:24px;font-weight:950;letter-spacing:-.12em}
+.brand-symbol span{color:#69dc7e!important}
+.brand-name{font-size:13px;letter-spacing:.1em}
+.brand-name span{color:#6bdf80!important}
+.sidebar-label{font-size:9px;letter-spacing:.2em;color:#68777b}
+.main-nav{gap:5px}
+.nav-link{min-height:42px;padding:0 12px;border:1px solid transparent;border-radius:9px;color:#c5ccce;font-size:12px}
+.nav-link .nav-icon{width:22px;font-size:17px}
+.nav-link.active{background:linear-gradient(90deg,#153322,#111c17)!important;border-color:#315f3c!important;color:#c9f8d1!important;box-shadow:inset 3px 0 #69dc7e}
+.nav-link:hover{background:#152126}
+.sidebar-bottom{margin-top:auto}
+.sidebar-note{border:1px solid #2b3c40;background:#10191d;border-radius:12px}
+.main-content{min-width:0;margin:0;padding:0 clamp(22px,2.4vw,42px) 90px}
+.topbar{height:68px;margin:0 -1px 24px;padding:0 4px;background:transparent;border-bottom:1px solid #1f2b30}
+.breadcrumb{font-size:10px;letter-spacing:.16em;color:#819095}
+.breadcrumb b{color:#5fd777}
+.topbar-search{height:40px;max-width:460px;background:#0c1216;border:1px solid #344249;border-radius:22px}
+.topbar-search input{font-size:12px}
+.icon-button,.profile-chip{background:#11191d;border:1px solid #29383e}
+.welcome-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:30px 0 22px}
+.eyebrow{color:#8edc9d!important;font-size:9px;font-weight:800;letter-spacing:.24em}
+.welcome-row h1{font-size:clamp(34px,4vw,56px);line-height:1.04;letter-spacing:-.045em;max-width:800px}
+.welcome-row h1 em{font-family:Georgia,serif;font-weight:400;color:#dce6e2}
+.welcome-copy{font-size:14px;color:#aab5b7}
+.hero-panel{min-height:390px!important;padding:38px!important;border-radius:18px!important;position:relative;overflow:hidden;background:linear-gradient(90deg,#05090bf5 0%,#070d10dc 35%,#070d1020 100%),url("../assets/hero-ops.svg") 60% 48%/cover!important;border:1px solid #40514e!important;box-shadow:0 20px 55px #0008,inset 0 1px #ffffff18!important}
+.hero-content{max-width:540px}
+.hero-kicker{font-size:10px;letter-spacing:.22em}
+.hero-content h2{font-size:clamp(42px,5vw,68px);line-height:.98;letter-spacing:-.05em}
+.hero-content h2 em{font-family:Georgia,serif;font-weight:400;color:#9be9a9!important}
+.hero-content p{font-size:14px;max-width:410px;line-height:1.65;color:#c2ccca}
+.primary-button{min-height:44px;padding:0 20px;border-radius:8px!important;background:linear-gradient(135deg,#83e995,#4abf67)!important;color:#061009!important;border:1px solid #a1f2ae!important;font-size:12px;font-weight:850;box-shadow:0 8px 25px #49c76a24}
+.secondary-button{min-height:40px;border-radius:8px!important;background:#121a1e!important;border:1px solid #35454b!important;color:#e7eeeb!important}
+.section-title-row{margin-top:34px;margin-bottom:15px}
+.section-title-row h2{font-size:26px;letter-spacing:-.035em}
+.section-meta{color:#879699;font-size:9px;letter-spacing:.2em}
+.overview-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:13px}
+.overview-card{min-height:154px;padding:18px;border-radius:14px!important;background:linear-gradient(145deg,#172126,#0d1417)!important;border:1px solid #34444a!important;box-shadow:0 12px 30px #0004,inset 0 1px #ffffff0b}
+.card-topline{color:#92a0a2;font-size:9px;letter-spacing:.17em}
+.card-icon{color:#7ee28f;font-size:20px}
+.metric{font-size:38px;letter-spacing:-.04em}
+.metric-caption{font-size:11px;color:#a8b2b4}
+.rank-badge{background:linear-gradient(145deg,#213a2a,#101a14)!important;border:1px solid #559665!important;color:#b9f4c4!important;box-shadow:0 0 25px #60d87922}
+.xp-track,.rail-xp{height:7px;background:#253137;border-radius:20px;overflow:hidden}
+.xp-track span,.rail-xp span{background:linear-gradient(90deg,#49c76a,#a0f2aa)!important}
+.recent-heading{margin-top:42px}
+.recent-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.game-tile{min-height:245px;border-radius:13px!important;border:1px solid #35434a!important;box-shadow:0 12px 28px #0005!important;overflow:hidden}
+.game-tile h3{font-size:17px;letter-spacing:-.02em}
+.game-tile p{font-size:10px;line-height:1.5}
+.game-placeholder-one{background-image:linear-gradient(0deg,#050809f5,#05080920 75%),url("../assets/hero-ops.svg")!important;background-size:cover!important;background-position:center!important}
+.game-placeholder-two{background-image:linear-gradient(0deg,#050809f5,#05080915 75%),url("../assets/art-fantasy.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-racing{background-image:linear-gradient(0deg,#050809f5,#05080915 75%),url("../assets/art-racing.svg")!important;background-size:cover!important}
+.game-art-fantasy{background-image:linear-gradient(0deg,#050809f5,#05080915 75%),url("../assets/art-fantasy.svg")!important;background-size:cover!important}
+.game-art-urban{background-image:linear-gradient(0deg,#050809f5,#05080915 75%),url("../assets/hero-ops.svg")!important;background-size:cover!important}
+.game-status{color:#a7f1b3!important;border:1px solid #69db7b55!important;background:#07130cdb!important}
+.games-library,.gaming-history,.smart-sync-center,.rank-progression,.settings-center,.support-center{border-radius:16px!important;background:linear-gradient(145deg,#121a1e,#0a1013)!important;border:1px solid #2b3a40!important;padding:22px!important}
+.add-game-form{grid-template-columns:minmax(0,1fr) 150px auto}
+.library-filter-bar select,.add-game-form input,.add-game-form select{min-height:42px;background:#0b1115;border:1px solid #34434a;border-radius:8px;color:#e7efeb}
+.library-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}
+.library-game{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:0 0 13px!important;border:1px solid #35454b!important;border-radius:12px!important;background:#10171b!important;box-shadow:0 10px 24px #0004!important}
+.library-cover-art{height:205px;display:flex;flex-direction:column;justify-content:space-between;padding:13px;background:linear-gradient(160deg,#1d3840,#10171b 58%,#070b0d);position:relative;isolation:isolate;overflow:hidden}
+.library-cover-art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 70% 22%,#8ae9a33d,transparent 28%),linear-gradient(145deg,transparent 30%,#000b)}
+.cover-ops .library-cover-art{background:linear-gradient(155deg,#33444a,#18272c 40%,#070b0d)}
+.cover-ops .library-cover-art:before{background:radial-gradient(ellipse at 70% 25%,#8a9b91aa,transparent 22%),linear-gradient(0deg,#000d,transparent 65%)}
+.cover-racing .library-cover-art{background:linear-gradient(145deg,#466a72,#1d3439 40%,#080d10)}
+.cover-racing .library-cover-art:before{background:linear-gradient(145deg,transparent 30%,#0009),radial-gradient(ellipse at 72% 45%,#e0c58a99,transparent 28%)}
+.cover-adventure .library-cover-art{background:linear-gradient(145deg,#5b4b37,#26372f 45%,#090d0d)}
+.cover-adventure .library-cover-art:before{background:radial-gradient(circle at 60% 30%,#c9b57a77,transparent 25%),linear-gradient(0deg,#000e,transparent 65%)}
+.cover-city .library-cover-art{background:linear-gradient(145deg,#384b59,#1b2630 45%,#090c0e)}
+.cover-city .library-cover-art:before{background:linear-gradient(145deg,transparent 35%,#000c),radial-gradient(circle at 75% 30%,#72b7c977,transparent 25%)}
+.cover-default .library-cover-art{background:linear-gradient(145deg,#33433b,#17241d 50%,#090d0d)}
+.cover-brand{font-size:8px;font-weight:900;letter-spacing:.2em;color:#b4edbf}
+.library-cover-art strong{font-size:22px;line-height:1.02;max-width:95%;text-transform:uppercase;text-shadow:0 3px 14px #000;letter-spacing:-.04em}
+.library-cover-art small{font-size:7px;letter-spacing:.18em;color:#b7c4c0}
+.library-game>.game-platform,.library-game>h3,.library-game>.game-card-status,.library-game>.game-card-stats,.library-game>.game-card-progress,.library-game>.game-hub-button,.library-game>button{margin-left:12px;margin-right:12px}
+.library-game>h3{font-size:14px;margin-top:3px}
+.library-game>.game-platform{margin-top:4px;color:#8ee79e;font-size:8px;letter-spacing:.15em}
+.library-game>.game-card-status{font-size:10px;color:#c3ceca}
+.library-game>.game-card-stats{font-size:9px}
+.library-game .game-card-progress{height:5px;background:#263137;border-radius:20px;overflow:hidden}
+.library-game .game-card-progress span{background:linear-gradient(90deg,#48c66a,#a2f0ae)!important}
+.library-game .game-hub-button{min-height:34px;border:1px solid #42644b;border-radius:7px;background:#14241a;color:#c5f3ce;font-size:10px}
+.achievements-view{margin-top:40px;scroll-margin-top:85px}
+.view-hero{position:relative;overflow:hidden;min-height:210px;padding:28px;border:1px solid #35474c;border-radius:16px;background:linear-gradient(90deg,#080d10f5,#0b1214d6 58%,#0b121455),url("../assets/hero-ops.svg") center/cover}
+.view-hero h2{font-size:clamp(30px,4vw,46px);margin:7px 0}
+.view-hero h2 em{font-family:Georgia,serif;color:#9eeab0;font-weight:400}
+.view-hero p:last-child{color:#b4c0bf;font-size:12px}
+.achievement-hero-emblem{position:absolute;right:7%;top:20%;font-size:120px;font-weight:950;color:#6bdd8230;text-shadow:0 0 35px #6bdd8244}
+.achievement-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 32px}
+.achievement-summary-card{padding:18px;border:1px solid #34444a;border-radius:12px;background:linear-gradient(145deg,#182227,#0b1114)}
+.achievement-summary-card span,.achievement-summary-card small{display:block;color:#9ba9aa;font-size:9px;letter-spacing:.12em}
+.achievement-summary-card strong{display:block;font-size:30px;margin:8px 0}
+.achievements-section-head{display:flex;justify-content:space-between;align-items:end;margin:25px 0 12px}
+.achievements-section-head h3{font-size:19px}
+.achievement-game-list{display:grid;gap:10px}
+.achievement-game-row{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:8px 15px;align-items:center;padding:15px;border:1px solid #2f3e43;border-radius:11px;background:#10181c}
+.achievement-game-identity{display:flex;align-items:center;gap:12px}
+.achievement-game-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#294b35,#101b14);color:#b5f2c0;font-size:19px;font-weight:900}
+.achievement-game-identity strong,.achievement-game-identity small{display:block}
+.achievement-game-identity small{font-size:9px;color:#9ba9aa;margin-top:4px}
+.achievement-percent{text-align:right;color:#9debad}
+.achievement-progress-track{grid-column:1/-1;height:6px;border-radius:20px;background:#29353a;overflow:hidden}
+.achievement-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#49c66a,#9cebad)}
+.achievement-open{justify-self:start;grid-column:1/-1;border:1px solid #42634a;border-radius:7px;padding:7px 10px;background:#14251a;color:#c6f3ce;font-size:10px}
+.right-rail{position:sticky;top:0;height:100vh;padding:24px 15px;background:#0a1013;border-left:1px solid #26343a}
+.rail-panel,.rail-summary{border:1px solid #2c3b41;border-radius:12px;background:#10181c}
+.rail-heading{color:#94a3a5}
+.mobile-brand{display:none!important}
+.mobile-nav{display:none!important}
+.footer{border-top:1px solid #243137}
+@media(max-width:1180px){.app-layout{grid-template-columns:205px minmax(0,1fr)}.right-rail{display:none}.main-content{padding-left:24px;padding-right:24px}}
+@media(max-width:760px){
+ .app-layout{display:block}
+ .sidebar,.right-rail{display:none!important}
+ .main-content{padding:0 14px calc(92px + env(safe-area-inset-bottom))!important;margin:0!important}
+ .topbar{position:sticky!important;top:0;z-index:20;height:58px;margin:0 -14px 16px!important;padding:0 14px!important;background:#080d10ed!important;backdrop-filter:blur(18px);border-bottom:1px solid #2b383e}
+ .mobile-brand{display:flex!important;gap:10px;align-items:center}
+ .mobile-brand .brand-symbol{width:35px;height:32px;font-size:18px}
+ .mobile-brand strong{font-size:12px;letter-spacing:.1em}
+ .breadcrumb,.topbar-search,.topbar-actions{display:none!important}
+ .welcome-row{display:block;margin:20px 0 16px}
+ .welcome-row h1{font-size:clamp(30px,8vw,38px);max-width:370px}
+ .welcome-copy{font-size:12px}
+ .welcome-row .secondary-button{margin-top:12px}
+ .hero-panel{min-height:285px!important;padding:23px 18px!important;background-position:65% center!important}
+ .hero-content{max-width:86%}
+ .hero-content h2{font-size:clamp(34px,9vw,42px)}
+ .hero-content p{font-size:11px;max-width:270px}
+ .overview-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .rank-card{grid-column:1/-1}
+ .overview-card{min-height:128px;padding:13px}
+ .metric{font-size:30px}
+ .recent-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .game-tile{min-height:185px;padding:12px}
+ .game-tile h3{font-size:14px}
+ .game-tile p{font-size:9px}
+ .activity-tile{grid-column:1/-1}
+ .games-library,.gaming-history,.smart-sync-center,.rank-progression,.settings-center,.support-center{padding:14px!important;margin-top:22px}
+ .add-game-form{grid-template-columns:1fr 1fr}
+ .add-game-form input{grid-column:1/-1}
+ .add-game-form button{grid-column:1/-1}
+ .library-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .library-cover-art{height:175px;padding:10px}
+ .library-cover-art strong{font-size:18px}
+ .library-game>.game-hub-button{font-size:9px;padding:7px 5px}
+ .achievement-summary-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .achievement-summary-card{padding:13px}
+ .achievement-summary-card:last-child{grid-column:1/-1}
+ .achievement-summary-card strong{font-size:25px}
+ .view-hero{min-height:185px;padding:20px}
+ .achievement-hero-emblem{right:4%;font-size:80px}
+ .mobile-nav{display:flex!important;position:fixed!important;left:8px!important;right:8px!important;bottom:0!important;z-index:40!important;height:auto!important;justify-content:space-around;gap:2px;padding:7px 4px calc(7px + env(safe-area-inset-bottom))!important;border:1px solid #344249!important;border-bottom:0!important;border-radius:17px 17px 0 0!important;background:#080d10f2!important;backdrop-filter:blur(20px);box-shadow:0 -12px 40px #000b}
+ .mobile-nav a{display:flex;flex:1;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;color:#a9b4b6;font-size:8px}
+ .mobile-nav a span{font-size:16px;line-height:1}
+ .mobile-nav a.active{background:#173021;color:#bdf1c5}
+ .mobile-nav a.active span{color:#70e184}
+ .assistant-launcher{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:390px){.library-cover-art{height:155px}.game-tile{min-height:165px}.overview-card{padding:11px}}
