@@ -64,4 +64,9 @@ test("IGDB Edge Function keeps credentials server-side and image fields excluded
   assert.match(source, /Access-Control-Allow-Origin/);
   assert.doesNotMatch(source, /fields[^;]*(cover|artworks|screenshots|url)/i);
   assert.doesNotMatch(source, /TWITCH_CLIENT_SECRET\s*[:=]\s*["'][^"']+["']/);
+  assert.match(source, /record\.id > 0/);
+  assert.match(source, /record\.name\.trim\(\)\.length > 0/);
+  assert.match(source, /record\.name\.trim\(\)\.slice\(0, 160\)/);
+  assert.match(source, /record\.summary\.trim\(\)\.slice\(0, 1200\)/);
+  assert.match(source, /record\.first_release_date > 0/);
 });

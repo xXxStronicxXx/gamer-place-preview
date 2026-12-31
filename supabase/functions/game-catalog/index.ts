@@ -147,13 +147,22 @@ Deno.serve(async (request) => {
     if (!Array.isArray(records)) return json({ error: "INVALID_PROVIDER_RESPONSE" }, 502, cors);
 
     const games = records
-      .filter((record) => Number.isSafeInteger(record?.id) && typeof record?.name === "string")
+      .filter((record) =>
+        record &&
+        typeof record === "object" &&
+        Number.isSafeInteger(record.id) &&
+        record.id > 0 &&
+        typeof record.name === "string" &&
+        record.name.trim().length > 0
+      )
       .map((record) => ({
         source: "igdb",
         externalId: record.id,
-        name: record.name.trim(),
-        summary: typeof record.summary === "string" ? record.summary.slice(0, 1200) : "",
-        firstReleaseDate: Number.isSafeInteger(record.first_release_date) ? record.first_release_date : null,
+        name: record.name.trim().slice(0, 160),
+        summary: typeof record.summary === "string" ? record.summary.trim().slice(0, 1200) : "",
+        firstReleaseDate: Number.isSafeInteger(record.first_release_date) && record.first_release_date > 0
+          ? record.first_release_date
+          : null,
         platforms: Array.isArray(record.platforms)
           ? [...new Set(record.platforms.filter((id: unknown) => Number.isSafeInteger(id) && (id as number) > 0))]
           : [],
