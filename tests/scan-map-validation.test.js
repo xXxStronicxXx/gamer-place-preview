@@ -18,3 +18,9 @@ test("scan-map pin validation rejects malformed coordinates and metadata", () =>
   ];
   for (const pin of invalid) assert.equal(isValidScanMapPin(pin), false);
 });
+
+
+test("scan-map pin validation rejects padded game IDs", () => {
+  assert.equal(isValidScanMapPin({ x: 0.5, y: 0.5, label: "Secret", gameId: " game-1 " }), false);
+  assert.equal(isValidScanMapPin({ x: 0.5, y: 0.5, label: "Secret", gameId: "game-1" }), true);
+});
