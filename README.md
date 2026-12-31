@@ -1,3 +1,10 @@
+## Gamer Place v0.99.11 – Backup-Importgrenze
+
+- Der Backup-Import akzeptiert jetzt Dateien bis 60 MiB statt der bisherigen 5 MiB. Damit können größere lokale Exporte mit mehreren Datenbereichen wiederhergestellt werden.
+- Dateigröße wird vor dem Lesen als positive sichere Ganzzahl geprüft; der gelesene Text wird vor JSON.parse zusätzlich auf Typ und Größe begrenzt.
+- Regressionstests decken ungültige, zu große und gültige Grenzwerte ab.
+- App-Version und Offline-Cache wurden auf 0.99.11 angehoben.
+
 ## Gamer Place v0.99.10 – Assistant-, Auth- und Smart-Sync-Validierung
 
 - Der echte Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht automatisch in Text umgewandelt.
