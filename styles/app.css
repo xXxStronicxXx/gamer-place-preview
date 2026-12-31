@@ -1998,3 +1998,12 @@ body{background:radial-gradient(ellipse at 68% -12%,#1a3827 0,transparent 34%),#
   .game-art-label{top:8px;left:8px;padding:4px 5px;font-size:5px;}
 }
 @media(prefers-reduced-motion:reduce){.game-tile{transition:none!important;}}
+
+
+/* Gamer Place v0.50.0 — original cover art and brand emblem system */
+.brand-symbol img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 9px #39e36b55)}
+.game-placeholder-one,.game-art-urban{background-image:url("../assets/cover-ops.svg")!important;background-size:cover!important;background-position:center!important}
+.game-placeholder-two,.game-art-fantasy{background-image:url("../assets/cover-fantasy.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-racing{background-image:url("../assets/cover-racing.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-openworld{background-image:url("../assets/cover-openworld.svg")!important;background-size:cover!important;background-position:center!important}
+.game-placeholder-one:before,.game-placeholder-two:before,.game-art-urban:before,.game-art-fantasy:before,.game-art-racing:before,.game-art-openworld:before{background:linear-gradient(180deg,#07100b05 0%,#07100b14 35%,#050a07eb 100%)}
