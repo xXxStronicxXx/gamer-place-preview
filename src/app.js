@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.39.3",
+  version: "0.39.4",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
