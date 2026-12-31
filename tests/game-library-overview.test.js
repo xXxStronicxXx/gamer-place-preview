@@ -38,6 +38,6 @@ test('library overview remains responsive and highlights the active filter', () 
 });
 
 test('app and offline cache use the same release version', () => {
-  assert.match(app, /version:\s*"0\.91\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.91\.0/);
+  assert.match(app, /version:\s*"0\.92\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.92\.0/);
 });

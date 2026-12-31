@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.91.0",
+  version: "0.92.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -935,6 +935,10 @@ function renderObjectives(game) {
   document.querySelector("#objective-progress-label").textContent = `${progress.completed} / ${progress.total} erledigt`;
   const hubObjectives = document.querySelector("#game-hub-objectives");
   if (hubObjectives) hubObjectives.textContent = `${progress.completed} / ${progress.total}`;
+  const objectivePercent = document.querySelector("#game-hub-objective-percent");
+  const objectiveBar = document.querySelector("#game-hub-objective-bar");
+  if (objectivePercent) objectivePercent.textContent = progress.total ? `${progress.percent}% erledigt` : "Noch keine Ziele";
+  if (objectiveBar) { objectiveBar.setAttribute("aria-valuenow", String(progress.percent)); objectiveBar.setAttribute("aria-valuetext", progress.total ? `${progress.completed} von ${progress.total} Spielzielen erledigt` : "Noch keine Spielziele erfasst"); const fill = objectiveBar.querySelector(".game-hub-metric-fill"); if (fill) fill.style.width = `${progress.percent}%`; }
   document.querySelector("#objective-progress-bar").style.width = `${progress.percent}%`;
   const list = document.querySelector("#objective-list");
   list.replaceChildren();
@@ -971,6 +975,10 @@ function renderAchievements(game) {
   document.querySelector("#achievement-progress-label").textContent = `${progress.unlocked} / ${progress.total} freigeschaltet`;
   const hubAchievements = document.querySelector("#game-hub-achievements");
   if (hubAchievements) hubAchievements.textContent = `${progress.unlocked} / ${progress.total}`;
+  const achievementPercent = document.querySelector("#game-hub-achievement-percent");
+  const achievementBar = document.querySelector("#game-hub-achievement-bar");
+  if (achievementPercent) achievementPercent.textContent = progress.total ? `${progress.percent}% freigeschaltet` : "Noch keine Erfolge";
+  if (achievementBar) { achievementBar.setAttribute("aria-valuenow", String(progress.percent)); achievementBar.setAttribute("aria-valuetext", progress.total ? `${progress.unlocked} von ${progress.total} Erfolgen freigeschaltet` : "Noch keine Erfolge erfasst"); const fill = achievementBar.querySelector(".game-hub-metric-fill"); if (fill) fill.style.width = `${progress.percent}%`; }
   document.querySelector("#achievement-progress-bar").style.width = `${progress.percent}%`;
   document.querySelector("#achievement-score-label").textContent = `${progress.unlockedGamerscore} / ${progress.gamerscore} Gamerscore`;
   const list = document.querySelector("#achievement-list");

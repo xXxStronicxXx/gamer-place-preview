@@ -34,9 +34,9 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
   assert.match(app, /hubAchievements\.textContent/);
 });
 
-test('app and offline cache use release version 0.91.0', () => {
-  assert.match(app, /version:\s*"0\.91\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.91\.0/);
+test('app and offline cache use release version 0.92.0', () => {
+  assert.match(app, /version:\s*"0\.92\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.92\.0/);
 });
 
 
@@ -51,4 +51,14 @@ test('Game Hub combines objectives and achievements into a live completion perce
   assert.match(html, /id="game-hub-completion-bar"[^>]*role="progressbar"/);
   assert.match(app, /progress\.querySelector\("\.game-hub-completion-fill"\)/);
   assert.match(css, /\.game-hub-completion-track/);
+});
+
+
+test("Game Hub shows separate live progress for objectives and achievements", () => {
+  for (const id of ["game-hub-objective-percent", "game-hub-objective-bar", "game-hub-achievement-percent", "game-hub-achievement-bar"]) assert.match(html, new RegExp('id="' + id + '"'));
+  assert.match(app, /objectivePercent\\.textContent = progress\\.total/);
+  assert.match(app, /achievementPercent\\.textContent = progress\\.total/);
+  assert.match(app, /objectiveBar\\.setAttribute\\("aria-valuenow"/);
+  assert.match(app, /achievementBar\\.setAttribute\\("aria-valuenow"/);
+  assert.match(css, /\\.game-hub-metric-track/);
 });

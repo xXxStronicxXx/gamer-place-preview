@@ -3154,6 +3154,9 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 
 /* Gamer Place v0.90.0 — live combined Game Hub completion */
 .game-hub-completion{grid-column:span 1}
+.game-hub-metric small{color:#8eaa96;font-size:8px;font-weight:700;line-height:1.3}
+.game-hub-metric-track{height:4px;overflow:hidden;border-radius:99px;background:#27352c}
+.game-hub-metric-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4ca96a,#9af0a7);transition:width .25s ease}
 .game-hub-completion-track{height:5px;overflow:hidden;border-radius:99px;background:#27352c}
 .game-hub-completion-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4ca96a,#9af0a7);box-shadow:0 0 9px #72d98a88;transition:width .25s ease}
 @media(max-width:600px){.game-hub-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.game-hub-completion{grid-column:span 2}}
