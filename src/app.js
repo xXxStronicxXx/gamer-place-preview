@@ -366,7 +366,26 @@ function renderDashboardPreview() {
   const allGames = readGames();
   const gameMetric = document.querySelector("#dashboard-game-total");
   if (gameMetric) gameMetric.textContent = String(allGames.length);
-  const games = allGames.slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 2);
+  const mobileTotal = document.querySelector("#mobile-total-games");
+  if (mobileTotal) mobileTotal.textContent = String(allGames.length);
+  const achievementTotals = allGames.reduce((sum, game) => {
+    const progress = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
+    sum.unlocked += progress.unlocked; sum.total += progress.total;
+    sum.score += progress.unlockedGamerscore; sum.possible += progress.gamerscore;
+    return sum;
+  }, { unlocked: 0, total: 0, score: 0, possible: 0 });
+  const achievementPercent = achievementTotals.total ? Math.round(achievementTotals.unlocked / achievementTotals.total * 100) : 0;
+  const gamerscorePercent = achievementTotals.possible ? Math.round(achievementTotals.score / achievementTotals.possible * 100) : 0;
+  const mobilePut = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+  mobilePut("#mobile-achievement-count", achievementTotals.unlocked + " / " + achievementTotals.total + " unlocked");
+  mobilePut("#mobile-achievement-percent", achievementPercent + "%");
+  mobilePut("#mobile-gamerscore-count", achievementTotals.score.toLocaleString("de-DE") + " / " + achievementTotals.possible.toLocaleString("de-DE"));
+  mobilePut("#mobile-gamerscore-percent", gamerscorePercent + "%");
+  const achievementBar = document.querySelector("#mobile-achievement-bar");
+  const gamerscoreBar = document.querySelector("#mobile-gamerscore-bar");
+  if (achievementBar) achievementBar.style.width = achievementPercent + "%";
+  if (gamerscoreBar) gamerscoreBar.style.width = gamerscorePercent + "%";
+  const games = allGames.slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 3);
   const recent = document.querySelector("#recent-game-list");
   if (recent) {
     recent.replaceChildren();
@@ -1460,6 +1479,7 @@ function init() {
   initAuthUI();
   initSettings();
   initProfile();
+  document.querySelector("#mobile-open-profile")?.addEventListener("click", () => document.querySelector("#open-profile")?.click());
   initRank();
   initAssistant();
   initGames();
