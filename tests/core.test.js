@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile, validateGameCover } from "../src/core/validation.js";
-import { validateBackup } from "../src/core/backup.js";
+import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
 import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
@@ -1291,4 +1291,19 @@ test("storage adapter refuses oversized writes without touching local storage", 
   assert.equal(values.has("hugeText"), false);
   assert.equal(values.has("hugeJson"), false);
   assert.equal(writeText("boundary", "x".repeat(MAX_STORAGE_VALUE_LENGTH)), true);
+});
+
+
+test("backup file size validation accepts positive files up to the supported limit", () => {
+  assert.equal(isValidBackupFileSize(1), true);
+  assert.equal(isValidBackupFileSize(MAX_BACKUP_FILE_BYTES), true);
+  assert.equal(isValidBackupFileSize(MAX_BACKUP_FILE_BYTES + 1), false);
+  assert.equal(isValidBackupFileSize(0), false);
+  assert.equal(isValidBackupFileSize(-1), false);
+  assert.equal(isValidBackupFileSize(1.5), false);
+  assert.equal(isValidBackupFileSize(Number.MAX_SAFE_INTEGER + 1), false);
+  assert.equal(isValidBackupText("{}"), true);
+  assert.equal(isValidBackupText(""), false);
+  assert.equal(isValidBackupText({}), false);
+  assert.equal(isValidBackupText("x".repeat(MAX_BACKUP_FILE_BYTES + 1)), false);
 });
