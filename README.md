@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.85.0
+
+- Spiele-Bibliothek um eine kompakte Statusübersicht erweitert: Gesamtzahl, In Arbeit, Abgeschlossen und Offen.
+- Status-Kacheln dienen zugleich als Schnellfilter und bleiben mit dem bestehenden Filterfeld synchron.
+- Zähler werden direkt aus den vorhandenen lokalen Spieleinträgen berechnet; es werden keine Demo-Werte ergänzt.
+
 ## Gamer Place v0.84.1
 
 - Mobile Kopfzeile zeigt jetzt direkt den gespeicherten Spielernamen und das Profilbild.
