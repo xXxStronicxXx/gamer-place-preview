@@ -4,7 +4,7 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "video/m
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export function validateScanFile(file) {
-  if (!file || typeof file !== "object" || !ALLOWED_TYPES.has(file.type)) return { valid: false, reason: "type" };
+  if (!file || typeof file !== "object" || Array.isArray(file) || typeof file.type !== "string" || !ALLOWED_TYPES.has(file.type)) return { valid: false, reason: "type" };
   if (!Number.isFinite(file.size) || file.size <= 0 || file.size > MAX_SCAN_FILE_BYTES) return { valid: false, reason: "size" };
   return { valid: true };
 }
@@ -14,7 +14,8 @@ export function isSupportedScanImage(file) {
 }
 
 export function createScanBatch(id = `scan-${Date.now()}`) {
-  return { id, createdAt: new Date().toISOString(), status: "collecting", items: [] };
+  const safeId = typeof id === "string" && id.trim() ? id.trim().slice(0, 100) : `scan-${Date.now()}`;
+  return { id: safeId, createdAt: new Date().toISOString(), status: "collecting", items: [] };
 }
 
 export function addScanFiles(batch, files) {
@@ -26,12 +27,14 @@ export function addScanFiles(batch, files) {
     if (next.length >= MAX_ITEMS) { rejected.push({ name: file?.name || "Datei", reason: "limit" }); continue; }
     const validation = validateScanFile(file);
     if (!validation.valid) { rejected.push({ name: file?.name || "Datei", reason: validation.reason }); continue; }
-    const fingerprint = [file.name, file.size, file.type, file.lastModified || 0].join(":").toLowerCase();
+    if (typeof file.name !== "string" || !file.name.trim()) { rejected.push({ name: "Datei", reason: "name" }); continue; }
+    const modified = Number.isSafeInteger(file.lastModified) && file.lastModified >= 0 ? file.lastModified : 0;
+    const fingerprint = [file.name, file.size, file.type, modified].join(":").toLowerCase();
     if (seen.has(fingerprint)) { rejected.push({ name: file.name, reason: "duplicate" }); continue; }
     seen.add(fingerprint);
     let sequence = next.length + 1;
     while (next.some(item => item.id === `scan-item-${sequence}`)) sequence += 1;
-    next.push({ id: `scan-item-${sequence}`, fingerprint, name: String(file.name).slice(0, 180), type: file.type, size: file.size, status: "pending", detected: null });
+    next.push({ id: `scan-item-${sequence}`, fingerprint, name: file.name.trim().slice(0, 180), type: file.type, size: file.size, status: "pending", detected: null });
   }
   return { batch: { ...current, items: next }, added: next.length - current.items.length, rejected };
 }
@@ -39,12 +42,12 @@ export function addScanFiles(batch, files) {
 export function setScanDetection(batch, itemId, detection) {
   if (!batch || !Array.isArray(batch.items) || !batch.items.some(item => item.id === itemId)) return batch;
   const allowed = detection && typeof detection === "object" && !Array.isArray(detection) ? detection : {};
-  const confidence = Number(allowed.confidence);
+  const confidence = allowed.confidence;
   return { ...batch, items: batch.items.map(item => item.id === itemId ? {
     ...item, status: "review", detected: {
-      gameName: String(allowed.gameName || "").trim().slice(0, 100),
-      summary: String(allowed.summary || "").trim().slice(0, 300),
-      confidence: Number.isFinite(confidence) ? Math.min(1, Math.max(0, confidence)) : 0
+      gameName: typeof allowed.gameName === "string" ? allowed.gameName.trim().slice(0, 100) : "",
+      summary: typeof allowed.summary === "string" ? allowed.summary.trim().slice(0, 300) : "",
+      confidence: typeof confidence === "number" && Number.isFinite(confidence) ? Math.min(1, Math.max(0, confidence)) : 0
     }
   } : item) };
 }
@@ -85,9 +88,9 @@ export function normalizeScanBatch(input) {
       id, name, fingerprint,
       type: item.type, size: item.size, status: item.status,
       detected: ["review", "confirmed"].includes(item.status) && item.detected && typeof item.detected === "object" && !Array.isArray(item.detected) ? {
-        gameName: String(item.detected.gameName || "").trim().slice(0, 100),
-        summary: String(item.detected.summary || "").trim().slice(0, 300),
-        confidence: Number.isFinite(Number(item.detected.confidence)) ? Math.min(1, Math.max(0, Number(item.detected.confidence))) : 0
+        gameName: typeof item.detected.gameName === "string" ? item.detected.gameName.trim().slice(0, 100) : "",
+        summary: typeof item.detected.summary === "string" ? item.detected.summary.trim().slice(0, 300) : "",
+        confidence: typeof item.detected.confidence === "number" && Number.isFinite(item.detected.confidence) ? Math.min(1, Math.max(0, item.detected.confidence)) : 0
       } : null
     });
   }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addScanFiles, isSupportedScanImage, MAX_SCAN_FILE_BYTES, normalizeScanBatch, setScanDetection, validateScanFile } from "../src/core/smart-sync.js";
+import { addScanFiles, createScanBatch, isSupportedScanImage, MAX_SCAN_FILE_BYTES, normalizeScanBatch, setScanDetection, validateScanFile } from "../src/core/smart-sync.js";
 
 const file = (type, size, name = "capture") => ({ type, size, name, lastModified: 1 });
 
@@ -39,4 +39,30 @@ test("scan metadata arrays are discarded instead of treated as detection objects
   assert.equal(normalizeScanBatch(batch).items[0].detected, null);
   const updated = setScanDetection({ id: "batch", items: [{ id: "item", status: "pending" }] }, "item", ["unexpected"]);
   assert.deepEqual(updated.items[0].detected, { gameName: "", summary: "", confidence: 0 });
+});
+
+
+test("Smart Sync detection metadata accepts only explicit strings and numeric confidence", () => {
+  const batch = { id: "batch", items: [{ id: "item", status: "pending" }] };
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  const updated = setScanDetection(batch, "item", { gameName: hostile, summary: { text: "private" }, confidence: "0.95" });
+  assert.deepEqual(updated.items[0].detected, { gameName: "", summary: "", confidence: 0 });
+  const valid = setScanDetection(batch, "item", { gameName: "  Halo ", summary: " Campaign ", confidence: 1.5 });
+  assert.deepEqual(valid.items[0].detected, { gameName: "Halo", summary: "Campaign", confidence: 1 });
+});
+
+test("restored Smart Sync metadata does not coerce malformed detection values", () => {
+  const normalized = normalizeScanBatch({
+    id: "batch",
+    items: [{ id: "item", name: "shot.png", fingerprint: "shot", type: "image/png", size: 10, status: "review",
+      detected: { gameName: 42, summary: ["not text"], confidence: "0.8" } }]
+  });
+  assert.deepEqual(normalized.items[0].detected, { gameName: "", summary: "", confidence: 0 });
+});
+
+test("Smart Sync rejects malformed file objects and safely normalizes batch IDs", () => {
+  assert.deepEqual(validateScanFile([]), { valid: false, reason: "type" });
+  assert.equal(validateScanFile({ type: 42, size: 10 }).valid, false);
+  assert.equal(addScanFiles(null, [{ type: "image/png", size: 10, name: {} }]).added, 0);
+  assert.equal(createScanBatch({ toString: () => "bad" }).id.startsWith("scan-"), true);
 });

@@ -1,4 +1,12 @@
-## Gamer Place – Assistant- und Auth-Übertragung (Vorbereitung v0.99.10)
+## Gamer Place v0.99.10 – Assistant-, Auth- und Smart-Sync-Validierung
+
+- Der echte Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht automatisch in Text umgewandelt.
+- Vor der Übertragung wird der Assistant-Kontext im Client minimiert und begrenzt; private Zusatzfelder werden nicht gesendet.
+- E-Mail-Adressen werden strikt als Text geprüft; HTTP 429 wird als Rate-Limit erkannt.
+- Smart Sync übernimmt Erkennungsnamen und Zusammenfassungen nur als echte Textwerte und Confidence nur als echte Zahl.
+- Wiederhergestellte Erkennungsdaten werden ohne implizite Typumwandlung bereinigt; fehlerhafte Dateiobjekte und Dateinamen werden abgewiesen.
+- Regressionstests decken Datenminimierung, Eingabevalidierung und manipulierte Scan-Metadaten ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.10 angehoben.
 
 - Der Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht mehr automatisch in Text umgewandelt.
 - Vor der Übertragung wird der Assistant-Kontext im Client zusätzlich minimiert und begrenzt: Nur ausgewählte Profil-, Spiel-, Rang- und Verlaufsfelder werden gesendet.
