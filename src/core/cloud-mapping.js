@@ -21,6 +21,10 @@ function safeDate(value, fallback = null) {
 }
 
 const textValue = value => typeof value === "string" ? value : "";
+const MAX_GAMES = 2000;
+const MAX_HISTORY_EVENTS = 10000;
+const MAX_OBJECTIVES_PER_GAME = 500;
+const MAX_ACHIEVEMENTS_PER_GAME = 1000;
 
 function cleanObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -43,6 +47,18 @@ export function buildCloudSyncPreview(input = {}) {
   const history = Array.isArray(input.history) ? input.history : [];
   const rank = cleanObject(input.rank);
   const gameIdMap = cleanObject(input.gameIdMap);
+
+  if (games.length > MAX_GAMES || history.length > MAX_HISTORY_EVENTS ||
+    games.some(game =>
+      (Array.isArray(game?.objectives) && game.objectives.length > MAX_OBJECTIVES_PER_GAME) ||
+      (Array.isArray(game?.achievements) && game.achievements.length > MAX_ACHIEVEMENTS_PER_GAME)
+    )) {
+    return {
+      valid: false,
+      errors: ["Die Cloud-Vorschau überschreitet die unterstützten Datenlimits."],
+      warnings
+    };
+  }
 
   const mappedGames = [];
   const mappedProgress = [];
