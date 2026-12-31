@@ -947,11 +947,7 @@ function exportLocalBackup() {
   showAppMessage("Lokales Backup erstellt. Bewahre die JSON-Datei sicher auf.", "success");
 }
 
-const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamersind ungültig." };
-  }
-  return { valid: true };
-}
-
+const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins", "gamer-place-rank-state"];
 async function importLocalBackup(file) {
   if (!file) return;
   if (file.size > 5 * 1024 * 1024) { showAppMessage("Die Backup-Datei ist größer als 5 MB.", "error"); return; }
