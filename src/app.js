@@ -1,6 +1,6 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame, validateGameCover } from "./core/validation.js";
-import { validateBackup } from "./core/backup.js";
+import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "./core/backup.js";
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp } from "./core/history.js";
@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.99.10",
+  version: "0.99.11",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1558,9 +1558,13 @@ function exportLocalBackup() {
 const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins", "gamer-place-rank-state"];
 async function importLocalBackup(file) {
   if (!file) return;
-  if (file.size > 5 * 1024 * 1024) { showAppMessage("Die Backup-Datei ist größer als 5 MB.", "error"); return; }
+  if (!isValidBackupFileSize(file.size)) { showAppMessage(`Die Backup-Datei muss größer als 0 und darf höchstens ${Math.round(MAX_BACKUP_FILE_BYTES / (1024 * 1024))} MB sein.`, "error"); return; }
   let backup;
-  try { backup = JSON.parse(await file.text()); }
+  try {
+    const backupText = await file.text();
+    if (!isValidBackupText(backupText)) { showAppMessage("Die Backup-Datei enthält keine gültige oder zu große Textdatei.", "error"); return; }
+    backup = JSON.parse(backupText);
+  }
   catch { showAppMessage("Die Datei konnte nicht als gültiges JSON gelesen werden.", "error"); return; }
   const validation = validateBackup(backup);
   if (!validation.valid) { showAppMessage(validation.message, "error"); return; }
