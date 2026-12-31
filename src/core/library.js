@@ -10,6 +10,7 @@ const textValue = value => typeof value === "string" ? value : "";
 export function isDuplicateGame(games, candidate) {
   const name = textValue(candidate?.name).trim().toLocaleLowerCase();
   const platform = textValue(candidate?.platform);
+  if (!name || !platform) return false;
   return Array.isArray(games) && games.some(game =>
     textValue(game?.name).trim().toLocaleLowerCase() === name &&
     textValue(game?.platform) === platform
