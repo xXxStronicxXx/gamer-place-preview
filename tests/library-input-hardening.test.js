@@ -18,6 +18,19 @@ test("library search only indexes explicit text values", () => {
   assert.deepEqual(searchGames(games, "private"), []);
 });
 
+test("library search bounds games, objectives and achievements before scanning", () => {
+  const games = Array.from({ length: 2001 }, (_, index) => ({ id: String(index), name: `Game ${index}` }));
+  games[1999].objectives = Array.from({ length: 501 }, (_, index) => ({ text: index === 499 ? "inside-objective" : index === 500 ? "outside-objective" : "" }));
+  games[1999].achievements = Array.from({ length: 1001 }, (_, index) => ({ name: index === 999 ? "inside-achievement" : index === 1000 ? "outside-achievement" : "" }));
+  games[2000].name = "outside-game";
+  assert.equal(searchGames(games, "inside-objective").length, 1);
+  assert.equal(searchGames(games, "outside-objective").length, 0);
+  assert.equal(searchGames(games, "inside-achievement").length, 1);
+  assert.equal(searchGames(games, "outside-achievement").length, 0);
+  assert.equal(searchGames(games, "outside-game").length, 0);
+  assert.equal(searchGames(games).length, 2000);
+});
+
 test("objective and achievement duplicate checks do not coerce stored values", () => {
   const hostile = { toString() { throw new Error("must not coerce"); } };
   assert.equal(addObjective([{ text: hostile }], "Reach the tower").added, true);
