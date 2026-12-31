@@ -1,63 +1,86 @@
-# Bildquellen, Nutzungsrechte und Attribution
+# Externe Spieledaten und Bildrechte
 
 Stand: 31.12.2026  
-Projekt: Gamer Place – GitHub-Pages-Vorschau
+Projekt: Gamer Place – kostenloses, nicht-kommerzielles Gaming-Projekt
 
-## Projektentscheidung
+## Verbindliche Projektregeln
 
-Gamer Place soll dauerhaft kostenlos und für alle zugänglich sein. Aktuell ist keine Monetarisierung vorgesehen. Es werden daher keine Werbung, Abonnements, In-App-Käufe, Affiliate-Einnahmen oder Sponsoring-Funktionen eingeplant.
+- Gamer Place bleibt kostenlos und ohne Werbung, Abonnements, In-App-Käufe, Affiliate-Einnahmen oder Sponsoring.
+- Externe Spieledaten und Bilddateien werden technisch und rechtlich getrennt behandelt.
+- Eine API-Lizenz oder Datenbankpartnerschaft ist keine pauschale Lizenz an Marken, Logos, Screenshots oder Cover-Artworks Dritter.
+- Bis eine konkrete Bildnutzung belastbar freigegeben ist, zeigt Gamer Place nur eigene Grafiken und vom jeweiligen Nutzer selbst bereitgestellte Cover.
+- Keine API-Schlüssel, Client-Secrets oder Access Tokens in Browser-Code, GitHub Pages, öffentlichen Dateien oder Git-Commits.
 
-## Aktueller Status
+## IGDB – verifizierter technischer und vertraglicher Stand
 
-- Die aktuell eingebauten Genre-Grafiken sind eigens für Gamer Place erstellte SVG-Platzhalter.
-- Es werden derzeit keine offiziellen Publisher-Cover oder IGDB-Bilder ausgeliefert.
-- Die bloße Auffindbarkeit eines Bildes in einem Store, einer Suchmaschine oder einer Spieledatenbank ist keine Nutzungserlaubnis.
+Offizielle Quellen:
+- [IGDB FAQ](https://www.igdb.com/faq)
+- [IGDB API-Dokumentation](https://api-docs.igdb.com/)
+- [IGDB Partnerschaft](https://www.igdb.com/partners)
+- [IGDB Image Policy](https://www.igdb.com/content-policy)
+- [Twitch Developer Services Agreement](https://www.twitch.tv/p/legal/developer-agreement/)
 
-## IGDB – geprüfte Rahmenbedingungen
+### API und Metadaten
 
-Offizielle Informationen:
-- FAQ: https://www.igdb.com/faq
-- Partnerschaft: https://www.igdb.com/partners
-- API-Dokumentation: https://api-docs.igdb.com/
-- Bildrichtlinien: https://www.igdb.com/content-policy
+- IGDB beschreibt die API als kostenlos.
+- Die API-Dokumentation nennt die kostenlose Nutzung für nicht-kommerzielle Projekte unter dem Twitch Developer Services Agreement.
+- Für monetarisierte Produkte ist laut IGDB eine kommerzielle Partnerschaft erforderlich; IGDB nennt diese derzeit ebenfalls kostenlos.
+- IGDB erwartet sichtbare, nutzerseitige Attribution.
+- IGDB erlaubt das lokale Speichern/Caching der über die API bezogenen Daten und empfiehlt, Daten zu cachen, um API-Anfragen zu reduzieren.
+- Authentifizierung erfolgt serverseitig über Twitch OAuth2 mit Client ID und Client Secret. Die IGDB-API akzeptiert keine direkten Browser-Anfragen (CORS); IGDB empfiehlt einen Backend-Proxy.
+- Dokumentierte Rate Limits: 4 Requests pro Sekunde und maximal 8 gleichzeitig offene Requests.
 
-Nach dem aktuell geprüften IGDB-FAQ und der Partnerschaftsseite:
-- Die IGDB-API ist kostenlos. Nicht-kommerzielle Projekte können sie unter den Standardbedingungen nutzen.
-- Wenn ein Produkt monetarisiert wird oder monetarisiert werden soll (z. B. Werbung, Abonnements, In-App-Käufe, Affiliate-Einnahmen oder Sponsoring), verlangt IGDB eine kommerzielle Partnerschaft. Diese wird laut IGDB derzeit ebenfalls kostenlos angeboten.
-- Für die Integration ist eine sichtbare, leicht auffindbare Attribution zu IGDB.com erforderlich.
-- IGDB beschreibt für kommerzielle Partner die Nutzung, Speicherung und Größenanpassung der über IGDB bereitgestellten Daten und Medien im eigenen Produkt.
-- IGDB erteilt keine Unterlizenz für Rechte Dritter an den enthaltenen Medien. Die Verantwortung für die Einhaltung der jeweiligen Publisher- und sonstigen Rechte bleibt beim Projektbetreiber.
-- Die allgemeine Erlaubnis zur Nutzung der API ist deshalb nicht automatisch eine pauschale Freigabe sämtlicher Publisher-Cover für jede Art der Veröffentlichung.
+### Cover, Screenshots und Artworks
 
-Die IGDB-Bildrichtlinien beschreiben, welche Medien auf IGDB hochgeladen werden dürfen. Sie ersetzen keine gesonderte Prüfung der Rechte an konkreten Bildern.
+Die IGDB-Partnerseite sagt, dass kommerzielle Partner die über IGDB bereitgestellten Daten und Medien im eigenen Produkt anzeigen, speichern und anpassen dürfen. Sie stellt aber ausdrücklich klar, dass IGDB keine Rechte Dritter am Inhalt gewährt oder unterlizenziert und keine Zusicherung zu einzelnen Medien, Medientypen oder Publishern gibt.
 
-## Konsequenz für Gamer Place
+Daraus folgt:
+- Eine API-Nutzungsberechtigung ist nicht automatisch eine urheberrechtliche Freigabe jedes Covers.
+- Eine IGDB-Partnerschaft allein beseitigt die Rechtefrage an Publisher-Medien nicht.
+- Vor öffentlicher Anzeige, lokaler Speicherung, Größenänderung oder Weiterleitung eines konkreten Covers muss die passende Rechtsgrundlage für genau dieses Medium und den konkreten Nutzungsweg dokumentiert sein.
+- Die IGDB Image Policy beschreibt, welche Bilder auf IGDB hochgeladen werden dürfen. Sie ist keine allgemeine Lizenz für Gamer Place, fremde Bilder weiterzuverwenden.
+- Die dort erwähnte US-amerikanische Fair-Use-Doktrin ist keine automatische Erlaubnis nach deutschem oder EU-Recht.
 
-1. Wir planen Gamer Place als kostenloses, nicht-kommerzielles Projekt.
-2. Wir können die IGDB-API unter den nicht-kommerziellen Standardbedingungen prüfen und für Spieledaten vorbereiten.
-3. Bevor offizielle Cover oder Artworks öffentlich angezeigt werden, prüfen wir die konkrete Bildnutzung und die Rechtebedingungen.
-4. Wenn die Bildrechte nicht eindeutig sind, bleiben die eigenen Gamer-Place-Grafiken als Platzhalter bestehen.
-5. Falls sich später eine Monetarisierung ändert, muss vorab die erforderliche IGDB-Partnerschaft geklärt werden.
+### Projekt-Eignung
 
-## Technische Sicherheitsregeln
+IGDB ist für eine spätere, serverseitige Metadaten-Suche ein geeigneter Kandidat. Die Nutzung von Metadaten wird getrennt von der Cover-Anzeige vorbereitet. Vor Live-Betrieb müssen das konkrete Twitch/IGDB Developer Agreement, der Projektstatus und die aktuelle Attribution-Anforderung noch einmal direkt anhand des dann geltenden Vertrags geprüft werden.
 
-1. Keine Twitch-/IGDB-Client-Secrets oder Access Tokens in HTML, JavaScript, GitHub Pages, öffentlichen JSON-Dateien oder Git-Commits ablegen.
-2. Die aktuelle Website ist eine statische GitHub-Pages-App. Die IGDB-API unterstützt keine direkten Browser-Anfragen (CORS); die Dokumentation empfiehlt einen geschützten serverseitigen Proxy.
-3. Eine Live-Anbindung benötigt daher eine geschützte Backend-Funktion oder einen anderen serverseitigen Vermittler. Zugangsdaten gehören ausschließlich in serverseitige Secrets.
-4. Vor dem Einbau eines konkreten Bildes Quelle, Titel/Spielzuordnung, Rechtehinweise und erlaubte Nutzungsart dokumentieren.
-5. Attribution sichtbar im Bereich „Bildquellen & Rechte“ halten und bei Änderungen der Datenquelle aktualisieren.
+## Andere geprüfte Quelle: RAWG
 
-## Freigabe-Checkliste pro Bildquelle
+Offizielle Quellen:
+- [RAWG API-Dokumentation und Terms](https://rawg.apidocumentation.com/)
+- [RAWG API Terms](https://rawg.io/tos_api)
 
-- [ ] Konkretes Spiel und passendes offizielles Cover/Artwork verifiziert
-- [ ] Bildquelle und Original-URL dokumentiert
-- [ ] Publisher-/Rechteinhaber-Nutzungsbedingungen geprüft
-- [ ] Nutzung in einer öffentlichen Website/App erlaubt
-- [ ] Speicherung, Zuschnitt und Backend-Auslieferung erlaubt (falls genutzt)
-- [ ] Erforderliche Credits/Attribution ergänzt
-- [ ] Bild lokal oder über eine zulässige Quelle eingebunden
-- [ ] Darstellung auf Desktop und iPhone geprüft
+RAWG nennt Attributionspflichten und Nutzungsgrenzen für den kostenlosen Zugang. RAWG erklärt zugleich, dass es nicht Eigentümer aller bereitgestellten Bilder oder Daten ist und keine Rechte Dritter überträgt. Deshalb ist RAWG keine pauschal rechtssichere Cover-Quelle und wird für die erste Integration nicht ausgewählt.
 
-## Nächster Integrationsschritt
+## Technische Zielarchitektur – noch nicht live
 
-Die nicht-kommerzielle IGDB-API-Nutzung kann vorbereitet werden. Vor einer öffentlichen Anzeige der Bilder müssen die Nutzungsrechte der konkreten Medien geklärt sein. Erst danach wird die sichere serverseitige Anbindung umgesetzt.
+1. Browser fragt nur eine eigene, geschützte Backend-Funktion an.
+2. Backend verwaltet Twitch Client ID, Client Secret und kurzlebige Access Tokens ausschließlich als serverseitige Secrets.
+3. Backend fragt IGDB mit eng begrenzten Feldern und Limits ab.
+4. Metadaten werden normalisiert und mit Quelle, externer ID und Abrufzeit versehen.
+5. Die Oberfläche zeigt zunächst nur erlaubte Metadaten; Cover-URLs werden standardmäßig nicht an die Oberfläche durchgereicht.
+6. Nutzer-Cover und eigene Gamer-Place-Grafiken bleiben unabhängig von der externen Datenquelle.
+7. Caching, Rate-Limit-Behandlung, Fehlerzustände und Attribution werden vor Live-Schaltung getestet.
+
+## Offene Freigabepunkte vor Live-Anbindung
+
+- [ ] Betreiberkonto und Twitch Developer Agreement durch den Projektbetreiber bestätigt
+- [ ] Nicht-kommerzieller Status und tatsächlicher Einsatzumfang geprüft
+- [ ] Sichtbare IGDB-Attribution in der Oberfläche eingebaut
+- [ ] Serverumgebung und Secret-Verwaltung festgelegt
+- [ ] Datenschutzprüfung für Server-Logs, IP-Adressen und Suchanfragen abgeschlossen
+- [ ] API-Abfragen, Rate Limits, Caching und Fehlerbehandlung getestet
+- [ ] Cover-Nutzung pro Quelle/Medium separat rechtlich geklärt
+- [ ] Keine unzulässigen Bild-URLs oder Medien im Frontend
+
+## Aktueller Umsetzungsstatus
+
+- [x] Trennung von Metadaten und Bildrechten dokumentiert
+- [x] Technische IGDB-Sicherheitsanforderungen dokumentiert
+- [x] RAWG als nicht hinreichende pauschale Cover-Freigabe bewertet
+- [ ] Live-API-Verbindung
+- [ ] Supabase Edge Function / Secrets
+- [ ] Öffentliche Cover-Auslieferung
+
+Es wurden keine Änderungen am gehosteten Supabase-Projekt vorgenommen.

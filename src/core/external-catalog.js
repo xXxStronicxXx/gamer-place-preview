@@ -1,0 +1,45 @@
+const cleanText = value => typeof value === "string" ? value.trim() : "";
+
+const safeInteger = value => Number.isSafeInteger(value) && value > 0 ? value : null;
+
+/**
+ * Converts an IGDB game record into metadata safe for the client catalog.
+ * Image fields are intentionally excluded until per-asset rights are cleared.
+ */
+export function normalizeExternalGame(record) {
+  if (!record || typeof record !== "object" || Array.isArray(record)) return null;
+  const id = safeInteger(record.id);
+  const name = cleanText(record.name);
+  if (!id || !name) return null;
+
+  const platforms = Array.isArray(record.platforms)
+    ? [...new Set(record.platforms.filter(safeInteger))]
+    : [];
+  const releaseDate = safeInteger(record.first_release_date);
+  const summary = cleanText(record.summary);
+
+  return Object.freeze({
+    source: "igdb",
+    externalId: id,
+    name,
+    summary: summary.slice(0, 1200),
+    firstReleaseDate: releaseDate,
+    platforms: Object.freeze(platforms),
+    // Deliberately do not expose cover, artworks, screenshots or image URLs.
+  });
+}
+
+export function normalizeExternalGameResults(records, limit = 20) {
+  if (!Array.isArray(records)) return [];
+  const safeLimit = Number.isInteger(limit) ? Math.min(50, Math.max(1, limit)) : 20;
+  const seen = new Set();
+  const normalized = [];
+  for (const record of records) {
+    const game = normalizeExternalGame(record);
+    if (!game || seen.has(game.externalId)) continue;
+    seen.add(game.externalId);
+    normalized.push(game);
+    if (normalized.length >= safeLimit) break;
+  }
+  return normalized;
+}
