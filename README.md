@@ -432,3 +432,14 @@ This repository is the isolated public preview of Gamer Place v2. It is separate
 - Plattformverteilung wird automatisch aus den vorhandenen Spieleinträgen berechnet.
 - Kennzahlen werden ausschließlich aus lokalen Daten abgeleitet; bestehende Spielstände werden nicht verändert.
 - Kernlogik mit automatisierten Tests abgesichert.
+
+
+## Version 0.51.0
+
+- Komplettes Oberflächen-Farbkonzept auf tiefes Graphit, Schwarz, Silber und warmes Champagner-Gold umgestellt; grüne Akzentfarben und grünstichige Zustände entfernt.
+- Hero-Bereich, Navigation, Statusanzeigen, Rang-/XP-Elemente, Buttons, Karten, Formulare und mobile Navigation auf das neue neutrale Design abgestimmt.
+- Die Spielbibliothek und die zuletzt gespielten Titel verwenden jetzt die eigens erstellten, großflächigen Genre-Artworks als Coverflächen.
+- Tactical-, Open-World-, Fantasy- und Racing-Artworks sowie das Gamer-Place-Emblem farblich auf das neue Design abgestimmt.
+- Cover-Karten, Lesbarkeit, Kontrast, Abstände und responsive Darstellung weiter vereinheitlicht.
+- Service-Worker-Cache und sichtbare App-Version auf 0.51.0 aktualisiert.
+- Keine vorhandenen Spielstände, Profile oder lokalen Bibliotheksdaten verändert.
