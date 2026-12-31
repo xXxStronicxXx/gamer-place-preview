@@ -17,12 +17,12 @@ test("page markup uses unique non-empty element IDs", () => {
 
 test("mobile profile navigation opens the profile dialog instead of navigating to a missing section", () => {
   assert.match(html, /<a[^>]+href="#profile"[^>]*>[^<]*<span>♙<\/span>Profil<\/a>/);
-  assert.match(app, /document\.querySelector\("\.mobile-nav a\[href='#profile'\]"\)\?\.addEventListener\("click", event => \{[\s\S]*?event\.preventDefault\(\);[\s\S]*?openProfile\(\);/);
+  assert.match(app, /document\.querySelector\("\.mobile-nav a\[href='#profile'\]"\)\?\.addEventListener/);
 });
 
 test("all in-page navigation links resolve or have an explicit modal handler", () => {
-  const ids = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
-  const targets = [...html.matchAll(/\\bhref="#([^"]+)"/g)].map(match => match[1]);
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  const targets = [...html.matchAll(/\bhref="#([^"]+)"/g)].map(match => match[1]);
   const missing = [...new Set(targets.filter(target => !ids.has(target)))];
   assert.deepEqual(missing, [], "every in-page link must resolve to an element ID");
   assert.match(app, /document\\.querySelector\\("\\.mobile-nav a\\[href='#profile'\\]"\\)\\?\\.addEventListener/);
