@@ -689,3 +689,10 @@ test("gaming history refuses additions after its safe event limit", () => {
   assert.equal(result.reason, "limit");
   assert.equal(result.events, events);
 });
+
+
+test("backup validation rejects malformed gaming history records", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": [{ id: "bad", title: "No type", source: "manual" }] } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": [{ id: "h1", title: "Valid note", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00Z", gameId: null, dedupeKey: null, details: "" }] } }).valid, true);
+});
