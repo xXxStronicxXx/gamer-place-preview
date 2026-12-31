@@ -500,7 +500,10 @@ function renderGamingStats(stats) {
   put("#stats-objectives", stats.completedObjectives + " / " + stats.totalObjectives);
   put("#stats-achievements", stats.unlockedAchievements + " / " + stats.totalAchievements);
   put("#stats-gamerscore", stats.unlockedGamerscore.toLocaleString("de-DE") + " G");
-  put("#stats-playtime", stats.totalPlaytimeHours.toLocaleString("de-DE") + " Std. " + stats.remainingPlaytimeMinutes + " Min.");\n  put("#stats-sessions", String(stats.playSessions));\n  put("#stats-session-time", stats.sessionHours + " Std. " + stats.sessionRemainingMinutes + " Min.");\n  put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
+  put("#stats-playtime", stats.totalPlaytimeHours.toLocaleString("de-DE") + " Std. " + stats.remainingPlaytimeMinutes + " Min.");
+  put("#stats-sessions", String(stats.playSessions));
+  put("#stats-session-time", stats.sessionHours + " Std. " + stats.sessionRemainingMinutes + " Min.");
+  put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
   put("#stats-completion-percent", stats.completionPercent + "%");
