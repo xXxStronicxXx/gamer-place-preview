@@ -5,6 +5,7 @@ import { validateBackup } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
 import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
+import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
 
 function installStorage(initial = {}) {
