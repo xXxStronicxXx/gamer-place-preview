@@ -10,8 +10,8 @@ const event = (id, occurredAt) => ({
 
 test("date range includes the full 23-hour daylight-saving start day", () => {
   const events = [
-    event("last-second", "2026-03-29T21:59:59+02:00"),
-    event("next-day", "2026-03-29T22:00:00+02:00")
+    event("last-second", "2026-03-29T23:59:59+02:00"),
+    event("next-day", "2026-03-30T00:00:00+02:00")
   ];
   const result = filterHistoryEvents(events, { from: "2026-03-29", to: "2026-03-29" });
   assert.deepEqual(result.map(item => item.id), ["last-second"]);
