@@ -89,7 +89,7 @@ export function buildCloudSyncPreview(input = {}) {
       if (!key || key.trim() !== key || key.length > 180) { warnings.push(`Ein Ziel in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "objective",
-        item_key: key, state: objective.done ? "completed" : "unknown",
+        item_key: key, state: objective.done === true ? "completed" : "unknown",
         progress: null, source: "manual"
       });
     }
@@ -98,7 +98,7 @@ export function buildCloudSyncPreview(input = {}) {
       if (!key || key.trim() !== key || key.length > 180) { warnings.push(`Ein Erfolg in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "achievement",
-        item_key: key, state: achievement.unlocked ? "completed" : "unknown",
+        item_key: key, state: achievement.unlocked === true ? "completed" : "unknown",
         progress: null, source: "manual"
       });
     }
