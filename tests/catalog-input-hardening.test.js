@@ -8,3 +8,9 @@ test("catalog lookup ignores malformed query values without coercion", () => {
   assert.equal(findCatalogGame(hostile), null);
   assert.deepEqual(searchCatalog("halo"), searchCatalog("HALO"));
 });
+
+test("catalog lookup rejects oversized query strings before normalization", () => {
+  const oversized = "a".repeat(1000000);
+  assert.deepEqual(searchCatalog(oversized), []);
+  assert.equal(findCatalogGame(oversized), null);
+});
