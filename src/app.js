@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.37.0",
+  version: "0.39.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -404,28 +404,32 @@ function renderDashboardPreview() {
         const gameKey = String(game.name || "").toLowerCase();
         const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "game-art-racing" : /minecraft|elden ring|witcher|red dead|rdr2|cyberpunk/.test(gameKey) ? "game-art-fantasy" : /call of duty|warzone|fortnite|gta|grand theft auto/.test(gameKey) ? "game-art-urban" : index ? "game-placeholder-two" : "game-placeholder-one";
         tile.className = `game-tile ${artClass}`;
-        const label = document.createElement("div");
-        label.className = "game-art-label";
-        label.textContent = game.platform.toUpperCase();
+        const cover = document.createElement("div");
+        cover.className = "game-cover";
+        const coverTitle = document.createElement("span");
+        coverTitle.className = "game-cover-title";
+        coverTitle.textContent = game.name;
+        cover.append(coverTitle);
         const body = document.createElement("div");
-        const status = document.createElement("span");
-        status.className = "game-status";
-        status.textContent = game.progress || "NICHT BEGONNEN";
+        body.className = "game-info";
         const title = document.createElement("h3");
         title.textContent = game.name;
-        const copy = document.createElement("p");
         const objectiveProgress = getObjectiveProgress(Array.isArray(game.objectives) ? game.objectives : []);
         const achievementProgress = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
-        const progressParts = [];
-        if (objectiveProgress.total) progressParts.push(`Ziele ${objectiveProgress.completed}/${objectiveProgress.total}`);
-        if (achievementProgress.total) {
-          progressParts.push(`Erfolge ${achievementProgress.unlocked}/${achievementProgress.total}`);
-          progressParts.push(`GS ${achievementProgress.unlockedGamerscore}/${achievementProgress.gamerscore}`);
-        }
-        copy.textContent = progressParts.length ? progressParts.join(" · ") : "Dein persönlicher Game Hub";
-        copy.className = "dashboard-game-progress";
-        body.append(status, title, copy);
-        tile.append(label, body);
+        const percent = achievementProgress.total
+          ? Math.round(achievementProgress.unlocked / achievementProgress.total * 100)
+          : objectiveProgress.total ? Math.round(objectiveProgress.completed / objectiveProgress.total * 100) : 0;
+        const progress = document.createElement("div");
+        progress.className = "game-progress";
+        progress.setAttribute("role", "progressbar");
+        progress.setAttribute("aria-valuemin", "0");
+        progress.setAttribute("aria-valuemax", "100");
+        progress.setAttribute("aria-valuenow", String(percent));
+        const fill = document.createElement("span");
+        fill.style.width = percent + "%";
+        progress.append(fill);
+        body.append(title, progress);
+        tile.append(cover, body);
         tile.addEventListener("click", () => openGameHub(game.id));
         tile.setAttribute("role", "button");
         tile.setAttribute("tabindex", "0");
