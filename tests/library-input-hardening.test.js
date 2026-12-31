@@ -30,3 +30,16 @@ test("sorting ignores non-string names and non-string timestamps safely", () => 
   assert.doesNotThrow(() => sortGames(games, "name"));
   assert.doesNotThrow(() => sortGames(games, "recent"));
 });
+
+
+test("new objective and achievement IDs are trimmed and bounded", () => {
+  const objective = addObjective([], "Reach the tower", " objective-1 ");
+  assert.equal(objective.objectives[0].id, "objective-1");
+  const achievement = addAchievement([], "First win", 10, " achievement-1 ");
+  assert.equal(achievement.achievements[0].id, "achievement-1");
+  const oversized = "x".repeat(181);
+  const fallbackObjective = addObjective([], "Find the key", oversized);
+  const fallbackAchievement = addAchievement([], "Escape", 5, oversized);
+  assert.notEqual(fallbackObjective.objectives[0].id, oversized);
+  assert.notEqual(fallbackAchievement.achievements[0].id, oversized);
+});
