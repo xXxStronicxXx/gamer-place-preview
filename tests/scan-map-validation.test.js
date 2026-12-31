@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidScanMapPin } from "../src/core/scan-map-data.js";
+import { isValidScanMapPin, normalizeScanMapPins, removeScanMapPin } from "../src/core/scan-map-data.js";
 
 test("scan-map pin validation accepts bounded coordinates and optional metadata", () => {
   assert.equal(isValidScanMapPin({ x: 0, y: 1, label: "Secret" }), true);
@@ -19,8 +19,23 @@ test("scan-map pin validation rejects malformed coordinates and metadata", () =>
   for (const pin of invalid) assert.equal(isValidScanMapPin(pin), false);
 });
 
-
 test("scan-map pin validation rejects padded game IDs", () => {
   assert.equal(isValidScanMapPin({ x: 0.5, y: 0.5, label: "Secret", gameId: " game-1 " }), false);
   assert.equal(isValidScanMapPin({ x: 0.5, y: 0.5, label: "Secret", gameId: "game-1" }), true);
+});
+
+test("scan-map removal uses the visible valid-pin index after malformed entries", () => {
+  const first = { x: 0.1, y: 0.1, label: "First" };
+  const second = { x: 0.2, y: 0.2, label: "Second" };
+  const third = { x: 0.3, y: 0.3, label: "Third" };
+  const stored = [null, first, { x: 2, y: 0, label: "Invalid" }, second, third];
+  assert.deepEqual(normalizeScanMapPins(stored), [first, second, third]);
+  assert.deepEqual(removeScanMapPin(stored, 1), [first, third]);
+});
+
+test("scan-map removal safely handles invalid and out-of-range visible indexes", () => {
+  const pins = [{ x: 0.1, y: 0.1, label: "First" }];
+  assert.deepEqual(removeScanMapPin(pins, -1), pins);
+  assert.deepEqual(removeScanMapPin(pins, 1), pins);
+  assert.deepEqual(removeScanMapPin(pins, 0.5), pins);
 });
