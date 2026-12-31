@@ -83,7 +83,7 @@ export function filterHistoryEvents(events, filters = {}) {
   };
   const from = filters.from ? (localDayBoundary(filters.from) ?? -Infinity) : -Infinity;
   const to = filters.to ? (localDayBoundary(filters.to, 1) ?? Infinity) : Infinity;
-  return events.filter(event =>
+  return events.slice(0, MAX_HISTORY_EVENTS).filter(event =>
     event && typeof event === "object" &&
     typeof event.title === "string" && event.title.trim().length > 0 &&
     ALLOWED_TYPES.has(event.type) && ALLOWED_SOURCES.has(event.source) &&
