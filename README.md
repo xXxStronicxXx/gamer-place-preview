@@ -1,6 +1,6 @@
 # Gamer Place
 
-## Gamer Place v0.39.14
+## Gamer Place v0.39.15
 
 - Pro Spiel sind maximal 500 eigene Ziele und 1.000 manuell erfasste Erfolge erlaubt.
 - Backup-Import prüft Anzahl, IDs, Namen, Gamerscore und Status dieser Einträge vor der Wiederherstellung.
@@ -325,3 +325,12 @@ Die Oberfläche liegt im Branch `v2-rebuild`, Ordner `/v2`. Vor einer öffentlic
 
 ## Preview deployment
 This repository is the isolated public preview of Gamer Place v2. It is separate from the main GTA VI Companion repository and deploys through GitHub Actions after tests pass.
+
+
+## Version 0.39.15
+
+- Neue Live-Statistikübersicht für die persönliche Spielebibliothek.
+- Zeigt aktive und abgeschlossene Spiele, Ziel- und Erfolgsfortschritt, freigeschalteten Gamerscore sowie Aktivitätstage der letzten sieben Tage.
+- Plattformverteilung wird automatisch aus den vorhandenen Spieleinträgen berechnet.
+- Kennzahlen werden ausschließlich aus lokalen Daten abgeleitet; bestehende Spielstände werden nicht verändert.
+- Kernlogik mit automatisierten Tests abgesichert.
