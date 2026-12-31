@@ -1,5 +1,5 @@
 import { isSupportedScanImage } from "./smart-sync.js";
-import { isValidScanMapPin } from "./scan-map-data.js";
+import { normalizeScanMapPins, removeScanMapPin } from "./scan-map-data.js";
 
 const PINS_KEY = "gamer-place-scan-map-pins";
 
@@ -37,9 +37,7 @@ export function initScanMap(picker) {
 
   function renderPins() {
     const allPins = readPins();
-    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint].filter(pin =>
-      isValidScanMapPin(pin)
-    ).slice(0, 500) : [];
+    const pins = normalizeScanMapPins(allPins[activeFingerprint]);
     markerLayer.replaceChildren();
     pinList.replaceChildren();
     pins.forEach((pin, index) => {
@@ -58,8 +56,7 @@ export function initScanMap(picker) {
       remove.textContent = "Entfernen";
       remove.addEventListener("click", () => {
         const latest = readPins();
-        const currentPins = Array.isArray(latest[activeFingerprint]) ? latest[activeFingerprint] : [];
-        latest[activeFingerprint] = currentPins.filter((_, i) => i !== index);
+        latest[activeFingerprint] = removeScanMapPin(latest[activeFingerprint], index);
         try {
           localStorage.setItem(PINS_KEY, JSON.stringify(latest));
           renderPins();
@@ -94,9 +91,7 @@ export function initScanMap(picker) {
     const label = window.prompt("Wie heißt dieser Fundort oder Sammelpunkt?", suggestedLabel);
     if (!label || !label.trim()) return;
     const allPins = readPins();
-    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint].filter(pin =>
-      isValidScanMapPin(pin)
-    ).slice(0, 500) : [];
+    const pins = normalizeScanMapPins(allPins[activeFingerprint]);
     if (pins.length >= 500) { window.alert("Für dieses Bild sind maximal 500 Karten-Pins möglich."); return; }
     const gameId = gameSelect?.value || "";
     const gameName = gameSelect?.selectedOptions?.[0]?.textContent || "";
