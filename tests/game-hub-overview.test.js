@@ -35,6 +35,6 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
 });
 
 test('app and offline cache use release version 0.88.0', () => {
-  assert.match(app, /version:\s*"0\.87\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.87\.0/);
+  assert.match(app, /version:\s*"0\.88\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.88\.0/);
 });
