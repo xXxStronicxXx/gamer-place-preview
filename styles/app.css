@@ -1569,3 +1569,11 @@ body{background:#070b0d;color:#f3f6f4}
   .library-game{transition:none!important}
   .library-game:hover{transform:none!important}
 }
+
+
+/* v0.39.6 — personal overall progress percentage */
+.personal-progress-track{height:7px;margin:12px 0 10px;overflow:hidden;border-radius:20px;background:#26332b;border:1px solid #304537}
+.personal-progress-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#107c10,#70e184);transition:width .25s ease}
+@media(min-width:761px){.overview-grid{grid-template-columns:1.2fr 1fr 1fr 1fr!important}.overview-card .metric{margin-top:17px}}
+@media(max-width:760px){.mobile-progress-cards{grid-template-columns:1fr}.mobile-progress-card:has(#mobile-personal-progress-percent){border-color:#31583a;background:linear-gradient(145deg,#14251a,#101719)}}
+@media(prefers-reduced-motion:reduce){.personal-progress-track span{transition:none}}
