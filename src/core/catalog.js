@@ -137,7 +137,8 @@ export const GAME_CATALOG = Object.freeze([
 ]);
 
 function normalizeCatalogText(value) {
-  return (typeof value === "string" ? value : "")
+  if (typeof value !== "string" || value.length > 160) return "";
+  return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("de-DE")
