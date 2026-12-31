@@ -12,7 +12,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.39.12",
+  version: "0.39.14",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -799,7 +799,7 @@ function initGameHub() {
     const input = document.querySelector("#new-objective");
     const game = readGames().find(item => item.id === activeGameId);
     const result = addObjective(game?.objectives || [], input.value);
-    if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Dieses Ziel gibt es bereits." : "Bitte gib ein Ziel mit maximal 120 Zeichen ein.", "error"); return; }
+    if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Dieses Ziel gibt es bereits." : result.reason === "limit" ? "Für dieses Spiel sind maximal 500 Ziele möglich." : "Bitte gib ein Ziel mit maximal 120 Zeichen ein.", "error"); return; }
     const games = updateGameById(readGames(), activeGameId, { objectives: result.objectives, updatedAt: new Date().toISOString() });
     if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Ziel konnte nicht gespeichert werden.", "error"); return; }
     input.value = "";
@@ -816,7 +816,7 @@ function initGameHub() {
     const scoreInput = document.querySelector("#new-achievement-score");
     const game = readGames().find(item => item.id === activeGameId);
     const result = addAchievement(game?.achievements || [], input.value, scoreInput.value);
-    if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Diesen Erfolg gibt es bereits." : "Bitte gib einen Namen und einen Gamerscore zwischen 0 und 1000 ein.", "error"); return; }
+    if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Diesen Erfolg gibt es bereits." : result.reason === "limit" ? "Für dieses Spiel sind maximal 1.000 Erfolge möglich." : "Bitte gib einen Namen und einen Gamerscore zwischen 0 und 1000 ein.", "error"); return; }
     const games = updateGameById(readGames(), activeGameId, { achievements: result.achievements, updatedAt: new Date().toISOString() });
     if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Erfolg konnte nicht gespeichert werden.", "error"); return; }
     input.value = "";
