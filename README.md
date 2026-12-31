@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.81.0
+
+- Smart-Sync-Backups behalten jetzt auch manuell bestätigte Einträge.
+- Zugehörige Erkennungsmetadaten bleiben beim Wiederherstellen erhalten.
+- Regressionstest deckt bestätigte Einträge und deren Zusammenfassung ab.
+
 ## Gamer Place v0.80.0
 
 - Optionale Spiel-ID und Spielnamen an Karten-Pins werden jetzt auf Typ und Maximallänge geprüft.
