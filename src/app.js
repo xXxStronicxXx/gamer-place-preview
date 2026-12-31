@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.84.1",
+  version: "0.85.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -705,6 +705,25 @@ function syncFeaturedGameCovers(games = []) {
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
   const allGames = readGames();
   syncFeaturedGameCovers(allGames);
+  const statusCounts = {
+    all: allGames.length,
+    active: allGames.filter(game => (game.progress || "Nicht begonnen") === "In Arbeit").length,
+    completed: allGames.filter(game => (game.progress || "Nicht begonnen") === "Abgeschlossen").length,
+    notStarted: allGames.filter(game => (game.progress || "Nicht begonnen") === "Nicht begonnen").length
+  };
+  const setCount = (selector, value) => {
+    const node = document.querySelector(selector);
+    if (node) node.textContent = String(value);
+  };
+  setCount("#library-total-count", statusCounts.all);
+  setCount("#library-active-count", statusCounts.active);
+  setCount("#library-completed-count", statusCounts.completed);
+  setCount("#library-not-started-count", statusCounts.notStarted);
+  document.querySelectorAll("[data-library-status]").forEach(button => {
+    const active = button.dataset.libraryStatus === (document.querySelector("#library-status-filter")?.value || "");
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   const platformFilter = document.querySelector("#library-platform-filter")?.value || "";
   const statusFilter = document.querySelector("#library-status-filter")?.value || "";
   const sortBy = document.querySelector("#library-sort")?.value || "recent";
@@ -1085,6 +1104,12 @@ function initGames() {
   document.querySelector("#library-search").addEventListener("input", event => renderGames(event.target.value));
   document.querySelector("#library-platform-filter").addEventListener("change", () => renderGames());
   document.querySelector("#library-status-filter").addEventListener("change", () => renderGames());
+  document.querySelectorAll("[data-library-status]").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelector("#library-status-filter").value = button.dataset.libraryStatus || "";
+      renderGames();
+    });
+  });
   document.querySelector("#library-sort").addEventListener("change", () => renderGames());
   document.querySelector("#library-reset-filters").addEventListener("click", () => {
     document.querySelector("#library-search").value = "";
