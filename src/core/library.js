@@ -60,7 +60,8 @@ export function searchGames(games, query = "") {
 /** Add a user-defined objective to a game without mutating existing data. */
 function uniqueEntryId(items, prefix, requestedId) {
   const used = new Set(items.map(item => item?.id).filter(value => typeof value === "string"));
-  const base = typeof requestedId === "string" && requestedId ? requestedId : `${prefix}-${Date.now()}`;
+  const normalizedId = typeof requestedId === "string" ? requestedId.trim() : "";
+  const base = normalizedId && normalizedId.length <= 180 ? normalizedId : `${prefix}-${Date.now()}`;
   if (!used.has(base)) return base;
   let suffix = 2;
   while (used.has(`${base}-${suffix}`)) suffix += 1;
