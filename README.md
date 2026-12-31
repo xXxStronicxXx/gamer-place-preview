@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.73.0
+
+- Smart-Sync-Fingerprints werden beim Wiederherstellen einheitlich kleingeschrieben; doppelte Einträge, die sich nur durch Groß-/Kleinschreibung unterscheiden, werden zuverlässig erkannt.
+- Backup-Grenztest für maximal 30 Smart-Sync-Dateien auf 31 unterschiedliche gültige Einträge präzisiert.
+- Regressionstest ergänzt, der case-insensitive Fingerprint-Duplikate im Backup zurückweist.
+
 ## Gamer Place v0.72.0
 
 - Wochenaktivität basiert jetzt auf sieben lokalen Kalendertagen statt auf einem rollierenden 168-Stunden-Fenster.
