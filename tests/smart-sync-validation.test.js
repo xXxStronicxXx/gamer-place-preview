@@ -164,3 +164,16 @@ test("restored scan batches normalize padded IDs and reject oversized identifier
   assert.equal(valid.id, "batch-1");
   assert.equal(valid.items.length, 1);
 });
+
+
+test("Smart Sync rejects fractional and unsafe file sizes", () => {
+  for (const size of [0.5, 1.25, Number.MAX_SAFE_INTEGER + 1, Infinity, NaN]) {
+    assert.equal(validateScanFile(file("image/png", size)).valid, false, String(size));
+  }
+  const baseItem = { id: "item", name: "shot.png", fingerprint: "shot", type: "image/png", status: "pending" };
+  for (const size of [0.5, 1.25, Number.MAX_SAFE_INTEGER + 1]) {
+    const restored = normalizeScanBatch({ id: "batch", items: [{ ...baseItem, size }] });
+    assert.equal(restored.items.length, 0, String(size));
+  }
+  assert.equal(normalizeScanBatch({ id: "batch", items: [{ ...baseItem, size: 10 }] }).items.length, 1);
+});
