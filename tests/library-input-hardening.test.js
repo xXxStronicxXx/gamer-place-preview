@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addAchievement, addObjective, isDuplicateGame, searchGames, sortGames } from "../src/core/library.js";
+import { addAchievement, addObjective, getAchievementProgress, getObjectiveProgress, isDuplicateGame, searchGames, sortGames } from "../src/core/library.js";
 
 test("library duplicate checks ignore non-string values without coercion", () => {
   const hostile = { toString() { throw new Error("must not coerce"); } };
@@ -36,6 +36,18 @@ test("library search bounds games, objectives and achievements before scanning",
   assert.equal(searchGames(games, "outside-achievement").length, 0);
   assert.equal(searchGames(games, "outside-game").length, 0);
   assert.equal(searchGames(games).length, 2000);
+});
+
+test("library progress summaries respect objective and achievement limits", () => {
+  const objectives = Array.from({ length: 501 }, (_, index) => ({ done: index < 500 }));
+  const achievements = Array.from({ length: 1001 }, (_, index) => ({ unlocked: index < 1000, gamerscore: 10 }));
+  assert.deepEqual(getObjectiveProgress(objectives), { total: 500, completed: 500, percent: 100 });
+  const progress = getAchievementProgress(achievements);
+  assert.equal(progress.total, 1000);
+  assert.equal(progress.unlocked, 1000);
+  assert.equal(progress.gamerscore, 10000);
+  assert.equal(progress.unlockedGamerscore, 10000);
+  assert.equal(progress.percent, 100);
 });
 
 test("objective and achievement duplicate checks do not coerce stored values", () => {
