@@ -38,7 +38,7 @@ export function validateBackup(backup) {
       !Number.isSafeInteger(rank.prestige) || rank.prestige < 0 || rank.prestige > 10 ||
       (rank.awardedKeys !== undefined && (!Array.isArray(rank.awardedKeys) ||
         rank.awardedKeys.length > 2000 ||
-        rank.awardedKeys.some(key => typeof key !== "string" || key.length > 180)))) {
+        rank.awardedKeys.some(key => typeof key !== "string" || !key.trim() || key.length > 180) || new Set(rank.awardedKeys).size !== rank.awardedKeys.length))) {
       return { valid: false, message: "Der Rang- und XP-Stand im Backup ist ungültig." };
     }
   }
