@@ -122,7 +122,12 @@ function initProfile() {
   const profile = readProfile();
   renderProfile(profile);
   document.querySelector("#open-profile").addEventListener("click", openProfile);
+  document.querySelector("#mobile-open-profile")?.addEventListener("click", openProfile);
   document.querySelector("#rail-open-profile")?.addEventListener("click", openProfile);
+  document.querySelector(".mobile-nav a[href='#profile']")?.addEventListener("click", event => {
+    event.preventDefault();
+    openProfile();
+  });
   document.querySelector("#close-profile").addEventListener("click", closeProfile);
   document.querySelector("#cancel-profile").addEventListener("click", closeProfile);
   document.querySelector("#player-background").addEventListener("change", event => { document.querySelector(".profile-preview").dataset.profileBackground = event.target.value; });
@@ -405,7 +410,7 @@ function renderDashboardPreview() {
         const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "game-art-racing" : /minecraft|elden ring|witcher|red dead|rdr2|cyberpunk/.test(gameKey) ? "game-art-fantasy" : /call of duty|warzone|fortnite|gta|grand theft auto/.test(gameKey) ? "game-art-urban" : index ? "game-placeholder-two" : "game-placeholder-one";
         tile.className = `game-tile ${artClass}`;
         const cover = document.createElement("div");
-        cover.className = "game-cover";
+        cover.className = "game-cover " + artClass;
         const coverTitle = document.createElement("span");
         coverTitle.className = "game-cover-title";
         coverTitle.textContent = game.name;
