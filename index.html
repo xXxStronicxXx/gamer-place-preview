@@ -44,7 +44,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
         <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Einstellungen</a>
-        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.43.0</span></div>
+        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.44.0</span></div>
       </div>
     </aside>
 
@@ -447,6 +447,10 @@
             <label class="sr-only" for="game-playtime-input">Zusätzliche Spielzeit in Minuten</label>
             <input id="game-playtime-input" type="number" min="1" max="1440" step="1" inputmode="numeric" placeholder="Minuten (1–1440)">
             <button class="primary-button" id="game-playtime-add" type="button">Zeit hinzufügen</button>
+          </div>
+          <div class="game-play-session-history">
+            <div class="game-objectives-heading"><h3>Letzte Sitzungen</h3><span>MAX. 8</span></div>
+            <div id="game-play-session-list" class="game-play-session-list" aria-live="polite"><p class="stats-empty">Noch keine Sitzungen erfasst.</p></div>
           </div>
         </section>
         <label for="game-notes">Deine Notizen</label>
