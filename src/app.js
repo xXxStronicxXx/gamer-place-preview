@@ -10,10 +10,10 @@ import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/auth.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
-import { buildGamingStats } from "./core/stats.js";
+import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.43.0",
+  version: "0.44.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -741,6 +741,34 @@ function formatPlaytime(minutes = 0) {
   return `${Math.floor(total / 60).toLocaleString("de-DE")} Std. ${total % 60} Min.`;
 }
 
+function renderGamePlaySessions(gameId) {
+  const list = document.querySelector("#game-play-session-list");
+  if (!list) return;
+  const sessions = getGamePlaySessions(readHistory(), gameId, 8);
+  list.replaceChildren();
+  if (!sessions.length) {
+    const empty = document.createElement("p");
+    empty.className = "stats-empty";
+    empty.textContent = "Für dieses Spiel wurden noch keine Sitzungen erfasst.";
+    list.append(empty);
+    return;
+  }
+  sessions.forEach(session => {
+    const row = document.createElement("div");
+    row.className = "game-play-session-row";
+    const details = document.createElement("div");
+    const date = document.createElement("strong");
+    date.textContent = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short" }).format(new Date(session.occurredAt));
+    const title = document.createElement("small");
+    title.textContent = session.title || "Spielzeit-Sitzung";
+    details.append(date, title);
+    const duration = document.createElement("b");
+    duration.textContent = `${session.durationMinutes} Min.`;
+    row.append(details, duration);
+    list.append(row);
+  });
+}
+
 function openGameHub(id) {
   const game = readGames().find(item => item.id === id);
   if (!game) return;
@@ -751,6 +779,7 @@ function openGameHub(id) {
   renderGameCoverPreview(app.gameCoverData);
   document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
   document.querySelector("#game-playtime-total").textContent = formatPlaytime(game.playtimeMinutes || 0);
+  renderGamePlaySessions(id);
   document.querySelector("#game-notes").value = game.notes || "";
   renderObjectives(game);
   renderAchievements(game);
@@ -865,6 +894,7 @@ function initGameHub() {
     recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId, durationMinutes: minutes });
     renderGames();
     renderHistory();
+    renderGamePlaySessions(activeGameId);
     showAppMessage("Spielzeit wurde gespeichert.", "success");
   });
   document.querySelector("#game-cover-upload").addEventListener("change", event => {
