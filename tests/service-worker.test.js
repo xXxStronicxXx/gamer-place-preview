@@ -109,7 +109,7 @@ test("all local JavaScript imports under src are included in the offline app she
     const imports = [...source.matchAll(/(?:from\\s*|import\\s*)["'](\\.[^"']+)["']/g)];
     for (const imported of imports) {
       const resolved = new URL(imported[1], "https://app.example/" + relativePath);
-      const cachedPath = "./" + resolved.pathname.replace(/^\\//, "");
+      const cachedPath = "./" + resolved.pathname.slice(1);
       assert.ok(cached.has(cachedPath), relativePath + " imports " + cachedPath + ", which must be cached");
     }
   }
