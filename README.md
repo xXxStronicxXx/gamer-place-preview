@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.75.0
+
+- Backup-Import begrenzt jetzt auch die Gesamtmenge gespeicherter Karten-Pins und die Anzahl der Karten-Gruppen.
+- Cloud-ID-Zuordnungen werden auf die maximale Spieleanzahl und sichere lokale ID-Längen begrenzt.
+- Regressionstests prüfen die neuen Backup-Grenzen.
+
 ## Gamer Place v0.74.0
 
 - Ungültige Zeitstempel werden bei Spielzeit-Sessions nicht mehr in Gesamtanzahl, Minuten oder Top-Spiele eingerechnet.
