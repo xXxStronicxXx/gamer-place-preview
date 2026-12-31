@@ -45,6 +45,14 @@ test("sorting ignores non-string names and non-string timestamps safely", () => 
 });
 
 
+test("library sorting only processes the supported game limit", () => {
+  const games = Array.from({ length: 2001 }, (_, index) => ({ id: String(index), name: `Game ${index}` }));
+  games[2000].name = "Outside supported limit";
+  const sorted = sortGames(games, "name");
+  assert.equal(sorted.length, 2000);
+  assert.equal(sorted.some(game => game.name === "Outside supported limit"), false);
+});
+
 test("new objective and achievement IDs are trimmed and bounded", () => {
   const objective = addObjective([], "Reach the tower", " objective-1 ");
   assert.equal(objective.objectives[0].id, "objective-1");
