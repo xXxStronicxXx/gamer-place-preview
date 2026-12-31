@@ -906,7 +906,7 @@ test("game hub session history returns newest valid sessions for only the select
 test("weekly gaming activity uses local calendar dates", () => {
   const now = new Date();
   const today = new Date(now);
-  today.setHours(12, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
   const stats = buildGamingStats([], [
