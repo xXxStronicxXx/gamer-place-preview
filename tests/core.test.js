@@ -1012,3 +1012,14 @@ test("backup validation rejects duplicate and blank rank award keys", () => {
   assert.equal(validateBackup({ ...base, data: { "gamer-place-rank-state": { ...valid, awardedKeys: ["achievement:one", "achievement:one"] } } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-rank-state": { ...valid, awardedKeys: ["   "] } } }).valid, false);
 });
+
+
+test("backup validation rejects malformed feedback records", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  const valid = { message: "Bitte die Suche verbessern.", type: "idea", createdAt: "2026-12-31T05:00:00.000Z" };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [valid] } }).valid, true);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [{ ...valid, message: "   " }] } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [{ ...valid, type: "script" }] } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [{ ...valid, createdAt: "not-a-date" }] } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [{ message: "x".repeat(2001) }] } }).valid, false);
+});
