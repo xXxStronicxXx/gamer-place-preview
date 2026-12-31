@@ -1681,3 +1681,22 @@ body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#
 .game-cover-controls small{color:var(--muted);font-size:8px;line-height:1.5}
 .game-cover-controls .secondary-button{justify-self:start;min-height:31px}
 @media(max-width:520px){.game-cover-editor{grid-template-columns:88px minmax(0,1fr);gap:10px}.game-cover-preview{height:116px}}
+
+
+/* v0.39.15 — live gaming statistics */
+.gaming-stats-panel{margin:28px 0;padding:20px;border:1px solid #293b3d;border-radius:14px;background:linear-gradient(145deg,#10191a,#0b1113)}
+.gaming-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.gaming-stat-card,.gaming-stats-detail{min-width:0;padding:15px;border:1px solid #293b3d;border-radius:10px;background:#111b1c}
+.gaming-stat-card>span{display:block;color:#9eafa5;font-size:9px;font-weight:800;letter-spacing:.12em}
+.gaming-stat-card>strong{display:block;margin:10px 0 4px;color:#f2f7f3;font-size:28px}
+.gaming-stat-card>small{color:#8e9d94;font-size:10px}
+.gaming-stats-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+.gaming-stats-detail h3{margin:0 0 17px;font-size:14px}
+.stats-detail-line{display:flex;justify-content:space-between;gap:12px;margin:12px 0 7px;color:#aab8b0;font-size:11px}
+.stats-detail-line strong{color:#eaf4ec}
+.stats-mini-track,.stats-platform-track{height:6px;overflow:hidden;border-radius:20px;background:#263331}
+.stats-mini-track i,.stats-platform-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#16883b,#75e88a)}
+.stats-platform-row{display:grid;grid-template-columns:90px 24px minmax(0,1fr);align-items:center;gap:9px;margin:13px 0;color:#aab8b0;font-size:11px}
+.stats-platform-row strong{text-align:right;color:#eaf4ec}
+.stats-empty{color:#91a097;font-size:11px;line-height:1.6}
+@media(max-width:760px){.gaming-stats-panel{padding:13px}.gaming-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gaming-stat-card{padding:12px}.gaming-stat-card>strong{font-size:24px}.gaming-stats-detail-grid{grid-template-columns:1fr}.stats-platform-row{grid-template-columns:78px 22px minmax(0,1fr)}}
