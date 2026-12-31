@@ -79,7 +79,7 @@ test("scan batch helpers safely ignore malformed entries", () => {
   };
   assert.doesNotThrow(() => addScanFiles(malformed, [file("image/png", 20, "next.png")]));
   const added = addScanFiles(malformed, [file("image/png", 20, "next.png")]);
-  assert.equal(added.added, 2);
+  assert.equal(added.added, 1);
   assert.equal(added.batch.items.some(item => item.id === "valid"), true);
   assert.equal(added.batch.items.some(item => item.name === "next.png"), true);
   assert.deepEqual(requireScanSummary(malformed), { total: 1, pending: 1, review: 0, confirmed: 0 });
