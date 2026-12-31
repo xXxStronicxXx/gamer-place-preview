@@ -74,7 +74,7 @@ export function normalizeScanBatch(input) {
   const seenFingerprints = new Set();
   const items = [];
   for (const item of input.items.slice(0, MAX_ITEMS)) {
-    if (!item || typeof item.id !== "string" || !item.id.trim() || item.id.trim() !== item.id || item.id.length > 80 ||
+    if (!item || typeof item.id !== "string" || !item.id.trim() || item.id.length > 80 ||
       typeof item.name !== "string" || typeof item.fingerprint !== "string" ||
       !ALLOWED_TYPES.has(item.type) || !Number.isFinite(item.size) ||
       item.size <= 0 || item.size > MAX_SCAN_FILE_BYTES ||
