@@ -110,3 +110,26 @@ test("backup validation rejects padded objective and achievement IDs", () => {
   });
   assert.equal(valid.valid, true);
 });
+
+
+test("backup validation rejects padded rank award and tutorial identifiers", () => {
+  const rank = { xp: 10, totalXp: 10, prestige: 0, awardedKeys: [" award-1 "] };
+  const invalidRank = validateBackup({
+    ...base,
+    data: { "gamer-place-rank-state": rank }
+  });
+  assert.equal(invalidRank.valid, false);
+  const invalidTutorial = validateBackup({
+    ...base,
+    data: { "gamer-place-tutorial-complete": " tutorial-v1 " }
+  });
+  assert.equal(invalidTutorial.valid, false);
+  const valid = validateBackup({
+    ...base,
+    data: {
+      "gamer-place-rank-state": { xp: 10, totalXp: 10, prestige: 0, awardedKeys: ["award-1"] },
+      "gamer-place-tutorial-complete": "tutorial-v1"
+    }
+  });
+  assert.equal(valid.valid, true);
+});
