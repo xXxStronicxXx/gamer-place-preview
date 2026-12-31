@@ -914,11 +914,11 @@ test("gaming statistics build a seven-day play-session activity timeline", () =>
 test("gaming statistics rank the five most-played games by recorded session minutes", () => {
   const games = [{id:"g1",name:"Halo"},{id:"g2",name:"Forza"},{id:"g3",name:"Minecraft"}];
   const history = [
-    {type:"play-session",gameId:"g1",durationMinutes:45},
-    {type:"play-session",gameId:"g2",durationMinutes:90},
-    {type:"play-session",gameId:"g1",durationMinutes:30},
-    {type:"play-session",gameId:"missing",durationMinutes:500},
-    {type:"note",gameId:"g3",durationMinutes:999}
+    {type:"play-session",gameId:"g1",durationMinutes:45,occurredAt:"2026-12-29T10:00:00.000Z"},
+    {type:"play-session",gameId:"g2",durationMinutes:90,occurredAt:"2026-12-29T11:00:00.000Z"},
+    {type:"play-session",gameId:"g1",durationMinutes:30,occurredAt:"2026-12-30T10:00:00.000Z"},
+    {type:"play-session",gameId:"missing",durationMinutes:500,occurredAt:"2026-12-30T11:00:00.000Z"},
+    {type:"note",gameId:"g3",durationMinutes:999,occurredAt:"2026-12-30T12:00:00.000Z"}
   ];
   const stats = buildGamingStats(games,history);
   assert.deepEqual(stats.topPlayedGames.map(game => ({name:game.name,sessions:game.sessions,minutes:game.minutes})),[
