@@ -47,7 +47,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
         <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Einstellungen</a>
-        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.84.1</span></div>
+        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.85.0</span></div>
       </div>
     </aside>
 
@@ -252,6 +252,12 @@
           <select id="new-game-platform" name="platform"><option value="xbox">Xbox</option><option value="playstation">PlayStation</option><option value="pc">PC</option><option value="nintendo">Nintendo</option><option value="other">Andere</option></select>
           <button class="primary-button" type="submit">+ Spiel hinzufügen</button>
         </form>
+        <div class="library-overview" id="library-overview" aria-label="Bibliotheksübersicht">
+          <button class="library-overview-item is-active" type="button" data-library-status="" aria-pressed="true"><span>ALLE SPIELE</span><strong id="library-total-count">0</strong></button>
+          <button class="library-overview-item" type="button" data-library-status="In Arbeit" aria-pressed="false"><span>IN ARBEIT</span><strong id="library-active-count">0</strong></button>
+          <button class="library-overview-item" type="button" data-library-status="Abgeschlossen" aria-pressed="false"><span>ABGESCHLOSSEN</span><strong id="library-completed-count">0</strong></button>
+          <button class="library-overview-item" type="button" data-library-status="Nicht begonnen" aria-pressed="false"><span>OFFEN</span><strong id="library-not-started-count">0</strong></button>
+        </div>
         <div class="library-filter-bar" aria-label="Bibliothek filtern">
           <label class="sr-only" for="library-platform-filter">Plattform filtern</label>
           <select id="library-platform-filter"><option value="">Alle Plattformen</option><option value="xbox">Xbox</option><option value="playstation">PlayStation</option><option value="pc">PC</option><option value="nintendo">Nintendo</option><option value="other">Andere</option></select>
