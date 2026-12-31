@@ -382,6 +382,15 @@
       <form id="game-details-form" class="profile-form">
         <label for="game-progress">Dein Spielstatus</label>
         <select id="game-progress"><option value="Nicht begonnen">Nicht begonnen</option><option value="In Arbeit">In Arbeit</option><option value="Abgeschlossen">Abgeschlossen</option></select>
+        <section class="game-cover-editor" aria-label="Eigenes Spiele-Cover">
+          <div class="game-cover-preview" id="game-cover-preview" role="img" aria-label="Cover-Vorschau"><span>DEIN COVER</span></div>
+          <div class="game-cover-controls">
+            <label for="game-cover-upload">Eigenes Game-Cover</label>
+            <input id="game-cover-upload" type="file" accept="image/jpeg,image/png,image/webp">
+            <small>JPG, PNG oder WebP · maximal 350 KB · bleibt auf diesem Gerät.</small>
+            <button class="secondary-button" id="game-cover-remove" type="button">Cover entfernen</button>
+          </div>
+        </section>
         <section class="game-objectives" aria-labelledby="game-objectives-title">
           <div class="game-objectives-heading"><h3 id="game-objectives-title">Deine Spielziele</h3><span id="objective-progress-label">0 / 0 erledigt</span></div>
           <div class="objective-progress-track"><span id="objective-progress-bar"></span></div>
