@@ -605,3 +605,33 @@ test("game library sorting supports newest, alphabetical and progress order with
   assert.deepEqual(sortGames(games, "status").map(game => game.id), ["new", "middle", "old"]);
   assert.deepEqual(games.map(game => game.id), ["old", "new", "middle"]);
 });
+
+
+test("expanded game catalog includes a broad cross-platform selection", () => {
+  assert.ok(GAME_CATALOG.length >= 90);
+  assert.ok(GAME_CATALOG.some(game => game.name === "Battlefield 6"));
+  assert.ok(GAME_CATALOG.some(game => game.name === "Animal Crossing: New Horizons"));
+  assert.ok(GAME_CATALOG.some(game => game.name === "God of War Ragnarök"));
+});
+
+test("game catalog resolves common abbreviations and alternate spellings", () => {
+  assert.equal(findCatalogGame("GTA 6").name, "Grand Theft Auto VI");
+  assert.equal(findCatalogGame("MW3").name, "Call of Duty: Modern Warfare III");
+  assert.equal(findCatalogGame("Pokemon Arceus").name, "Pokémon Legends: Arceus");
+  assert.equal(findCatalogGame("God of War Ragnarok").name, "God of War Ragnarök");
+  assert.equal(findCatalogGame("RDR2").name, "Red Dead Redemption 2");
+});
+
+test("game catalog search ranks exact aliases and ignores accents and punctuation", () => {
+  assert.equal(searchCatalog("gta 5")[0].name, "Grand Theft Auto V");
+  assert.equal(searchCatalog("pokemon")[0].name.startsWith("Pokémon"), true);
+  assert.equal(searchCatalog("rainbow six").some(game => game.name.includes("Rainbow Six")), true);
+  assert.equal(searchCatalog("mw", 1)[0].name, "Call of Duty: Modern Warfare");
+});
+
+test("game catalog search limit is bounded and entries are immutable", () => {
+  assert.ok(searchCatalog("a", 100).length <= 20);
+  assert.equal(searchCatalog("a", 0).length, 1);
+  assert.equal(Object.isFrozen(GAME_CATALOG), true);
+  assert.equal(Object.isFrozen(GAME_CATALOG[0].platforms), true);
+});
