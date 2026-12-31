@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.80.0
+
+- Optionale Spiel-ID und Spielnamen an Karten-Pins werden jetzt auf Typ und Maximallänge geprüft.
+- Zu lange oder falsch typisierte Pin-Zuordnungen werden beim Backup-Import abgewiesen.
+- Regressionstests prüfen gültige und manipulierte optionale Pin-Daten.
+
 ## Gamer Place v0.75.0
 
 - Backup-Import begrenzt jetzt auch die Gesamtmenge gespeicherter Karten-Pins und die Anzahl der Karten-Gruppen.
