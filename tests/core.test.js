@@ -1042,3 +1042,27 @@ test("backup validation rejects oversized optional scan pin labels", () => {
   assert.equal(validateBackup(makeBackup({ ...validPin, gameName: "x".repeat(101) })).valid, false);
   assert.equal(validateBackup(makeBackup({ ...validPin, gameId: 7 })).valid, false);
 });
+
+
+test("Smart Sync restore preserves manually confirmed items and their detection metadata", () => {
+  const restored = normalizeScanBatch({
+    id: "confirmed-restore",
+    items: [{
+      id: "confirmed-1",
+      name: "verified.png",
+      fingerprint: "verified.png:100:image/png:1",
+      type: "image/png",
+      size: 100,
+      status: "confirmed",
+      detected: { gameName: "Example Game", summary: "Manually checked", confidence: 0.9 }
+    }]
+  });
+  assert.equal(restored.items.length, 1);
+  assert.equal(restored.items[0].status, "confirmed");
+  assert.deepEqual(restored.items[0].detected, {
+    gameName: "Example Game",
+    summary: "Manually checked",
+    confidence: 0.9
+  });
+  assert.equal(getScanBatchSummary(restored).confirmed, 1);
+});
