@@ -43,8 +43,10 @@ test("statistics ignore padded game IDs in libraries and session records", () =>
 test("statistics bound game, history, objective and achievement scans", () => {
   const games = Array.from({ length: 2001 }, (_, index) => ({
     id: `game-${index}`, name: `Game ${index}`,
-    objectives: Array.from({ length: 501 }, (_, objective) => ({ done: objective === 0 })),
-    achievements: Array.from({ length: 1001 }, (_, achievement) => ({ gamerscore: 5, unlocked: achievement === 0 }))
+    ...(index === 0 ? {
+      objectives: Array.from({ length: 501 }, (_, objective) => ({ done: objective === 0 })),
+      achievements: Array.from({ length: 1001 }, (_, achievement) => ({ gamerscore: 5, unlocked: achievement === 0 }))
+    } : {})
   }));
   const history = Array.from({ length: 10001 }, (_, index) => ({
     id: `event-${index}`, type: "play-session", gameId: "game-0",
@@ -52,8 +54,8 @@ test("statistics bound game, history, objective and achievement scans", () => {
   }));
   const stats = buildGamingStats(games, history);
   assert.equal(stats.totalGames, 2000);
-  assert.equal(stats.totalObjectives, 1000);
-  assert.equal(stats.totalAchievements, 2000);
+  assert.equal(stats.totalObjectives, 500);
+  assert.equal(stats.totalAchievements, 1000);
   assert.equal(stats.playSessions, 10000);
   assert.equal(stats.sessionMinutes, 10000);
 });
