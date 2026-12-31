@@ -2,6 +2,7 @@
  * Pure helpers for a player's local game library.
  * These helpers do not persist data; storage remains the caller's responsibility.
  */
+export const MAX_GAMES = 2000;
 export function isDuplicateGame(games, candidate) {
   const name = String(candidate?.name || "").trim().toLocaleLowerCase();
   const platform = String(candidate?.platform || "");
@@ -15,6 +16,9 @@ export function addGame(games, game) {
   const current = Array.isArray(games) ? games : [];
   if (isDuplicateGame(current, game)) {
     return { added: false, games: current, reason: "duplicate" };
+  }
+  if (current.length >= MAX_GAMES) {
+    return { added: false, games: current, reason: "limit" };
   }
   return { added: true, games: [...current, game], reason: null };
 }
