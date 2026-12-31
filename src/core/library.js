@@ -91,7 +91,7 @@ export function toggleObjective(objectives, id, done) {
 }
 
 export function getObjectiveProgress(objectives) {
-  const items = Array.isArray(objectives) ? objectives : [];
+  const items = Array.isArray(objectives) ? objectives.slice(0, MAX_OBJECTIVES_PER_GAME) : [];
   const completed = items.filter(item => item?.done === true).length;
   return { total: items.length, completed, percent: items.length ? Math.round(completed / items.length * 100) : 0 };
 }
@@ -120,7 +120,7 @@ export function toggleAchievement(achievements, id, unlocked) {
 }
 
 export function getAchievementProgress(achievements) {
-  const items = Array.isArray(achievements) ? achievements : [];
+  const items = Array.isArray(achievements) ? achievements.slice(0, MAX_ACHIEVEMENTS_PER_GAME) : [];
   const unlocked = items.filter(item => item?.unlocked === true);
   return {
     total: items.length,
