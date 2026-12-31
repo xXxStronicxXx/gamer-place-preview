@@ -885,6 +885,8 @@ test("gaming statistics tolerate missing data and do not mutate source arrays", 
   assert.equal(stats.totalAchievements,0);
   assert.equal(stats.totalPlaytimeMinutes,0);
   assert.equal(stats.totalPlaytimeHours,0);
+  assert.equal(stats.playSessions,0);
+  assert.equal(stats.sessionMinutes,0);
   assert.equal(stats.activeDays,0);
   assert.equal(stats.completionPercent,0);
   assert.deepEqual(games[0].objectives,"bad");
@@ -933,6 +935,10 @@ test("game hub session history returns newest valid sessions for only the select
     { id:"bad", type:"play-session", gameId:"g1", occurredAt:"invalid", durationMinutes:30 },
     { id:"note", type:"note", gameId:"g1", occurredAt:"2026-12-31T10:00:00Z", durationMinutes:20 }
   ];
+  const stats = buildGamingStats([{ id:"g1", name:"Game" }, { id:"g2", name:"Other" }], history);
+  assert.equal(stats.playSessions, 3);
+  assert.equal(stats.sessionMinutes, 195);
+  assert.equal(stats.topPlayedGames.find(game => game.id === "g1").sessions, 2);
   assert.deepEqual(getGamePlaySessions(history,"g1").map(item=>item.id),["new","old"]);
   assert.deepEqual(getGamePlaySessions(history,"g1",1).map(item=>item.id),["new"]);
   assert.deepEqual(getGamePlaySessions(history,"missing"),[]);
