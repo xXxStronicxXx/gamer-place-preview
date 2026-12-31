@@ -1348,3 +1348,40 @@ body{background:#06090b;color:var(--text);font-family:Inter,ui-sans-serif,system
  .mobile-avatar{margin-left:7px!important}
  .welcome-row{background-image:linear-gradient(90deg,#050708f5 0%,#050708c9 52%,#05070828 100%),url("../assets/hero-ops.svg")!important;background-position:66% 45%!important}
 }
+
+
+/* v0.39.3 — desktop visual system aligned with the approved black/green reference */
+@media(min-width:761px){
+ :root{
+  --bg:#080d0f;
+  --panel:#11191c;
+  --panel2:#172126;
+  --panel3:#1d2a2e;
+  --line:#29383d;
+  --text:#f2f7f4;
+  --muted:#91a19b;
+  --soft:#c0cbc5;
+  --gold:#70e184;
+  --gold2:#baf5c3;
+  --green:#70e184;
+ }
+ body{background:#080d0f!important}
+ .sidebar{background:#0b1114!important;border-right-color:#26363b!important}
+ .main-content{background:#080d0f}
+ .nav-link:hover,.nav-link.active{background:#14231a!important;color:#f2f7f4!important}
+ .nav-link.active{box-shadow:inset 2px 0 #70e184!important}
+ .nav-link.active .nav-icon,.eyebrow,.text-link,.hero-index span{color:#70e184!important}
+ .primary-button{background:#70e184!important;border-color:#70e184!important;color:#07110a!important}
+ .primary-button:hover{background:#a2f0ae!important;border-color:#a2f0ae!important}
+ .secondary-button{background:#121c20!important;border-color:#304248!important}
+ .secondary-button:hover{border-color:#70e184!important;color:#baf5c3!important}
+ .overview-card,.feature-card,.activity-tile,.game-tile{background-color:#11191c!important;border-color:#29383d!important}
+ .rank-badge{border-color:#477b52!important;color:#baf5c3!important}
+ .xp-track span,.rank-command-track span,.mobile-progress-track i{background:linear-gradient(90deg,#49c96a,#9aefaa)!important}
+ .hero-panel{border-color:#2b3c40!important;background-color:#10191c!important}
+ .hero-content h2 em{color:#baf5c3!important}
+ .live-dot{background:#70e184!important;box-shadow:0 0 10px #70e18466!important}
+ .profile-chip .avatar{border:1px solid #477b52!important;background-color:#14251a!important;color:#baf5c3!important}
+ .sidebar-note{background:#101a16!important;border-color:#294336!important}
+ .sidebar-version span{color:#70e184!important}
+}
