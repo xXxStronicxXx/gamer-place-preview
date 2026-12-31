@@ -310,7 +310,7 @@ function renderHistory() {
     const marker = document.createElement("span");
     marker.className = "history-marker";
     marker.setAttribute("aria-hidden", "true");
-    marker.textContent = event.type === "achievement-unlocked" ? "✧" : event.type === "objective-completed" ? "✓" : "▣";
+    marker.textContent = event.type === "play-session" ? "◷" : event.type === "achievement-unlocked" ? "✧" : event.type === "objective-completed" ? "✓" : "▣";
     const body = document.createElement("div");
     body.className = "history-item-body";
     const title = document.createElement("strong");
@@ -823,7 +823,7 @@ function initGameHub() {
     if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielzeit konnte nicht gespeichert werden.", "error"); return; }
     input.value = "";
     document.querySelector("#game-playtime-total").textContent = formatPlaytime(next);
-    recordHistory({ type: "note", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId });
+    recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId });
     renderGames();
     renderHistory();
     showAppMessage("Spielzeit wurde gespeichert.", "success");
