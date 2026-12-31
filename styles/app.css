@@ -3196,3 +3196,9 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 .game-play-session-editor input[type="datetime-local"]{width:205px}
 .game-play-session-editor input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:560px){.game-play-session-editor{display:grid;grid-template-columns:1fr 1fr}.game-play-session-editor input,.game-play-session-editor input[type="datetime-local"]{width:100%;grid-column:1/-1}.game-play-session-editor button{width:100%}}
+
+
+/* Gamer Place v0.98.0 — history date filters */
+.history-filters{grid-template-columns:1fr 1fr minmax(150px,1.4fr) 1fr 1fr}
+.history-filters input[type="date"]{color-scheme:dark}
+@media(max-width:600px){.history-filters{grid-template-columns:1fr 1fr}.history-filters label:nth-child(3){grid-column:1/-1}.history-filters label:last-child{grid-column:auto}}

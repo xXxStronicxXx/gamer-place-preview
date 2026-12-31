@@ -1088,3 +1088,24 @@ test("gaming history timestamp update rejects invalid dates and missing IDs with
   assert.equal(updateHistoryEventTimestamp(null, "session", "2026-12-31T10:00:00Z").reason, "input");
   assert.equal(events[0].occurredAt, "2026-12-30T10:00:00.000Z");
 });
+
+
+test("gaming history filters include both selected calendar dates", () => {
+  const events = [
+    { id: "before", type: "note", gameId: "g1", source: "manual", title: "Before", occurredAt: "2026-12-29T23:59:59.000Z" },
+    { id: "start", type: "note", gameId: "g1", source: "manual", title: "Start", occurredAt: "2026-12-30T00:00:00.000Z" },
+    { id: "end", type: "note", gameId: "g1", source: "manual", title: "End", occurredAt: "2026-12-31T23:59:59.000Z" },
+    { id: "after", type: "note", gameId: "g1", source: "manual", title: "After", occurredAt: "2027-01-01T00:00:00.000Z" }
+  ];
+  const filtered = filterHistoryEvents(events, { from: "2026-12-30", to: "2026-12-31" });
+  assert.deepEqual(filtered.map(event => event.id), ["start", "end"]);
+});
+
+test("gaming history date filters can be used independently", () => {
+  const events = [
+    { id: "old", type: "note", source: "manual", title: "Old", occurredAt: "2026-12-01T12:00:00.000Z" },
+    { id: "recent", type: "note", source: "manual", title: "Recent", occurredAt: "2026-12-30T12:00:00.000Z" }
+  ];
+  assert.deepEqual(filterHistoryEvents(events, { from: "2026-12-20" }).map(event => event.id), ["recent"]);
+  assert.deepEqual(filterHistoryEvents(events, { to: "2026-12-10" }).map(event => event.id), ["old"]);
+});

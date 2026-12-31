@@ -62,6 +62,8 @@ export function filterHistoryEvents(events, filters = {}) {
   const gameId = String(filters.gameId || "");
   const source = String(filters.source || "");
   const query = String(filters.query || "").trim().toLocaleLowerCase();
+  const from = filters.from ? new Date(`${filters.from}T00:00:00`).getTime() : -Infinity;
+  const to = filters.to ? new Date(`${filters.to}T00:00:00`).getTime() + 86400000 : Infinity;
   return events.filter(event =>
     event && typeof event === "object" &&
     typeof event.title === "string" && event.title.trim().length > 0 &&
@@ -70,6 +72,7 @@ export function filterHistoryEvents(events, filters = {}) {
     (!type || event.type === type) &&
     (!gameId || event.gameId === gameId) &&
     (!source || event.source === source) &&
+    Date.parse(event.occurredAt) >= from && Date.parse(event.occurredAt) < to &&
     (!query || [event.title, event.details].some(value =>
       String(value || "").toLocaleLowerCase().includes(query)
     ))

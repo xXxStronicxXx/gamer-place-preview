@@ -1,3 +1,10 @@
+## Gamer Place v0.98.0
+
+- Gaming-History kann jetzt nach einem Datumszeitraum gefiltert werden.
+- Start- und Enddatum lassen sich unabhängig oder gemeinsam verwenden; beide Kalendertage sind vollständig eingeschlossen.
+- Der Zähler zeigt gefilterte Aktivitäten im Verhältnis zur gesamten Chronik.
+- Datumsfilter funktionieren zusammen mit Aktivitätstyp, Quelle und Textsuche.
+
 ## Gamer Place v0.97.0
 
 - Spielzeit-Sitzungen lassen sich jetzt auch zeitlich korrigieren: Datum und Uhrzeit können gemeinsam mit der Dauer angepasst werden.

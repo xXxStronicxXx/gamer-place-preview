@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.97.0",
+  version: "0.98.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -334,10 +334,12 @@ function renderHistory() {
   const type = document.querySelector("#history-type").value;
   const source = document.querySelector("#history-source").value;
   const query = document.querySelector("#history-search").value;
-  const events = filterHistoryEvents(readHistory(), { type, source, query });
+  const from = document.querySelector("#history-from").value;
+  const to = document.querySelector("#history-to").value;
+  const events = filterHistoryEvents(readHistory(), { type, source, query, from, to });
   const list = document.querySelector("#history-list");
   list.replaceChildren();
-  document.querySelector("#history-count").textContent = String(readHistory().length);
+  document.querySelector("#history-count").textContent = `${events.length} / ${readHistory().length}`;
   renderDashboardPreview();
   if (!events.length) {
     const empty = document.createElement("p");
@@ -369,7 +371,7 @@ function renderHistory() {
 }
 
 function initHistory() {
-  ["#history-type", "#history-source", "#history-search"].forEach(selector => {
+  ["#history-type", "#history-source", "#history-search", "#history-from", "#history-to"].forEach(selector => {
     const control = document.querySelector(selector);
     control.addEventListener(selector === "#history-search" ? "input" : "change", renderHistory);
   });
