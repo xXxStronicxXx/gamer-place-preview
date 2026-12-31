@@ -43,7 +43,7 @@ export function buildGamingStats(games = [], history = []) {
   const gameById = new Map(list.filter(game => game?.id != null).map(game => [String(game.id), game]));
   const playtimeByGame = new Map();
   for (const event of events) {
-    if (event?.type !== "play-session" || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440) continue;
+    if (event?.type !== "play-session" || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440 || !Number.isFinite(Date.parse(event?.occurredAt || ""))) continue;
     const game = gameById.get(String(event.gameId || ""));
     if (!game) continue;
     const current = playtimeByGame.get(String(game.id)) || { id:String(game.id), name:String(game.name || "Unbekanntes Spiel"), sessions:0, minutes:0, lastPlayedAt:null };
@@ -74,9 +74,11 @@ export function buildGamingStats(games = [], history = []) {
   const activityByDate = new Map(weeklyPlayActivity.map(day => [day.date, day]));
   for (const event of events) {
     if (event?.type === "play-session" && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440) {
-      stats.playSessions++;
-      stats.sessionMinutes += event.durationMinutes;
       const sessionTime = Date.parse(event?.occurredAt || "");
+      if (Number.isFinite(sessionTime)) {
+        stats.playSessions++;
+        stats.sessionMinutes += event.durationMinutes;
+      }
       if (Number.isFinite(sessionTime) && sessionTime >= weekStart && sessionTime <= now) {
         const day = activityByDate.get(localDateKey(new Date(sessionTime)));
         if (day) { day.sessions++; day.minutes += event.durationMinutes; }
