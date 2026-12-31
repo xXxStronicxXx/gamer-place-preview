@@ -1715,7 +1715,7 @@ body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#
 .game-play-session-history{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .game-play-session-history .game-objectives-heading{margin-bottom:8px}
 .game-play-session-history .game-objectives-heading span{color:var(--muted);font-size:9px;letter-spacing:.08em}
-.game-play-session-list{display:grid;gap:7px}
+.game-play-session-list{display:grid;gap:7px;max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding-right:3px}
 .game-play-session-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border:1px solid #303a45;border-radius:8px;background:#1b232c}
 .game-play-session-row>div{display:grid;gap:4px;min-width:0}
 .game-play-session-row strong{color:#eaf4ec;font-size:10px}
