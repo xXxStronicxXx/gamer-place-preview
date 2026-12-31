@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.85.1",
+  version: "0.86.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -758,7 +758,11 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
     const coverBrand = document.createElement("span"); coverBrand.className = "cover-brand"; coverBrand.textContent = game.platform.toUpperCase();
     const coverTitle = document.createElement("strong"); coverTitle.textContent = game.name;
     const coverTag = document.createElement("small"); coverTag.textContent = "GAMER PLACE · GAME HUB";
-    cover.append(coverBrand, coverTitle, coverTag);
+    const currentStatus = game.progress || "Nicht begonnen";
+    const coverStatus = document.createElement("span");
+    coverStatus.className = "cover-status " + (currentStatus === "Abgeschlossen" ? "is-complete" : currentStatus === "In Arbeit" ? "is-active" : "is-pending");
+    coverStatus.textContent = currentStatus;
+    cover.append(coverBrand, coverTitle, coverTag, coverStatus);
     const safeCover = validateGameCover(game.coverData);
     if (safeCover.valid && safeCover.value) { cover.style.backgroundImage = `linear-gradient(0deg,#050809aa,transparent 65%),url("${safeCover.value}")`; cover.style.backgroundSize = "cover"; cover.style.backgroundPosition = "center"; }
     const platform = document.createElement("span");
@@ -769,6 +773,7 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
     const status = document.createElement("p");
     status.className = "game-card-status";
     status.textContent = game.progress || "Nicht begonnen";
+    status.dataset.status = game.progress || "Nicht begonnen";
     const objectives = getObjectiveProgress(Array.isArray(game.objectives) ? game.objectives : []);
     const achievements = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
     const stats = document.createElement("div");
@@ -785,6 +790,13 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
       const scoreStat = document.createElement("span");
       scoreStat.textContent = `GS ${achievements.unlockedGamerscore}/${achievements.gamerscore}`;
       stats.append(scoreStat);
+    }
+    const playtimeMinutes = Number.isFinite(game.playtimeMinutes) && game.playtimeMinutes > 0 ? game.playtimeMinutes : 0;
+    if (playtimeMinutes) {
+      const playtimeStat = document.createElement("span");
+      playtimeStat.className = "game-card-playtime";
+      playtimeStat.textContent = "Spielzeit " + formatPlaytime(playtimeMinutes);
+      stats.append(playtimeStat);
     }
     const progressTracks = [];
     if (objectives.total) {
