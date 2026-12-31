@@ -8,6 +8,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
  * Persists stable game IDs if needed, but never contacts Supabase or uploads data.
  */
 export function prepareLocalCloudPreview(input = {}, storage, createUuid) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   if (!UUID_RE.test(String(input.userId || ""))) {
     return { valid: false, errors: ["Eine gültige angemeldete Benutzer-ID fehlt."], warnings: [] };
   }

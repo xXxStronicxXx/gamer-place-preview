@@ -1,3 +1,11 @@
+## Gamer Place v0.99.0 – Authentifizierungs- und Cloud-Validierung
+
+- Anmeldung und Registrierung verlangen jetzt ausdrücklich ein gültiges Passwort; leere oder fehlende Passwortfelder werden vor dem Aufruf des Auth-Anbieters abgewiesen.
+- Die Passwort-Reset-Prüfung bleibt davon getrennt und verlangt weiterhin nur eine gültige E-Mail-Adresse.
+- Neue Regressionstests stellen sicher, dass fehlerhafte Login-/Registrierungsdaten keine Auth-Anfragen auslösen.
+- Cloud-Sync-Vorschau und lokale Cloud-Vorbereitung behandeln jetzt auch `null`, Arrays und andere nicht unterstützte Eingaben sicher, ohne auf Eigenschaften eines ungültigen Werts zuzugreifen.
+- Ergänzende Tests decken diese ungültigen Cloud-Eingaben ab. Es wird weiterhin nichts hochgeladen oder überschrieben.
+
 ## Gamer Place v0.99.0 – Qualitätskorrektur
 
 - Datumsfilter der Gaming-History berücksichtigen jetzt echte lokale Kalendertage statt pauschaler 24-Stunden-Fenster. Dadurch bleiben Aktivitäten an Sommerzeit-Umstellungstagen vollständig sichtbar.

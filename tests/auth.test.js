@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateAuthInput, getAuthErrorMessage } from "../src/core/auth.js";
+import { validateAuthInput, getAuthErrorMessage, registerAccount, signInAccount } from "../src/core/auth.js";
 
 test("normalizes valid email addresses", () => {
   assert.deepEqual(validateAuthInput({ email: "  PLAYER@Example.com ", password: "securepass" }), {
@@ -133,4 +133,21 @@ test("account helpers reject malformed input without throwing", async () => {
   assert.ok((await registerAccount(client, null)).error);
   assert.ok((await signInAccount(client, null)).error);
   assert.equal((await askGamingAssistant(null, null)).error, "unauthorized");
+});
+
+
+test("login and registration require a non-empty valid password", async () => {
+  const calls = [];
+  const client = { auth: {
+    signUp: async payload => { calls.push(["signUp", payload]); return { error: null }; },
+    signInWithPassword: async payload => { calls.push(["signIn", payload]); return { error: null }; }
+  } };
+  assert.equal(validateAuthInput({ email: "player@example.com" }, { requirePassword: true }).valid, false);
+  assert.equal(validateAuthInput({ email: "player@example.com", password: "" }, { requirePassword: true }).valid, false);
+  assert.ok((await registerAccount(client, { email: "player@example.com" })).error);
+  assert.ok((await signInAccount(client, { email: "player@example.com" })).error);
+  assert.equal(calls.length, 0);
+  await registerAccount(client, { email: "player@example.com", password: "securepass", confirmPassword: "securepass" });
+  await signInAccount(client, { email: "player@example.com", password: "securepass" });
+  assert.equal(calls.length, 2);
 });

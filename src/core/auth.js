@@ -4,16 +4,18 @@ import { searchExternalGameCatalog } from "./external-catalog.js";
 const redirectUrl = () => window.location.origin + window.location.pathname;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateAuthInput(input = {}) {
+export function validateAuthInput(input = {}, { requirePassword = false } = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const email = input.email ?? "";
   const password = typeof input.password === "string" ? input.password : "";
   const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
   const normalizedEmail = String(email).trim().toLowerCase();
-  if (input.password !== undefined && typeof input.password !== "string") return { valid: false, message: "Das Passwort ist ungültig." };
+  const hasPassword = Object.prototype.hasOwnProperty.call(input, "password");
+  if (requirePassword && !hasPassword) return { valid: false, message: "Bitte gib dein Passwort ein." };
+  if (hasPassword && typeof input.password !== "string") return { valid: false, message: "Das Passwort ist ungültig." };
   if (input.confirmPassword !== undefined && typeof input.confirmPassword !== "string") return { valid: false, message: "Die Passwortbestätigung ist ungültig." };
   if (!emailPattern.test(normalizedEmail)) return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
-  if (password && password.length < 8) return { valid: false, message: "Das Passwort muss mindestens 8 Zeichen haben." };
+  if (hasPassword && password.length < 8) return { valid: false, message: "Das Passwort muss mindestens 8 Zeichen haben." };
   const hasConfirmation = Object.prototype.hasOwnProperty.call(input, "confirmPassword");
   if (hasConfirmation && password !== confirmPassword) return { valid: false, message: "Die Passwörter stimmen nicht überein." };
   return { valid: true, email: normalizedEmail };
@@ -44,7 +46,7 @@ export async function createAuthClient() {
 
 export async function registerAccount(client, input = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  const check = validateAuthInput(input);
+  const check = validateAuthInput(input, { requirePassword: true });
   if (!check.valid) return { error: { code: "auth_validation", message: check.message } };
   return client.auth.signUp({
     email: check.email,
@@ -55,7 +57,7 @@ export async function registerAccount(client, input = {}) {
 
 export async function signInAccount(client, input = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  const check = validateAuthInput(input);
+  const check = validateAuthInput(input, { requirePassword: true });
   if (!check.valid) return { error: { message: check.message } };
   return client.auth.signInWithPassword({ email: check.email, password: input.password });
 }

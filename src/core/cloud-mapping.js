@@ -28,6 +28,7 @@ function cleanObject(value) {
  * preview contains rows only; it is deliberately not an uploader.
  */
 export function buildCloudSyncPreview(input = {}) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const errors = [];
   const warnings = [];
   const userId = String(input.userId || "");
