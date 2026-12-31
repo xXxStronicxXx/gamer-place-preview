@@ -78,3 +78,36 @@ test("cloud preview does not use inherited mapping properties", () => {
   });
   assert.equal(result.valid, false);
 });
+
+
+test("local cloud preparation rejects object-valued user IDs without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const result = prepareLocalCloudPreview({ userId: hostile, games: [] }, null, null);
+  assert.equal(result.valid, false);
+  assert.equal(coerced, false);
+});
+
+test("cloud preview ignores non-string date values without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{ id: "local-1", name: "Example", platform: "xbox", addedAt: hostile }],
+    gameIdMap: { "local-1": "123e4567-e89b-42d3-a456-426614174001" }
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.user_games[0].created_at, undefined);
+  assert.equal(coerced, false);
+});
+
+test("cloud preview normalizes supported string and numeric timestamps once", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{ id: "local-1", name: "Example", platform: "xbox", addedAt: "2026-12-30T10:00:00Z", updatedAt: 1798624800000 }],
+    gameIdMap: { "local-1": "123e4567-e89b-42d3-a456-426614174001" }
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.user_games[0].created_at, "2026-12-30T10:00:00.000Z");
+  assert.equal(typeof result.preview.user_games[0].updated_at, "string");
+});
