@@ -1271,3 +1271,24 @@ test("profile validation rejects non-string optional avatar values instead of tr
     assert.equal(validateProfile({ name: "Player", avatarData }).valid, true);
   }
 });
+
+
+test("storage adapter rejects oversized stored values before JSON parsing or text use", async () => {
+  const { MAX_STORAGE_VALUE_LENGTH } = await import("../src/core/storage.js");
+  const oversized = "x".repeat(MAX_STORAGE_VALUE_LENGTH + 1);
+  installStorage({ hugeJson: oversized, hugeText: oversized, normal: JSON.stringify({ ok: true }) });
+  assert.equal(readJson("hugeJson", "fallback"), "fallback");
+  assert.equal(readText("hugeText", "fallback"), "fallback");
+  assert.deepEqual(readJson("normal"), { ok: true });
+});
+
+test("storage adapter refuses oversized writes without touching local storage", async () => {
+  const { MAX_STORAGE_VALUE_LENGTH } = await import("../src/core/storage.js");
+  const values = installStorage();
+  const oversized = "x".repeat(MAX_STORAGE_VALUE_LENGTH + 1);
+  assert.equal(writeText("hugeText", oversized), false);
+  assert.equal(writeJson("hugeJson", { value: oversized }), false);
+  assert.equal(values.has("hugeText"), false);
+  assert.equal(values.has("hugeJson"), false);
+  assert.equal(writeText("boundary", "x".repeat(MAX_STORAGE_VALUE_LENGTH)), true);
+});
