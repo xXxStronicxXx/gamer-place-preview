@@ -35,8 +35,8 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
 });
 
 test('app and offline cache use release version 0.93.0', () => {
-  assert.match(app, /version:\s*"0\.92\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.92\.0/);
+  assert.match(app, /version:\s*"0\.93\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.93\.0/);
 });
 
 
@@ -69,7 +69,8 @@ test("Game Hub filters objectives and achievements without changing full progres
   assert.ok(app.includes("const visibleObjectives = objectives.filter"));
   assert.ok(app.includes("const visibleAchievements = achievements.filter"));
   assert.ok(app.includes("objectiveFilter === \"open\""));
-  assert.ok(app.includes("achievementFilter === \"unlocked\""));
+  assert.ok(app.includes("achievementFilter === \"locked\""));
+  assert.ok(app.includes("achievement.unlocked === true"));
   assert.ok(app.includes("Für diesen Filter gibt es keine Spielziele."));
   assert.ok(app.includes("Für diesen Filter gibt es keine Erfolge."));
 });
