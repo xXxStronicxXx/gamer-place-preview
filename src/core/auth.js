@@ -10,6 +10,8 @@ export function validateAuthInput(input = {}) {
   const password = typeof input.password === "string" ? input.password : "";
   const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
   const normalizedEmail = String(email).trim().toLowerCase();
+  if (input.password !== undefined && typeof input.password !== "string") return { valid: false, message: "Das Passwort ist ungültig." };
+  if (input.confirmPassword !== undefined && typeof input.confirmPassword !== "string") return { valid: false, message: "Die Passwortbestätigung ist ungültig." };
   if (!emailPattern.test(normalizedEmail)) return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
   if (password && password.length < 8) return { valid: false, message: "Das Passwort muss mindestens 8 Zeichen haben." };
   const hasConfirmation = Object.prototype.hasOwnProperty.call(input, "confirmPassword");
