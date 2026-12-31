@@ -54,3 +54,25 @@ test("history timestamp updates sort malformed stored timestamps without coercio
   assert.deepEqual(result.events.map(event => event.id), ["target", "older", "bad"]);
   assert.equal(coerced, false);
 });
+
+
+import { createHistoryEvent } from "../src/core/history.js";
+
+test("history creation rejects padded event, game, and deduplication IDs", () => {
+  const base = { title: "Halo session", type: "note", occurredAt: "2026-12-30T10:00:00.000Z" };
+  for (const [input, id] of [
+    [{ ...base }, " event-1 "],
+    [{ ...base, gameId: " game-1 " }, "event-1"],
+    [{ ...base, dedupeKey: " duplicate " }, "event-1"]
+  ]) {
+    assert.equal(createHistoryEvent(input, id).valid, false);
+  }
+  assert.equal(createHistoryEvent({ ...base, gameId: "game-1", dedupeKey: "duplicate" }, "event-1").valid, true);
+});
+
+test("history timestamp updates reject padded event IDs", () => {
+  const events = [{ id: "event-1", occurredAt: "2026-12-30T10:00:00.000Z" }];
+  const result = updateHistoryEventTimestamp(events, " event-1 ", "2026-12-31T10:00:00.000Z");
+  assert.equal(result.updated, false);
+  assert.equal(result.reason, "input");
+});
