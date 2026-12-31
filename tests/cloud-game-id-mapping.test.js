@@ -30,7 +30,7 @@ test("stable cloud ID mapping rejects malformed and duplicate stored UUIDs", () 
 });
 
 test("stable cloud ID mapping rejects unsafe, blank and oversized local IDs", () => {
-  for (const id of ["__proto__", "constructor", "prototype", " ", "x".repeat(121)]) {
+  for (const id of ["__proto__", "constructor", "prototype", " ", "x".repeat(121), "local-id "]) {
     const result = buildStableGameIdMap([{ id }], {}, () => uuid(0));
     assert.equal(result.valid, false, id);
   }
@@ -41,4 +41,20 @@ test("stable cloud ID mapping rejects unsafe, blank and oversized local IDs", ()
 test("stable cloud ID mapping enforces the supported library size", () => {
   const tooMany = Array.from({ length: 2001 }, (_, index) => ({ id: `game-${index}` }));
   assert.equal(buildStableGameIdMap(tooMany, {}, () => uuid(0)).valid, false);
+});
+
+test("stable cloud ID mapping rejects object-valued stored UUIDs without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const result = buildStableGameIdMap([], { one: hostile });
+  assert.equal(result.valid, false);
+  assert.equal(coerced, false);
+});
+
+test("stable cloud ID mapping rejects non-string generated UUIDs without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const result = buildStableGameIdMap([{ id: "one" }], {}, () => hostile);
+  assert.equal(result.valid, false);
+  assert.equal(coerced, false);
 });
