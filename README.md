@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.85.1
+
+- Game Hub mit kompakter Live-Übersicht für Status, Spielzeit, Ziele und Erfolge ergänzt.
+- Schnellnavigation springt direkt zu Zielen, Erfolgen, Spielzeit und Notizen.
+- Übersichtswerte werden aus den vorhandenen Spieleinträgen aktualisiert.
+
 ## Gamer Place v0.85.0
 
 - Spiele-Bibliothek um eine kompakte Statusübersicht erweitert: Gesamtzahl, In Arbeit, Abgeschlossen und Offen.
