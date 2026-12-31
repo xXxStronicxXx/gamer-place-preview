@@ -177,3 +177,35 @@ test("Smart Sync rejects fractional and unsafe file sizes", () => {
   }
   assert.equal(normalizeScanBatch({ id: "batch", items: [{ ...baseItem, size: 10 }] }).items.length, 1);
 });
+
+
+test("Smart Sync stops scanning file collections after the first item beyond its limit", () => {
+  let visited = 0;
+  const files = {
+    *[Symbol.iterator]() {
+      for (let index = 0; index < 1000; index += 1) {
+        visited += 1;
+        yield file("image/png", 10, `capture-${index}.png`);
+      }
+    }
+  };
+  const result = addScanFiles(createScanBatch("bounded"), files);
+  assert.equal(result.added, MAX_ITEMS);
+  assert.equal(result.rejected.length, 1);
+  assert.equal(result.rejected[0].reason, "limit");
+  assert.equal(visited, MAX_ITEMS + 1);
+});
+
+test("Smart Sync mutators leave oversized untrusted batches untouched", () => {
+  let traversed = false;
+  const items = new Proxy(Array.from({ length: 31 }, (_, index) => ({ id: `item-${index}` })), {
+    get(target, property, receiver) {
+      if (property === "some" || property === "filter" || property === "map") traversed = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  const batch = { id: "oversized", items };
+  assert.equal(setScanDetection(batch, "item-0", { gameName: "Halo" }), batch);
+  assert.equal(removeScanItem(batch, "item-0"), batch);
+  assert.equal(traversed, false);
+});
