@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.39.8",
+  version: "0.39.9",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -856,7 +856,7 @@ function initGames() {
     const datalist = document.querySelector("#game-catalog-options");
     if (datalist) {
       datalist.replaceChildren();
-      matches.forEach(game => { const option = document.createElement("option"); option.value = game.name; datalist.append(option); });
+      matches.forEach(game => { const option = document.createElement("option"); option.value = game.name; option.label = game.platforms.map(platform => ({ xbox: "Xbox", playstation: "PlayStation", pc: "PC", nintendo: "Nintendo" }[platform] || platform)).join(" · "); datalist.append(option); });
     }
     const exact = findCatalogGame(event.target.value);
     const platform = document.querySelector("#new-game-platform");
