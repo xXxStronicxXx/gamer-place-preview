@@ -1,5 +1,5 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
-import { validateGame } from "./core/validation.js";
+import { validateGame, validateGameCover } from "./core/validation.js";
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.39.9",
+  version: "0.39.10",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -531,6 +531,17 @@ function renderAchievementsOverview() {
   });
 }
 
+function renderGameCoverPreview(data = "") {
+  const preview = document.querySelector("#game-cover-preview");
+  if (!preview) return;
+  const valid = validateGameCover(data);
+  const cover = valid.valid ? valid.value : "";
+  preview.style.backgroundImage = cover ? `linear-gradient(0deg,#050809aa,transparent 65%),url("${cover}")` : "";
+  preview.classList.toggle("has-image", Boolean(cover));
+  const label = preview.querySelector("span");
+  if (label) label.hidden = Boolean(cover);
+}
+
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
   const allGames = readGames();
   const platformFilter = document.querySelector("#library-platform-filter")?.value || "";
@@ -568,6 +579,8 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
     const coverTitle = document.createElement("strong"); coverTitle.textContent = game.name;
     const coverTag = document.createElement("small"); coverTag.textContent = "GAMER PLACE · GAME HUB";
     cover.append(coverBrand, coverTitle, coverTag);
+    const safeCover = validateGameCover(game.coverData);
+    if (safeCover.valid && safeCover.value) { cover.style.backgroundImage = `linear-gradient(0deg,#050809aa,transparent 65%),url("${safeCover.value}")`; cover.style.backgroundSize = "cover"; cover.style.backgroundPosition = "center"; }
     const platform = document.createElement("span");
     platform.className = "game-platform";
     platform.textContent = game.platform.toUpperCase();
@@ -651,6 +664,8 @@ function openGameHub(id) {
   activeGameId = id;
   document.querySelector("#game-modal-title").textContent = game.name;
   document.querySelector("#game-modal-platform").textContent = game.platform.toUpperCase();
+  app.gameCoverData = validateGameCover(game.coverData).value;
+  renderGameCoverPreview(app.gameCoverData);
   document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
   document.querySelector("#game-notes").value = game.notes || "";
   renderObjectives(game);
@@ -745,9 +760,34 @@ function renderAchievements(game) {
 function closeGameHub() {
   document.querySelector("#game-modal").hidden = true;
   activeGameId = null;
+  app.gameCoverData = "";
+  renderGameCoverPreview("");
 }
 
 function initGameHub() {
+  document.querySelector("#game-cover-upload").addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size <= 0 || file.size > 350 * 1024) {
+      event.target.value = "";
+      showAppMessage("Bitte ein JPG-, PNG- oder WebP-Cover bis 350 KB wählen.", "error");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = validateGameCover(String(reader.result || ""));
+      if (!result.valid) { showAppMessage(result.message, "error"); event.target.value = ""; return; }
+      app.gameCoverData = result.value;
+      renderGameCoverPreview(app.gameCoverData);
+    };
+    reader.onerror = () => showAppMessage("Das Cover konnte nicht gelesen werden.", "error");
+    reader.readAsDataURL(file);
+  });
+  document.querySelector("#game-cover-remove").addEventListener("click", () => {
+    app.gameCoverData = "";
+    document.querySelector("#game-cover-upload").value = "";
+    renderGameCoverPreview("");
+  });
   document.querySelector("#close-game-modal").addEventListener("click", closeGameHub);
   document.querySelector("#cancel-game-modal").addEventListener("click", closeGameHub);
   document.querySelector("#game-modal").addEventListener("click", event => {
@@ -792,7 +832,10 @@ function initGameHub() {
     if (!activeGameId) return;
     const previousGame = readGames().find(entry => entry.id === activeGameId);
     const newProgress = document.querySelector("#game-progress").value;
+    const coverValidation = validateGameCover(app.gameCoverData);
+    if (!coverValidation.valid) { showAppMessage(coverValidation.message, "error"); return; }
     const games = updateGameById(readGames(), activeGameId, {
+      coverData: coverValidation.value,
       progress: newProgress,
       notes: document.querySelector("#game-notes").value.trim(),
       updatedAt: new Date().toISOString()
@@ -911,6 +954,7 @@ function validateBackup(backup) {
   }
   const data = backup.data;
   if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || typeof game.name !== "string" || typeof game.platform !== "string"))) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
+  if (Array.isArray(data["gamer-place-demo-games"]) && data["gamer-place-demo-games"].some(game => game.coverData !== undefined && !validateGameCover(game.coverData).valid)) return { valid: false, message: "Ein Spiele-Cover im Backup ist ungültig oder zu groß." };
   if (data["gamer-place-demo-profile"] !== undefined && data["gamer-place-demo-profile"] !== null && (!data["gamer-place-demo-profile"] || typeof data["gamer-place-demo-profile"] !== "object" || typeof data["gamer-place-demo-profile"].name !== "string")) return { valid: false, message: "Das Profil im Backup ist ungültig." };
   if (data["gamer-place-rank-state"] !== undefined) {
     const rank = data["gamer-place-rank-state"];
