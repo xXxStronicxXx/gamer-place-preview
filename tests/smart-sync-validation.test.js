@@ -107,3 +107,18 @@ test("scan batch summary counts only structurally valid items without coercion",
   assert.deepEqual(getScanBatchSummary(batch), { total: 1, pending: 1, review: 0, confirmed: 0 });
   assert.equal(coerced, false);
 });
+
+
+test("adding scan files drops malformed stored objects before duplicate and limit checks", () => {
+  const batch = {
+    id: "batch",
+    items: [
+      { id: "broken", fingerprint: "broken", name: "broken.png", type: "image/png", size: Infinity, status: "pending" },
+      { id: "valid", fingerprint: "shot", name: "shot.png", type: "image/png", size: 10, status: "pending" }
+    ]
+  };
+  const result = addScanFiles(batch, [file("image/png", 20, "next.png")]);
+  assert.equal(result.added, 1);
+  assert.deepEqual(result.batch.items.map(item => item.id), ["valid", "scan-item-2"]);
+  assert.equal(getScanBatchSummary(result.batch).total, 2);
+});
