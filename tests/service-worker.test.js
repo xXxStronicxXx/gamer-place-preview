@@ -45,10 +45,11 @@ test("app version, service-worker cache and visible build label stay aligned", a
 
 test("local backup exports and restores rank progress with validation", async () => {
   const appSource = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  const backupSource = await readFile(new URL("../src/core/backup.js", import.meta.url), "utf8");
   const key = '"gamer-place-rank-state"';
   const occurrences = appSource.split(key).length - 1;
-  assert.ok(occurrences >= 3, "rank state must be included in export, restore and validation");
-  assert.match(appSource, /Der Rang- und XP-Stand im Backup ist ungültig/);
+  assert.ok(occurrences >= 2, "rank state must be included in export and restore");
+  assert.match(backupSource, /Der Rang- und XP-Stand im Backup ist ungültig/);
   const restoreBody = appSource.slice(appSource.indexOf("async function importLocalBackup"), appSource.indexOf("function readFeedback"));
   assert.match(restoreBody, /renderRank\(\)/, "restoring a backup must refresh the visible rank and XP display");
 });
