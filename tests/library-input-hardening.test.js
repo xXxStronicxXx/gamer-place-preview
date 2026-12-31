@@ -43,3 +43,15 @@ test("new objective and achievement IDs are trimmed and bounded", () => {
   assert.notEqual(fallbackObjective.objectives[0].id, oversized);
   assert.notEqual(fallbackAchievement.achievements[0].id, oversized);
 });
+
+test("duplicate objective and achievement IDs remain within the 180-character limit", () => {
+  const longId = "x".repeat(180);
+  const objective = addObjective([{ id: longId, text: "Existing objective" }], "New objective", longId);
+  const achievement = addAchievement([{ id: longId, name: "Existing achievement" }], "New achievement", 10, longId);
+  assert.equal(objective.added, true);
+  assert.equal(achievement.added, true);
+  assert.ok(objective.objectives[1].id.length <= 180);
+  assert.ok(achievement.achievements[1].id.length <= 180);
+  assert.notEqual(objective.objectives[1].id, longId);
+  assert.notEqual(achievement.achievements[1].id, longId);
+});
