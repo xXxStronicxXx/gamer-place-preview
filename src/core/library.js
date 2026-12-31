@@ -3,6 +3,8 @@
  * These helpers do not persist data; storage remains the caller's responsibility.
  */
 export const MAX_GAMES = 2000;
+export const MAX_OBJECTIVES_PER_GAME = 500;
+export const MAX_ACHIEVEMENTS_PER_GAME = 1000;
 export function isDuplicateGame(games, candidate) {
   const name = String(candidate?.name || "").trim().toLocaleLowerCase();
   const platform = String(candidate?.platform || "");
@@ -61,6 +63,7 @@ export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
   const current = Array.isArray(objectives) ? objectives : [];
   const title = String(text || "").trim();
   if (!title || title.length > 120) return { added: false, objectives: current, reason: "invalid" };
+  if (current.length >= MAX_OBJECTIVES_PER_GAME) return { added: false, objectives: current, reason: "limit" };
   if (current.some(item => String(item?.text || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
     return { added: false, objectives: current, reason: "duplicate" };
   }
@@ -86,6 +89,7 @@ export function addAchievement(achievements, name, gamerscore = 0, id = `achieve
   if (!title || title.length > 120 || !Number.isInteger(score) || score < 0 || score > 1000) {
     return { added: false, achievements: current, reason: "invalid" };
   }
+  if (current.length >= MAX_ACHIEVEMENTS_PER_GAME) return { added: false, achievements: current, reason: "limit" };
   if (current.some(item => String(item?.name || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
     return { added: false, achievements: current, reason: "duplicate" };
   }
