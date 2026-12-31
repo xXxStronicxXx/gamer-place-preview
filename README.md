@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.70.0
+
+- Wochenaktivität basiert jetzt auf sieben lokalen Kalendertagen statt auf einem rollierenden 168-Stunden-Fenster.
+- Die Tagesgrenzen berücksichtigen lokale Mitternacht und bleiben dadurch auch bei Sommer- und Winterzeit korrekt.
+- Ein zusätzlicher Regressionstest prüft den ersten Tag des Sieben-Tage-Zeitraums.
+
 ## Gamer Place v0.54.0
 
 - Bildrechte-Dokumentation für offizielle Spielcover und Artworks ergänzt.
