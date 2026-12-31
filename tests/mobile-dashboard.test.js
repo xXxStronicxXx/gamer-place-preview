@@ -8,7 +8,7 @@ const [html, css] = await Promise.all([
 ]);
 
 test('mobile dashboard keeps overview, statistics and rank visible', () => {
-  const mobilePatch = css.slice(css.lastIndexOf('/* Gamer Place 0.83.3'));
+  const mobilePatch = css.slice(css.lastIndexOf('/* Gamer Place 0.83.4'));
   assert.match(mobilePatch, /\.overview-grid\s*\{[\s\S]*?display\s*:\s*grid\s*!important/);
   assert.match(mobilePatch, /\.gaming-stats-panel\s*\{[\s\S]*?display\s*:\s*block\s*!important/);
   assert.match(mobilePatch, /\.rank-progression\s*\{[\s\S]*?display\s*:\s*block\s*!important/);
