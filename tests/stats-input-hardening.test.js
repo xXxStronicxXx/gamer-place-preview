@@ -22,3 +22,20 @@ test("playtime aggregation ignores malformed game IDs and names without coercion
     { id: "bad-name", name: "Unbekanntes Spiel", minutes: 30 }
   ]);
 });
+
+
+test("statistics ignore padded game IDs in libraries and session records", () => {
+  const games = [
+    { id: "game-1 ", name: "Padded game" },
+    { id: "game-2", name: "Valid game" }
+  ];
+  const history = [
+    { type: "play-session", gameId: "game-1 ", durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z" },
+    { type: "play-session", gameId: "game-2 ", durationMinutes: 30, occurredAt: "2026-12-30T11:00:00.000Z" },
+    { type: "play-session", gameId: "game-2", durationMinutes: 20, occurredAt: "2026-12-30T12:00:00.000Z" }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.deepEqual(stats.topPlayedGames.map(game => ({ id: game.id, minutes: game.minutes })), [
+    { id: "game-2", minutes: 20 }
+  ]);
+});
