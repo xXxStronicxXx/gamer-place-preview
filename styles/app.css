@@ -1385,3 +1385,92 @@ body{background:#06090b;color:var(--text);font-family:Inter,ui-sans-serif,system
  .sidebar-note{background:#101a16!important;border-color:#294336!important}
  .sidebar-version span{color:#70e184!important}
 }
+
+
+/* v0.39.4 — desktop home and achievements reference pass */
+@media(min-width:761px){
+  body{background:#050809!important}
+  .main-content{
+    max-width:none!important;
+    margin-left:238px!important;
+    margin-right:218px!important;
+    padding:0 28px 30px!important;
+    min-width:0;
+  }
+  .topbar{
+    position:sticky;top:0;z-index:8;height:66px;
+    margin:0 -28px 0;padding:0 28px;
+    background:rgba(5,9,11,.94);
+    border-bottom:1px solid #263438;
+    backdrop-filter:blur(16px);
+  }
+  .topbar-search{
+    display:flex;align-items:center;gap:10px;width:min(42vw,460px);height:39px;
+    padding:0 14px;border:1px solid #344247;border-radius:22px;
+    background:#0b1114;color:#dce5df;
+  }
+  .topbar-search input{width:100%;border:0;outline:0;background:transparent;color:#f2f7f4;font:inherit;font-size:11px}
+  .topbar-search:focus-within{border-color:#70e184;box-shadow:0 0 0 3px #70e18418}
+  .welcome-row{margin:24px 0 15px;align-items:center}
+  .welcome-row h1{font-size:30px}
+  .welcome-copy{font-size:11px}
+  .hero-panel{
+    min-height:250px;padding:31px 34px;
+    border-color:#2a3b3e;
+    background:
+      linear-gradient(90deg,#05090cf5 0%,#071013dc 43%,#07101338 100%),
+      url("../assets/hero-ops.svg") 70% 48%/cover no-repeat,
+      #0b1114;
+    box-shadow:0 18px 42px #0006;
+  }
+  .hero-panel:after{background:linear-gradient(0deg,#03070855,transparent 55%),repeating-linear-gradient(0deg,transparent 0 4px,#ffffff04 5px)}
+  .hero-content{max-width:510px}
+  .hero-content h2{font-size:clamp(38px,3.7vw,54px);text-shadow:0 4px 24px #000}
+  .hero-content p{font-size:12px}
+  .hero-index{color:#d2ded7}
+  .section-title-row{margin-top:27px}
+  .overview-grid{grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+  .overview-card{background:linear-gradient(145deg,#121a1d,#0c1215)!important;border-color:#2b393d!important}
+  .overview-card:hover{border-color:#466d50!important}
+  .rank-card{background:linear-gradient(135deg,#14221b,#101719 70%)!important}
+  .feature-card{background:linear-gradient(145deg,#121a1d,#0b1114)!important;border-color:#2b393d!important}
+  .recent-games{grid-template-columns:1fr 1fr .9fr;gap:12px}
+  .game-tile,.activity-tile{border-color:#2b393d!important;background-color:#101719!important}
+  .games-library,.gaming-history,.smart-sync-center,.rank-progression,.settings-center,.support-center{
+    background:linear-gradient(145deg,#11191c,#0b1114)!important;
+    border-color:#2b393d!important;
+    box-shadow:0 14px 34px #0003;
+  }
+  .achievements-view{margin-top:34px}
+  .view-hero{
+    min-height:235px;padding:31px 34px;
+    border-color:#2d4144;
+    background:
+      linear-gradient(90deg,#05090cf5 0%,#071013d8 45%,#07101335 100%),
+      url("../assets/hero-ops.svg") 70% 45%/cover no-repeat;
+  }
+  .view-hero h2{max-width:620px;font-size:clamp(34px,3.6vw,48px)}
+  .achievement-hero-emblem{color:#70e18424;text-shadow:0 0 45px #70e18433}
+  .achievement-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:13px}
+  .achievement-summary-card{
+    background:linear-gradient(145deg,#14221b,#0d1416)!important;
+    border-color:#2d4236!important;
+  }
+  .achievement-summary-card strong{color:#f2f7f4}
+  .achievement-game-row{background:#10181a!important;border-color:#2a393d!important}
+  .achievement-game-mark{background:linear-gradient(145deg,#1d3b29,#101b14)!important;color:#9aefaa!important}
+  .achievement-progress-track span{background:linear-gradient(90deg,#49c96a,#9aefaa)!important}
+  .bottom-callout{background:linear-gradient(110deg,#111b17,#0d1315)!important;border-color:#2b3d34!important}
+  .bottom-callout .section-meta{color:#70e184!important}
+  .footer{border-color:#263438}
+}
+@media(min-width:1181px) and (max-width:1450px){
+  .main-content{padding-left:22px!important;padding-right:22px!important}
+  .topbar{margin-left:-22px;padding-left:22px;margin-right:-22px;padding-right:22px}
+  .hero-panel{min-height:225px}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:1180px){
+  .main-content{margin-right:0!important}
+  .topbar{margin-left:-28px;margin-right:-28px}
+}
