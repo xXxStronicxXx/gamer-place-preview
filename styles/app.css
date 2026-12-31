@@ -1706,3 +1706,6 @@ body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#
 
 /* v0.42.0 — most-played games leaderboard */
 .stats-top-games-panel{grid-column:1/-1}.stats-top-game-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #263638}.stats-top-game-row:last-child{border-bottom:0}.stats-top-game-rank{color:#70e184;font-size:12px;font-weight:900}.stats-top-game-details{display:grid;gap:4px;min-width:0}.stats-top-game-details strong{overflow-wrap:anywhere;color:#f2f7f3;font-size:12px}.stats-top-game-details small{color:#9eafa5;font-size:10px}.stats-top-game-row>b{color:#b8e9c0;font-size:11px;white-space:nowrap}@media(max-width:520px){.stats-top-game-row{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}.stats-top-game-row>b{font-size:10px}}
+
+/* v0.43.0 — playtime recency and average session detail */
+.stats-top-game-last-played{color:#82958a!important;font-size:9px!important}
