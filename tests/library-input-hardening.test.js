@@ -10,6 +10,13 @@ test("library duplicate checks ignore non-string values without coercion", () =>
   assert.equal(isDuplicateGame(games, { name: "Halo", platform: hostile }), false);
 });
 
+test("duplicate game checks stop at the supported library boundary", () => {
+  const games = Array.from({ length: 2001 }, (_, index) => ({ name: `Game ${index}`, platform: "xbox" }));
+  games[2000] = { name: "Beyond limit", platform: "xbox" };
+  assert.equal(isDuplicateGame(games, { name: "Beyond limit", platform: "xbox" }), false);
+  assert.equal(isDuplicateGame(games, { name: "Game 1999", platform: "xbox" }), true);
+});
+
 test("library search only indexes explicit text values", () => {
   const hostile = { toString() { throw new Error("must not coerce"); } };
   const games = [{ name: "Halo", platform: "xbox", notes: hostile, objectives: [{ text: hostile }], achievements: [{ name: hostile }] }];
