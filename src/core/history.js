@@ -20,7 +20,7 @@ export const MAX_HISTORY_EVENTS = 10000;
 export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return { valid: false, reason: "input" };
   const title = typeof input.title === "string" ? input.title.trim() : "";
-  const eventId = typeof id === "string" ? id.trim() : "";
+  const eventId = typeof id === "string" ? id : "";
   const type = typeof input.type === "string" ? input.type : "";
   const source = input.source === undefined ? "manual" : input.source;
   const occurredAt = input.occurredAt === undefined ? new Date().toISOString() : input.occurredAt;
@@ -28,13 +28,13 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   const dedupeKey = input.dedupeKey === undefined || input.dedupeKey === null ? null : input.dedupeKey;
   const hasDuration = input.durationMinutes !== undefined;
 
-  if (!eventId || eventId.length > 180) return { valid: false, reason: "id" };
+  if (!eventId.trim() || eventId.trim() !== eventId || eventId.length > 180) return { valid: false, reason: "id" };
   if (!title || title.length > 160) return { valid: false, reason: "title" };
   if (!ALLOWED_TYPES.has(type)) return { valid: false, reason: "type" };
   if (typeof source !== "string" || !ALLOWED_SOURCES.has(source)) return { valid: false, reason: "source" };
   if (typeof occurredAt !== "string" || !Number.isFinite(Date.parse(occurredAt))) return { valid: false, reason: "date" };
-  if (gameId !== null && (typeof gameId !== "string" || !gameId.trim() || gameId.length > 120)) return { valid: false, reason: "game-id" };
-  if (dedupeKey !== null && (typeof dedupeKey !== "string" || dedupeKey.trim().length > 180)) return { valid: false, reason: "dedupe-key" };
+  if (gameId !== null && (typeof gameId !== "string" || !gameId.trim() || gameId.trim() !== gameId || gameId.length > 120)) return { valid: false, reason: "game-id" };
+  if (dedupeKey !== null && (typeof dedupeKey !== "string" || dedupeKey.trim() !== dedupeKey || !dedupeKey.trim() || dedupeKey.length > 180)) return { valid: false, reason: "dedupe-key" };
   if (hasDuration && (!Number.isSafeInteger(input.durationMinutes) || input.durationMinutes < 1 || input.durationMinutes > 1440)) return { valid: false, reason: "duration" };
   if ((type === "play-session") !== hasDuration) return { valid: false, reason: "duration" };
   if (input.details !== undefined && typeof input.details !== "string") return { valid: false, reason: "details" };
@@ -101,7 +101,7 @@ export function filterHistoryEvents(events, filters = {}) {
 
 /** Update one event timestamp and keep the history newest-first. */
 export function updateHistoryEventTimestamp(events, eventId, occurredAt) {
-  if (!Array.isArray(events) || typeof eventId !== "string" || !eventId.trim()) {
+  if (!Array.isArray(events) || typeof eventId !== "string" || !eventId.trim() || eventId.trim() !== eventId) {
     return { updated: false, events: Array.isArray(events) ? events : [], reason: "input" };
   }
   const timestamp = typeof occurredAt === "string" ? Date.parse(occurredAt) : NaN;
