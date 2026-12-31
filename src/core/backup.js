@@ -44,7 +44,7 @@ export function validateBackup(backup) {
   }
   if (data["gamer-place-scan-map-pins"] !== undefined) {
     const pinGroups = data["gamer-place-scan-map-pins"];
-    if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.entries(pinGroups).some(([fingerprint, pins]) =>
+    if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.keys(pinGroups).length > MAX_GAMES || Object.values(pinGroups).reduce((total, pins) => total + (Array.isArray(pins) ? pins.length : 0), 0) > 10000 || Object.entries(pinGroups).some(([fingerprint, pins]) =>
       !fingerprint || fingerprint.length > 500 || !Array.isArray(pins) || pins.length > 500 ||
       pins.some(pin => !pin || typeof pin !== "object" || !Number.isFinite(pin.x) || pin.x < 0 || pin.x > 1 ||
         !Number.isFinite(pin.y) || pin.y < 0 || pin.y > 1 || typeof pin.label !== "string" ||
@@ -56,7 +56,7 @@ export function validateBackup(backup) {
   if (data["gamer-place-cloud-game-id-map"] !== undefined) {
     const mapping = data["gamer-place-cloud-game-id-map"];
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping) || Object.entries(mapping).some(([localId, cloudId]) => !localId || typeof cloudId !== "string" || !uuidPattern.test(cloudId)) || new Set(Object.values(mapping).map(value => String(value).toLowerCase())).size !== Object.keys(mapping).length) {
+    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping) || Object.keys(mapping).length > MAX_GAMES || Object.entries(mapping).some(([localId, cloudId]) => !localId || localId.length > 120 || typeof cloudId !== "string" || !uuidPattern.test(cloudId)) || new Set(Object.values(mapping).map(value => String(value).toLowerCase())).size !== Object.keys(mapping).length) {
       return { valid: false, message: "Die Cloud-ID-Zuordnung im Backup ist ungültig." };
     }
   }
