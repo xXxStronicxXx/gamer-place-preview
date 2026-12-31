@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildProfile } from "../src/core/profile.js";
+import { validateGame, validateProfile } from "../src/core/validation.js";
 
 test("profile timestamps are normalized to canonical ISO strings", () => {
   const result = buildProfile({ name: "Player" }, "2026-12-30T12:00:00+01:00");
@@ -25,4 +26,10 @@ test("profile rejects oversized avatar data before base64 validation", () => {
   });
   assert.equal(result.valid, false);
   assert.match(result.message, /Profilbild/);
+});
+
+test("profile and game text limits reject oversized strings before trimming", () => {
+  assert.equal(validateProfile({ name: "P".repeat(41) }).valid, false);
+  assert.equal(validateProfile({ name: "Player", bio: "B".repeat(301) }).valid, false);
+  assert.equal(validateGame({ name: "G".repeat(101), platform: "xbox" }).valid, false);
 });
