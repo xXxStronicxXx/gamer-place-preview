@@ -184,3 +184,50 @@ test("password update sends only a matching valid string password", async () => 
   assert.equal(result.error, null);
   assert.deepEqual(payload, { password: "securepass" });
 });
+
+
+test("authentication email validation rejects non-string values without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; return "player@example.com"; } };
+  assert.equal(validateAuthInput({ email: hostile }).valid, false);
+  assert.equal(validateAuthInput({ email: null }).valid, false);
+  assert.equal(coerced, false);
+});
+
+test("remote gaming assistant sends only bounded sanitized context", async () => {
+  let sent = null;
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) },
+    functions: { invoke: async (_name, options) => {
+      sent = options.body;
+      return { data: { answer: "OK" }, error: null };
+    } }
+  };
+  const games = Array.from({ length: 510 }, (_, index) => ({ name: "Game " + index, privateNote: "not sent" }));
+  const result = await askGamingAssistant({
+    message: " Hallo ",
+    context: {
+      profile: { name: "Spieler", email: "private@example.com", address: "private address" },
+      games,
+      rank: { level: 4, title: "Rekrut", totalXp: 1200, secret: "not sent" },
+      history: Array.from({ length: 20 }, (_, index) => ({ title: "Event " + index, occurredAt: "2026-01-01", privateData: "not sent" })),
+      privatePayload: "not sent"
+    }
+  }, client);
+  assert.deepEqual(result, { answer: "OK" });
+  assert.equal(sent.message, "Hallo");
+  assert.equal(sent.context.games.length, 500);
+  assert.equal(sent.context.history.length, 5);
+  assert.equal(sent.context.profile.email, undefined);
+  assert.equal(sent.context.profile.address, undefined);
+  assert.equal(sent.context.games[0].privateNote, undefined);
+  assert.equal(sent.context.rank.secret, undefined);
+  assert.equal(sent.context.privatePayload, undefined);
+});
+
+test("remote gaming assistant rejects non-string prompts and maps rate limits", async () => {
+  const session = { auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) } };
+  assert.equal((await askGamingAssistant({ message: { toString: () => "Hallo" } }, session)).error, "invalid_message");
+  const limited = { ...session, functions: { invoke: async () => ({ data: null, error: { context: { status: 429 } } }) } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, limited)).error, "ai_rate_limited");
+});

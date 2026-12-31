@@ -1,3 +1,11 @@
+## Gamer Place – Assistant- und Auth-Übertragung (Vorbereitung v0.99.10)
+
+- Der Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht mehr automatisch in Text umgewandelt.
+- Vor der Übertragung wird der Assistant-Kontext im Client zusätzlich minimiert und begrenzt: Nur ausgewählte Profil-, Spiel-, Rang- und Verlaufsfelder werden gesendet.
+- E-Mail-Adressen werden strikt als Text geprüft und nicht über implizite Objekt-Konvertierung akzeptiert.
+- HTTP 429 wird als Rate-Limit erkannt und in der Oberfläche mit einer passenden Meldung dargestellt.
+- Regressionstests prüfen die Datenminimierung, die Größenbegrenzung und ungültige Eingaben.
+
 ## Gamer Place v0.99.9 – Speicher- und Assistant-Validierung
 
 - Der lokale Speicher akzeptiert nur gültige, begrenzte Schlüssel; fehlerhafte Schlüssel werden ohne Zugriff auf den Gerätespeicher abgewiesen.

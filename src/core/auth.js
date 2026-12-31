@@ -1,15 +1,17 @@
 import { AUTH_CONFIGURED, SUPABASE_ANON_KEY, SUPABASE_URL } from "./auth-config.js";
 import { searchExternalGameCatalog } from "./external-catalog.js";
+import { buildAssistantContext } from "./assistant.js";
 
 const redirectUrl = () => window.location.origin + window.location.pathname;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateAuthInput(input = {}, { requirePassword = false } = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  const email = input.email ?? "";
+  const email = input.email;
   const password = typeof input.password === "string" ? input.password : "";
   const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
-  const normalizedEmail = String(email).trim().toLowerCase();
+  if (typeof email !== "string") return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
+  const normalizedEmail = email.trim().toLowerCase();
   const hasPassword = Object.prototype.hasOwnProperty.call(input, "password");
   if (requirePassword && !hasPassword) return { valid: false, message: "Bitte gib dein Passwort ein." };
   if (hasPassword && typeof input.password !== "string") return { valid: false, message: "Das Passwort ist ungültig." };
@@ -112,17 +114,18 @@ export async function askGamingAssistant(input = {}, client = activeAuthClient) 
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const { message, context } = input;
   if (!client) return { error: "unauthorized" };
-  const prompt = String(message || "").trim().slice(0, 500);
+  const prompt = typeof message === "string" ? message.trim().slice(0, 500) : "";
   if (!prompt) return { error: "invalid_message" };
   try {
     const { data: sessionData, error: sessionError } = await client.auth.getSession();
     if (sessionError || !sessionData?.session?.access_token) return { error: "unauthorized" };
     const { data, error } = await client.functions.invoke("gamer-assistant", {
-      body: { message: prompt, context }
+      body: { message: prompt, context: buildAssistantContext(context) }
     });
     if (error) {
       const status = error.context?.status;
       if (status === 401) return { error: "unauthorized" };
+      if (status === 429) return { error: "ai_rate_limited" };
       if (status === 503 || status === 404) return { error: "ai_not_configured" };
       return { error: "ai_unavailable" };
     }
