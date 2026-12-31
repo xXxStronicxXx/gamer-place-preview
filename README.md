@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.39.13
+
+- Spielebibliothek begrenzt das Hinzufügen auf maximal 2.000 Spiele; die Grenze gilt sowohl beim normalen Hinzufügen als auch beim Backup-Import.
+- Bei erreichter Grenze bleiben vorhandene Spiele unverändert und die App zeigt eine verständliche Meldung.
+- Gemeinsame Grenzkonstante und Regressionstest verhindern abweichende Limits.
+
 ## Gamer Place v0.39.12
 
 - Gaming-History begrenzt neue Einträge auf maximal 10.000 Ereignisse und prüft Ereignis- sowie Spiel-IDs.
