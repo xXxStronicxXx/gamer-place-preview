@@ -30,6 +30,27 @@ test("profile validation accepts only supported avatar presets", () => {
   assert.equal(validateProfile({ name: "Player", avatarData: "javascript:alert(1)" }).valid, false);
 });
 
+test("profile validation accepts canonical avatar image data URLs", () => {
+  for (const mime of ["image/jpeg", "image/png", "image/webp"]) {
+    const result = validateProfile({ name: "Player", avatarData: `data:${mime};base64,AAECAw==` });
+    assert.equal(result.valid, true);
+    assert.equal(result.value.avatarData, `data:${mime};base64,AAECAw==`);
+  }
+});
+
+test("profile validation rejects malformed or unsupported avatar image data", () => {
+  const invalid = [
+    "data:image/png;base64,",
+    "data:image/png;base64,abc",
+    "data:image/png;base64,AA=A",
+    "data:image/png;base64,AAECAw==extra",
+    "data:image/gif;base64,AAECAw=="
+  ];
+  for (const avatarData of invalid) {
+    assert.equal(validateProfile({ name: "Player", avatarData }).valid, false, avatarData);
+  }
+});
+
 test("profile validation rejects empty names and oversized bios", () => {
   assert.equal(validateProfile({ name: "   " }).valid, false);
   assert.equal(validateProfile({ name: "Player", bio: "x".repeat(301) }).valid, false);

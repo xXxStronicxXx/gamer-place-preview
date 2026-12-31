@@ -13,7 +13,9 @@ export function validateProfile(input = {}) {
   const background = ["graphite", "arena", "forest", "sunset"].includes(input.background) ? input.background : "graphite";
   const allowedImagePrefix = typeof input.avatarData === "string" && ["data:image/png;base64,", "data:image/jpeg;base64,", "data:image/webp;base64,"].some(prefix => input.avatarData.startsWith(prefix));
   const avatarPayload = typeof input.avatarData === "string" ? input.avatarData.slice(input.avatarData.indexOf(",") + 1) : "";
-  const avatarData = allowedImagePrefix && /^[A-Za-z0-9+/=]+$/.test(avatarPayload) && input.avatarData.length <= 700000 ? input.avatarData : "";
+  const validAvatarPayload = avatarPayload.length > 0 && avatarPayload.length % 4 === 0 &&
+    /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(avatarPayload);
+  const avatarData = allowedImagePrefix && validAvatarPayload && input.avatarData.length <= 700000 ? input.avatarData : "";
   if (input.avatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };
   return { valid: true, value: { name, bio, avatarStyle, avatarData, background } };
 }
