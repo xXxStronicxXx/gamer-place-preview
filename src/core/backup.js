@@ -39,7 +39,7 @@ export function validateBackup(backup) {
       !Number.isSafeInteger(rank.prestige) || rank.prestige < 0 || rank.prestige > 10 ||
       (rank.awardedKeys !== undefined && (!Array.isArray(rank.awardedKeys) ||
         rank.awardedKeys.length > 2000 ||
-        rank.awardedKeys.some(key => typeof key !== "string" || !key.trim() || key.length > 180) || new Set(rank.awardedKeys).size !== rank.awardedKeys.length))) {
+        rank.awardedKeys.some(key => typeof key !== "string" || !key.trim() || key.trim() !== key || key.length > 180) || new Set(rank.awardedKeys).size !== rank.awardedKeys.length))) {
       return { valid: false, message: "Der Rang- und XP-Stand im Backup ist ungültig." };
     }
   }
@@ -59,7 +59,7 @@ export function validateBackup(backup) {
     }
   }
   if (data["gamer-place-demo-feedback"] !== undefined && !Array.isArray(data["gamer-place-demo-feedback"])) return { valid: false, message: "Der Feedback-Bereich im Backup ist ungültig." };
-  if (data["gamer-place-tutorial-complete"] !== undefined && (typeof data["gamer-place-tutorial-complete"] !== "string" || data["gamer-place-tutorial-complete"].length > 120 || !data["gamer-place-tutorial-complete"].trim())) return { valid: false, message: "Der Tutorial-Status im Backup ist ungültig." };
+  if (data["gamer-place-tutorial-complete"] !== undefined && (typeof data["gamer-place-tutorial-complete"] !== "string" || data["gamer-place-tutorial-complete"].length > 120 || !data["gamer-place-tutorial-complete"].trim() || data["gamer-place-tutorial-complete"].trim() !== data["gamer-place-tutorial-complete"])) return { valid: false, message: "Der Tutorial-Status im Backup ist ungültig." };
   if (data["gamer-place-settings"] !== undefined) {
     const settings = data["gamer-place-settings"];
     if (!settings || typeof settings !== "object" || Array.isArray(settings) || !["graphite", "moss", "earth"].includes(settings.theme) || ["reducedMotion", "sounds", "privateProfile"].some(key => settings[key] !== undefined && typeof settings[key] !== "boolean")) return { valid: false, message: "Die Einstellungen im Backup sind ungültig." };
