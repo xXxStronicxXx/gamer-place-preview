@@ -4,6 +4,16 @@ import { createHistoryEvent, MAX_HISTORY_EVENTS } from "./history.js";
 import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME } from "./library.js";
 import { isValidScanMapPin } from "./scan-map-data.js";
 
+export const MAX_BACKUP_FILE_BYTES = 60 * 1024 * 1024;
+
+export function isValidBackupFileSize(size) {
+  return Number.isSafeInteger(size) && size > 0 && size <= MAX_BACKUP_FILE_BYTES;
+}
+
+export function isValidBackupText(text) {
+  return typeof text === "string" && text.length > 0 && text.length <= MAX_BACKUP_FILE_BYTES;
+}
+
 const BACKUP_KEYS = new Set(["gamer-place-demo-games","gamer-place-demo-profile","gamer-place-demo-history","gamer-place-demo-feedback","gamer-place-tutorial-complete","gamer-place-settings","gamer-place-smart-sync-batch","gamer-place-cloud-game-id-map","gamer-place-scan-map-pins","gamer-place-rank-state"]);
 const BACKUP_KEYS_SET = BACKUP_KEYS;
 
