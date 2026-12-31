@@ -34,6 +34,7 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
     value: {
       id: eventId, title, type, source, occurredAt: new Date(occurredAt).toISOString(),
       gameId, dedupeKey: dedupeKey || null,
+      ...(input?.durationMinutes === undefined ? {} : { durationMinutes: input.durationMinutes }),
       details: String(input?.details || "").trim().slice(0, 1000)
     }
   };
