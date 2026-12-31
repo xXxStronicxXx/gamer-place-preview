@@ -5,15 +5,17 @@ import { buildStableGameIdMap } from "../src/core/cloud-game-ids.js";
 const uuid = value => `123e4567-e89b-42d3-a456-42661417400${value}`;
 
 test("stable cloud ID mapping creates one UUID per local game and preserves existing IDs", () => {
-  const first = buildStableGameIdMap([{ id: "local-1" }, { id: "local-2" }], {}, () => uuid(0));
+  let nextId = 0;
+  const first = buildStableGameIdMap([{ id: "local-1" }, { id: "local-2" }], {}, () => uuid(nextId++));
   assert.equal(first.valid, true);
   assert.equal(first.added, 2);
   assert.equal(first.map["local-1"], uuid(0));
-  const second = buildStableGameIdMap([{ id: "local-1" }, { id: "local-2" }, { id: "local-3" }], first.map, () => uuid(1));
+  assert.equal(first.map["local-2"], uuid(1));
+  const second = buildStableGameIdMap([{ id: "local-1" }, { id: "local-2" }, { id: "local-3" }], first.map, () => uuid(2));
   assert.equal(second.valid, true);
   assert.equal(second.added, 1);
   assert.equal(second.map["local-1"], uuid(0));
-  assert.equal(second.map["local-3"], uuid(1));
+  assert.equal(second.map["local-3"], uuid(2));
 });
 
 test("stable cloud ID mapping rejects duplicate generated UUIDs", () => {
