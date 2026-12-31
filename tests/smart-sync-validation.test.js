@@ -124,6 +124,16 @@ test("adding scan files drops malformed stored objects before duplicate and limi
 });
 
 
+test("restored scan batches reject blank, padded, and oversized fingerprints", () => {
+  const baseItem = { id: "item-1", name: "shot.png", fingerprint: "shot", type: "image/png", size: 10, status: "pending" };
+  for (const fingerprint of ["", "   ", " shot ", "f".repeat(501)]) {
+    const restored = normalizeScanBatch({ id: "batch-1", items: [{ ...baseItem, fingerprint }] });
+    assert.equal(restored.items.length, 0, JSON.stringify(fingerprint));
+  }
+  const valid = normalizeScanBatch({ id: "batch-1", items: [baseItem] });
+  assert.equal(valid.items[0].fingerprint, "shot");
+});
+
 test("restored scan batches normalize padded IDs and reject oversized identifiers", () => {
   const baseItem = { id: "item-1", name: "shot.png", fingerprint: "shot", type: "image/png", size: 10, status: "pending" };
   const padded = normalizeScanBatch({ id: " batch-1 ", items: [{ ...baseItem, id: " item-1 " }] });
