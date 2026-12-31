@@ -113,3 +113,23 @@ test("gaming assistant returns only a valid answer string", async () => {
   };
   assert.deepEqual(await askGamingAssistant({ message: " Hallo " }, client), { answer: "Willkommen!" });
 });
+
+
+test("authentication input validation safely handles null and non-object input", () => {
+  for (const input of [null, [], "player@example.com", 42]) {
+    assert.equal(validateAuthInput(input).valid, false);
+  }
+  assert.equal(validateAuthInput({ email: "player@example.com", password: 42 }).valid, true);
+});
+
+test("account helpers reject malformed input without throwing", async () => {
+  const client = {
+    auth: {
+      signUp: async () => ({ data: { user: { id: "test" } }, error: null }),
+      signInWithPassword: async () => ({ data: { user: { id: "test" } }, error: null })
+    }
+  };
+  assert.ok((await registerAccount(client, null)).error);
+  assert.ok((await signInAccount(client, null)).error);
+  assert.equal((await askGamingAssistant(null, null)).error, "unauthorized");
+});
