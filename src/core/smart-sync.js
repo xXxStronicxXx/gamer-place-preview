@@ -65,12 +65,13 @@ export function normalizeScanBatch(input) {
       item.size <= 0 || item.size > MAX_FILE_BYTES ||
       !["pending", "review"].includes(item.status)) continue;
     const id = item.id.trim().slice(0, 80);
-    const fingerprint = item.fingerprint.slice(0, 500);
-    if (!fingerprint || seenIds.has(id) || seenFingerprints.has(fingerprint)) continue;
+    const name = item.name.trim().slice(0, 180);
+    const fingerprint = item.fingerprint.trim().slice(0, 500);
+    if (!id || !name || !fingerprint || seenIds.has(id) || seenFingerprints.has(fingerprint)) continue;
     seenIds.add(id);
     seenFingerprints.add(fingerprint);
     items.push({
-      id, name: item.name.slice(0, 180), fingerprint,
+      id, name, fingerprint,
       type: item.type, size: item.size, status: item.status,
       detected: item.status === "review" && item.detected && typeof item.detected === "object" ? {
         gameName: String(item.detected.gameName || "").trim().slice(0, 100),
