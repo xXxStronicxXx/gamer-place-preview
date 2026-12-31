@@ -755,6 +755,22 @@ test("gaming history accepts dedicated play-session events and filters them", ()
   assert.equal(addHistoryEvent([], { type: "play-session", title: "Bad duration", durationMinutes: 1441 }, "bad").added, false);
 });
 
+
+test("per-game session history returns up to 50 newest valid sessions", () => {
+  const history = Array.from({ length: 60 }, (_, index) => ({
+    id: `session-${index}`, type: "play-session", gameId: "g1",
+    title: `Sitzung ${index}`, durationMinutes: 30,
+    occurredAt: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString()
+  }));
+  history.push({ id: "wrong-game", type: "play-session", gameId: "g2", durationMinutes: 60, occurredAt: "2026-01-03T00:00:00.000Z" });
+  history.push({ id: "invalid", type: "play-session", gameId: "g1", durationMinutes: 0, occurredAt: "2026-01-04T00:00:00.000Z" });
+  const sessions = getGamePlaySessions(history, "g1", 50);
+  assert.equal(sessions.length, 50);
+  assert.equal(sessions[0].id, "session-59");
+  assert.equal(sessions.at(-1).id, "session-10");
+  assert.equal(getGamePlaySessions(history, "g1", 0).length, 0);
+});
+
 test("gaming statistics aggregate game status, objectives, achievements and platforms", () => {
   const stats = buildGamingStats([
     { id:"a",platform:"xbox",progress:"In Arbeit",playtimeMinutes:95,objectives:[{done:true},{done:false}],achievements:[{gamerscore:50,unlocked:true},{gamerscore:100,unlocked:false}] },
