@@ -2572,3 +2572,14 @@ body{background:radial-gradient(ellipse at 68% 0%,#14251a 0,transparent 34%),var
  .overview-card,.gaming-stat-card,.gaming-stats-detail{border-radius:12px}
 }
 @media(max-width:390px){.showcase-art{height:145px}.home-showcase{padding:12px}.showcase-grid{gap:7px}}
+
+
+/* Gamer Place 0.59 — hero identity and navigation polish */
+.hero-emblem{right:12%;gap:12px;opacity:.92;pointer-events:none}
+.emblem-ring{width:clamp(128px,13vw,178px);height:clamp(128px,13vw,178px);border-width:1px;animation:gp-emblem-orbit 26s linear infinite}
+.emblem-core{width:clamp(78px,8vw,108px);height:clamp(78px,8vw,108px);border-radius:24px;overflow:hidden;transform:rotate(-45deg);padding:10px}
+.emblem-core img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 12px #9bed6980)}
+.hero-emblem>span{color:#a7d99a;text-shadow:0 2px 12px #000}
+@keyframes gp-emblem-orbit{to{transform:rotate(405deg)}}
+@media(prefers-reduced-motion:reduce){.emblem-ring{animation:none}}
+@media(max-width:760px){.hero-emblem{right:4%;opacity:.62}.emblem-ring{width:clamp(88px,25vw,112px);height:clamp(88px,25vw,112px)}.emblem-core{width:58px;height:58px;border-radius:17px;padding:7px}.hero-emblem>span{font-size:5px;letter-spacing:.13em}}

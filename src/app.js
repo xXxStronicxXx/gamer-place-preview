@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.58.1",
+  version: "0.59.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -69,15 +69,21 @@ function initNavigation() {
   const links = [...document.querySelectorAll(".nav-link, .mobile-nav a")];
 
   function syncActiveNavigation() {
-    const currentHash = window.location.hash || "#overview";
+    const currentHash = window.location.hash || "#home";
+    const labels = {
+      "#home": "HOME", "#games": "SPIELE & GAME HUBS", "#achievements": "ERFOLGE",
+      "#history": "GAMING-HISTORY", "#scanner": "SMART SYNC", "#rewards": "REWARDS",
+      "#community": "COMMUNITY", "#calendar": "KALENDER & NEWS", "#support": "SUPPORT",
+      "#settings": "EINSTELLUNGEN"
+    };
     links.forEach(link => {
       const active = link.getAttribute("href") === currentHash;
       link.classList.toggle("active", active);
-      if (link.classList.contains("nav-link")) {
-        if (active) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      }
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
+    const label = document.querySelector("#current-view-label");
+    if (label) label.textContent = labels[currentHash] || "GAMER PLACE";
   }
 
   links.forEach(link => link.addEventListener("click", () => {
