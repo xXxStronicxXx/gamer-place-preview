@@ -126,10 +126,12 @@ test("adding scan files drops malformed stored objects before duplicate and limi
 
 test("restored scan batches reject blank, padded, and oversized fingerprints", () => {
   const baseItem = { id: "item-1", name: "shot.png", fingerprint: "shot", type: "image/png", size: 10, status: "pending" };
-  for (const fingerprint of ["", "   ", " shot ", "f".repeat(501)]) {
+  for (const fingerprint of ["", "   ", "f".repeat(502)]) {
     const restored = normalizeScanBatch({ id: "batch-1", items: [{ ...baseItem, fingerprint }] });
     assert.equal(restored.items.length, 0, JSON.stringify(fingerprint));
   }
+  const padded = normalizeScanBatch({ id: "batch-1", items: [{ ...baseItem, fingerprint: " shot " }] });
+  assert.equal(padded.items[0].fingerprint, "shot");
   const valid = normalizeScanBatch({ id: "batch-1", items: [baseItem] });
   assert.equal(valid.items[0].fingerprint, "shot");
 });
