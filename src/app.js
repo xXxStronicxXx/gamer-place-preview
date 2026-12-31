@@ -8,9 +8,10 @@ import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
-import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/auth.js";
+import { initAuthUI, getAuthenticatedUser, askGamingAssistant, isAuthConfigured } from "./core/auth.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
+import { getTopmostDialog, trapDialogTab } from "./core/dialogs.js";
 
 const app = {
   version: "0.63.0",
@@ -1303,7 +1304,7 @@ function collectDiagnostics() {
       personalGameLibrary: true,
       personalGameHub: true,
       feedbackForm: true,
-      realAuthentication: false,
+      realAuthentication: isAuthConfigured(),
       cloudSync: false,
       xboxSync: false,
       screenshotVideoScanner: false,
@@ -1683,27 +1684,16 @@ function init() {
     if (event.target.id === "tutorial-modal") closeTutorial();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !document.querySelector("#tutorial-modal").hidden) closeTutorial();
-    if (event.key === "Escape" && !document.querySelector("#profile-modal").hidden) closeProfile();
-    if (event.key === "Escape" && !document.querySelector("#game-modal").hidden) closeGameHub();
-    if (event.key === "Escape" && !document.querySelector("#feedback-modal").hidden) closeFeedback();
-    if (event.key === "Escape" && !document.querySelector("#diagnostics-modal").hidden) closeDiagnostics();
-
-    if (event.key !== "Tab") return;
-    const dialog = [...document.querySelectorAll(".modal-backdrop:not([hidden]) [role='dialog']")].at(-1);
-    if (!dialog) return;
-    const focusable = [...dialog.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])")]
-      .filter(node => !node.hidden && node.getClientRects().length > 0);
-    if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+    const dialogs = [...document.querySelectorAll(".modal-backdrop:not([hidden]) [role='dialog']")];
+    const dialog = getTopmostDialog(dialogs);
+    if (event.key === "Escape" && dialog) {
       event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
-      event.preventDefault();
-      first.focus();
+      const closeButton = dialog.querySelector(".modal-close, button[id^='close-']");
+      if (closeButton) closeButton.click();
+      else dialog.closest(".modal-backdrop")?.setAttribute("hidden", "");
+      return;
     }
+    if (event.key === "Tab" && dialog) trapDialogTab(event, dialog, document.activeElement);
   });
   document.addEventListener("gamerplace:auth-closed", () => { if (!readText(app.tutorialKey, "")) openTutorial(); }, { once: true });
 }
