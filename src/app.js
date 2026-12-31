@@ -500,6 +500,7 @@ function renderGamingStats(stats) {
   put("#stats-objectives", stats.completedObjectives + " / " + stats.totalObjectives);
   put("#stats-achievements", stats.unlockedAchievements + " / " + stats.totalAchievements);
   put("#stats-gamerscore", stats.unlockedGamerscore.toLocaleString("de-DE") + " G");
+  put("#stats-playtime", stats.totalPlaytimeHours.toLocaleString("de-DE") + " Std. " + stats.remainingPlaytimeMinutes + " Min.");
   put("#stats-active-days", stats.activeDays + " / 7");
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
   put("#stats-completion-percent", stats.completionPercent + "%");
@@ -696,6 +697,11 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
 
 let activeGameId = null;
 
+function formatPlaytime(minutes = 0) {
+  const total = Number.isFinite(Number(minutes)) && Number(minutes) > 0 ? Math.floor(Number(minutes)) : 0;
+  return `${Math.floor(total / 60).toLocaleString("de-DE")} Std. ${total % 60} Min.`;
+}
+
 function openGameHub(id) {
   const game = readGames().find(item => item.id === id);
   if (!game) return;
@@ -705,6 +711,7 @@ function openGameHub(id) {
   app.gameCoverData = validateGameCover(game.coverData).value;
   renderGameCoverPreview(app.gameCoverData);
   document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
+  document.querySelector("#game-playtime-total").textContent = formatPlaytime(game.playtimeMinutes || 0);
   document.querySelector("#game-notes").value = game.notes || "";
   renderObjectives(game);
   renderAchievements(game);
@@ -803,6 +810,24 @@ function closeGameHub() {
 }
 
 function initGameHub() {
+  document.querySelector("#game-playtime-add").addEventListener("click", () => {
+    if (!activeGameId) return;
+    const input = document.querySelector("#game-playtime-input");
+    const minutes = Number(input.value);
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) { showAppMessage("Bitte eine Spielzeit zwischen 1 und 1.440 Minuten eingeben.", "error"); return; }
+    const current = readGames().find(item => item.id === activeGameId);
+    const previous = Number.isInteger(current?.playtimeMinutes) && current.playtimeMinutes > 0 ? current.playtimeMinutes : 0;
+    const next = previous + minutes;
+    if (next > 10000000) { showAppMessage("Die erfasste Gesamtspielzeit ist zu hoch.", "error"); return; }
+    const games = updateGameById(readGames(), activeGameId, { playtimeMinutes: next, updatedAt: new Date().toISOString() });
+    if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielzeit konnte nicht gespeichert werden.", "error"); return; }
+    input.value = "";
+    document.querySelector("#game-playtime-total").textContent = formatPlaytime(next);
+    recordHistory({ type: "note", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId });
+    renderGames();
+    renderHistory();
+    showAppMessage("Spielzeit wurde gespeichert.", "success");
+  });
   document.querySelector("#game-cover-upload").addEventListener("change", event => {
     const file = event.target.files?.[0];
     if (!file) return;
