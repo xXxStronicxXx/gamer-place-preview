@@ -1668,3 +1668,16 @@ body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#
 .game-tile-status.is-active{border-color:#397e49;background:#112819;color:#8ef09d}
 .game-info .game-progress{margin-top:5px}
 @media(max-width:760px){.game-tile-meta{font-size:7px;gap:4px}.game-tile-status{padding:3px 5px}}
+
+
+/* v0.39.10 — user-owned local game cover artwork */
+.game-cover-editor{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1416}
+.game-cover-preview{height:142px;display:grid;place-items:center;overflow:hidden;border:1px solid #3b4b42;border-radius:8px;background:linear-gradient(145deg,#263d32,#101719 62%,#070b0d);background-position:center;background-size:cover;color:#9daea3;font-size:8px;font-weight:800;letter-spacing:.14em}
+.game-cover-preview.has-image{border-color:#6fba7e}
+.game-cover-preview span{padding:7px 9px;border-radius:5px;background:#07100c99}
+.game-cover-controls{display:grid;gap:8px;min-width:0}
+.game-cover-controls label{font-size:10px;font-weight:800}
+.game-cover-controls input{max-width:100%;font-size:10px;color:var(--soft)}
+.game-cover-controls small{color:var(--muted);font-size:8px;line-height:1.5}
+.game-cover-controls .secondary-button{justify-self:start;min-height:31px}
+@media(max-width:520px){.game-cover-editor{grid-template-columns:88px minmax(0,1fr);gap:10px}.game-cover-preview{height:116px}}
