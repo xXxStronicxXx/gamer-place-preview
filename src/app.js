@@ -13,15 +13,34 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.64.3",
+  version: "0.64.4",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
   tutorialStep: 0,
   messageTimer: null,
   runtimeErrors: [],
-  profileAvatarData: ""
+  profileAvatarData: "",
+  modalReturnFocus: new Map()
 };
+
+function showAppModal(id, focusSelector) {
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  app.modalReturnFocus.set(id, document.activeElement);
+  modal.hidden = false;
+  const target = focusSelector ? modal.querySelector(focusSelector) : modal.querySelector("[role=\"dialog\"]");
+  target?.focus();
+}
+
+function hideAppModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  const returnTarget = app.modalReturnFocus.get(id);
+  app.modalReturnFocus.delete(id);
+  if (returnTarget?.isConnected && !returnTarget.disabled && returnTarget.getClientRects().length > 0) returnTarget.focus();
+}
 
 const tutorialSteps = [
   { title: "Willkommen in deinem Gaming-Hub.", copy: "Gamer Place bündelt deine Spiele, Fortschritte, Guides und Community an einem Ort. Die Einführung kannst du jederzeit erneut öffnen." },
@@ -34,12 +53,11 @@ const tutorialSteps = [
 function openTutorial() {
   app.tutorialStep = 0;
   renderTutorialStep();
-  document.querySelector("#tutorial-modal").hidden = false;
-  document.querySelector("#close-tutorial").focus();
+  showAppModal("tutorial-modal", "#close-tutorial");
 }
 
 function closeTutorial() {
-  document.querySelector("#tutorial-modal").hidden = true;
+  hideAppModal("tutorial-modal");
   writeText(app.tutorialKey, "seen");
 }
 
@@ -130,12 +148,11 @@ function openProfile() {
   document.querySelector("#player-background").value = profile?.background || "graphite";
   app.profileAvatarData = profile?.avatarData || "";
   renderProfile(profile);
-  document.querySelector("#profile-modal").hidden = false;
-  document.querySelector("#player-name").focus();
+  showAppModal("profile-modal", "#player-name");
 }
 
 function closeProfile() {
-  document.querySelector("#profile-modal").hidden = true;
+  hideAppModal("profile-modal");
 }
 
 function initProfile() {
@@ -804,8 +821,7 @@ function openGameHub(id) {
   document.querySelector("#new-objective").value = "";
   document.querySelector("#new-achievement").value = "";
   document.querySelector("#new-achievement-score").value = "0";
-  document.querySelector("#game-modal").hidden = false;
-  document.querySelector("#game-progress").focus();
+  showAppModal("game-modal", "#game-progress");
 }
 
 function renderObjectives(game) {
@@ -889,7 +905,7 @@ function renderAchievements(game) {
 }
 
 function closeGameHub() {
-  document.querySelector("#game-modal").hidden = true;
+  hideAppModal("game-modal");
   activeGameId = null;
   app.gameCoverData = "";
   renderGameCoverPreview("");
@@ -1170,14 +1186,13 @@ function renderSupportTickets() {
 }
 
 function closeFeedback() {
-  document.querySelector("#feedback-modal").hidden = true;
+  hideAppModal("feedback-modal");
 }
 
 function initFeedback() {
   document.querySelector("#open-feedback").addEventListener("click", () => {
     document.querySelector("#feedback-device").textContent = `Version ${app.version} · ${navigator.userAgent}`;
-    document.querySelector("#feedback-modal").hidden = false;
-    document.querySelector("#feedback-title-input").focus();
+    showAppModal("feedback-modal", "#feedback-title-input");
   });
   document.querySelector("#close-feedback").addEventListener("click", closeFeedback);
   document.querySelector("#cancel-feedback").addEventListener("click", closeFeedback);
@@ -1358,14 +1373,13 @@ function renderDiagnostics() {
 }
 
 function closeDiagnostics() {
-  document.querySelector("#diagnostics-modal").hidden = true;
+  hideAppModal("diagnostics-modal");
 }
 
 function initDiagnostics() {
   document.querySelector("#open-diagnostics").addEventListener("click", () => {
     renderDiagnostics();
-    document.querySelector("#diagnostics-modal").hidden = false;
-    document.querySelector("#close-diagnostics").focus();
+    showAppModal("diagnostics-modal", "#close-diagnostics");
   });
   document.querySelector("#close-diagnostics").addEventListener("click", closeDiagnostics);
   document.querySelector("#refresh-diagnostics").addEventListener("click", renderDiagnostics);

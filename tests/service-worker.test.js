@@ -72,3 +72,15 @@ test("scan map ignores damaged pins and limits each image to 500 pins", async ()
   assert.match(mapSource, /\.slice\(0, 500\)/);
   assert.match(mapSource, /pins\.length >= 500/);
 });
+
+
+test("closing app dialogs restores keyboard focus to the opener", async () => {
+  const appSource = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.match(appSource, /modalReturnFocus: new Map\(\)/);
+  assert.match(appSource, /app\.modalReturnFocus\.set\(id, document\.activeElement\)/);
+  assert.match(appSource, /returnTarget\?\.isConnected/);
+  assert.match(appSource, /returnTarget\.focus\(\)/);
+  for (const id of ["tutorial-modal", "profile-modal", "game-modal", "feedback-modal", "diagnostics-modal"]) {
+    assert.match(appSource, new RegExp(`hideAppModal\\("${id}"\\)`));
+  }
+});
