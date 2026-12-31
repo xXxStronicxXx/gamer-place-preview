@@ -4,11 +4,15 @@ import { searchExternalGameCatalog } from "./external-catalog.js";
 const redirectUrl = () => window.location.origin + window.location.pathname;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateAuthInput({ email = "", password = "", confirmPassword = "" } = {}) {
+export function validateAuthInput(input = {}) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
+  const email = input.email ?? "";
+  const password = typeof input.password === "string" ? input.password : "";
+  const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
   const normalizedEmail = String(email).trim().toLowerCase();
   if (!emailPattern.test(normalizedEmail)) return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
   if (password && password.length < 8) return { valid: false, message: "Das Passwort muss mindestens 8 Zeichen haben." };
-  const hasConfirmation = Object.prototype.hasOwnProperty.call(arguments[0] ?? {}, "confirmPassword");
+  const hasConfirmation = Object.prototype.hasOwnProperty.call(input, "confirmPassword");
   if (hasConfirmation && password !== confirmPassword) return { valid: false, message: "Die Passwörter stimmen nicht überein." };
   return { valid: true, email: normalizedEmail };
 }
@@ -36,7 +40,8 @@ export async function createAuthClient() {
   };
 }
 
-export async function registerAccount(client, input) {
+export async function registerAccount(client, input = {}) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const check = validateAuthInput(input);
   if (!check.valid) return { error: { code: "auth_validation", message: check.message } };
   return client.auth.signUp({
@@ -46,7 +51,8 @@ export async function registerAccount(client, input) {
   });
 }
 
-export async function signInAccount(client, input) {
+export async function signInAccount(client, input = {}) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const check = validateAuthInput(input);
   if (!check.valid) return { error: { message: check.message } };
   return client.auth.signInWithPassword({ email: check.email, password: input.password });
@@ -91,7 +97,9 @@ export async function searchAuthenticatedGameCatalog(query, client = activeAuthC
   }
 }
 
-export async function askGamingAssistant({ message, context } = {}, client = activeAuthClient) {
+export async function askGamingAssistant(input = {}, client = activeAuthClient) {
+  input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
+  const { message, context } = input;
   if (!client) return { error: "unauthorized" };
   const prompt = String(message || "").trim().slice(0, 500);
   if (!prompt) return { error: "invalid_message" };
