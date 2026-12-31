@@ -311,6 +311,25 @@ test("gaming history filters by type, game, source and text", () => {
 
 import { createRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
 
+
+test("rank helpers safely normalize null, arrays and primitive input", () => {
+  for (const invalid of [null, [], "rank", 42]) {
+    assert.deepEqual(createRankState(invalid), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [] });
+    assert.equal(getRankProgress(invalid).level, 1);
+    assert.equal(prestigeRank(invalid).reason, "level-required");
+  }
+});
+
+test("rank award keys are trimmed, deduplicated and reject blank values", () => {
+  const normalized = createRankState({ xp: 50, totalXp: 50, awardedKeys: [" event:one ", "event:one", "", "   ", 7] });
+  assert.deepEqual(normalized.awardedKeys, ["event:one"]);
+  const awarded = awardRankXp(normalized, 25, " event:two ");
+  assert.equal(awarded.awarded, true);
+  assert.deepEqual(awarded.state.awardedKeys, ["event:one", "event:two"]);
+  assert.equal(awardRankXp(awarded.state, 25, "event:two").reason, "duplicate");
+  assert.equal(awardRankXp(awarded.state, 25, "   ").reason, "invalid");
+});
+
 test("rank progression starts at level one and calculates XP to next level", () => {
   assert.deepEqual(getRankProgress({}), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [], level: 1, currentLevelXp: 0, xpToNextLevel: 1000, progress: 0, maxLevel: 70, maxPrestige: 10, canPrestige: false, isPrestigeComplete: false, title: "Rekrut" });
   const progress = getRankProgress({ xp: 2450, totalXp: 2450 });

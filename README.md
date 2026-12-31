@@ -1,3 +1,11 @@
+## Gamer Place v0.99.4 – Rangsystem-Validierung
+
+- Rangdaten normalisieren jetzt auch fehlerhafte Eingaben wie `null`, Arrays und primitive Werte sicher.
+- XP-Vergabeschlüssel werden getrimmt, leere Werte abgewiesen und doppelte Schlüssel beim Wiederherstellen bereinigt.
+- XP-Vergaben mit abweichenden Leerzeichen können denselben Ereignisschlüssel nicht mehr umgehen.
+- Neue Regressionstests decken fehlerhafte Zustände, leere Schlüssel und Duplikate ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.4 angehoben.
+
 ## Gamer Place v0.99.3 – Smart-Sync-Dateiprüfung
 
 - Smart Sync verwendet jetzt eine gemeinsame Dateiprüfung für unterstützte Bild- und Videoformate sowie die maximale Dateigröße von 20 MB.
