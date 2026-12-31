@@ -1,6 +1,13 @@
 # Gamer Place
 
-## Gamer Place v0.40.0\n\n- Spielzeit-Sitzungen speichern ihre Dauer jetzt als strukturierten Wert und werden separat ausgewertet.\n- Gaming-Statistiken zeigen Anzahl, erfasste Sitzungszeit und durchschnittliche Sitzungsdauer.\n- Die Sitzungsdauer wird validiert (1 bis 1.440 Minuten); ungültige Werte werden abgewiesen.\n- Tests decken gültige und ungültige Sitzungsdauer sowie die Statistikaggregation ab.\n\n## Gamer Place v0.39.18
+## Gamer Place v0.40.0
+
+- Spielzeit-Sitzungen speichern ihre Dauer jetzt als strukturierten Wert und werden separat ausgewertet.
+- Gaming-Statistiken zeigen Anzahl, erfasste Sitzungszeit und durchschnittliche Sitzungsdauer.
+- Die Sitzungsdauer wird validiert (1 bis 1.440 Minuten); ungültige Werte werden abgewiesen.
+- Tests decken gültige und ungültige Sitzungsdauer sowie die Statistikaggregation ab.
+
+## Gamer Place v0.39.18
 
 - Manuell erfasste Spielzeit wird als eigener Aktivitätstyp „Spielzeit-Sitzung“ in der Gaming-History gespeichert.
 - Die Chronik kann gezielt nach Spielzeit-Sitzungen gefiltert werden; bestehende Notizen bleiben davon getrennt.
@@ -83,7 +90,9 @@ Dein persönlicher Gaming-Hub für Spielebibliothek, Spielziele, Erfolge, Gamers
 - Die Supabase-Projekt-URL und der öffentliche Publishable Key sind in `src/core/auth-config.js` hinterlegt. Es wird kein Service-Role-Schlüssel im Browser verwendet.
 - Die Auth-Oberfläche unterstützt im Code Anmeldung, Registrierung, Passwort-Reset, E-Mail-Bestätigung und Abmeldung. Der echte Anmeldeablauf ist noch nicht mit der veröffentlichten GitHub-Pages-Adresse verifiziert; erlaubte Redirect-URLs und E-Mail-Flows müssen geprüft werden.
 - Lokale Profile, Spiele, Fortschritte, Chronik und Smart-Sync-Metadaten bleiben weiterhin im Browser gespeichert. Es gibt noch keine Cloud-Synchronisierung und keine automatische Übertragung in die neuen Tabellen.
-- Ein reines Mapping-Modul unter `src/core/cloud-mapping.js` erstellt eine nicht-schreibende Vorschau für Profile, Spiele, Ziele, Erfolge und Chronik. Es benötigt eine stabile lokale Spiel-ID-zu-UUID-Zuordnung und führt keinerlei Netzwerkaufrufe aus.\n- Das Mapping ist durch automatisierte Tests abgesichert. Es gibt weiterhin keinen Sync-Client, keine automatische UUID-Zuordnung und keine Cloud-Schreibvorgänge.\n- Vor einer Synchronisierung fehlen weiterhin ein dauerhaftes ID-Mapping, ein vollständiger Backup-/Wiederherstellungsablauf, Konfliktregeln und eine sichere Zusammenführung.
+- Ein reines Mapping-Modul unter `src/core/cloud-mapping.js` erstellt eine nicht-schreibende Vorschau für Profile, Spiele, Ziele, Erfolge und Chronik. Es benötigt eine stabile lokale Spiel-ID-zu-UUID-Zuordnung und führt keinerlei Netzwerkaufrufe aus.
+- Das Mapping ist durch automatisierte Tests abgesichert. Es gibt weiterhin keinen Sync-Client, keine automatische UUID-Zuordnung und keine Cloud-Schreibvorgänge.
+- Vor einer Synchronisierung fehlen weiterhin ein dauerhaftes ID-Mapping, ein vollständiger Backup-/Wiederherstellungsablauf, Konfliktregeln und eine sichere Zusammenführung.
 - Konto löschen bleibt in der Oberfläche deaktiviert. Die Edge Function unter `supabase/functions/delete-account/index.ts` ist nur ein Entwurf und nicht deployed.
 - `PRIVACY_DRAFT.md` ist ein Vorab-Entwurf und muss vor einer öffentlichen Freigabe an die tatsächliche Konfiguration angepasst und rechtlich geprüft werden.
 
