@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats } from "./core/stats.js";
 
 const app = {
-  version: "0.40.0",
+  version: "0.41.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -506,6 +506,21 @@ function renderGamingStats(stats) {
   put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
+  const activity = document.querySelector("#stats-weekly-activity");
+  if (activity) {
+    activity.replaceChildren();
+    const maxMinutes = Math.max(60, ...stats.weeklyPlayActivity.map(day => day.minutes));
+    stats.weeklyPlayActivity.forEach(day => {
+      const column = document.createElement("div"); column.className = "stats-activity-day";
+      const value = document.createElement("strong"); value.textContent = day.minutes ? `${day.minutes} Min.` : "–";
+      const track = document.createElement("div"); track.className = "stats-activity-track";
+      const fill = document.createElement("i"); fill.style.height = `${Math.round(day.minutes / maxMinutes * 100)}%`;
+      track.append(fill);
+      const label = document.createElement("span"); label.textContent = day.label;
+      const count = document.createElement("small"); count.textContent = `${day.sessions} ${day.sessions === 1 ? "Session" : "Sessions"}`;
+      column.append(value, track, label, count); activity.append(column);
+    });
+  }
   put("#stats-completion-percent", stats.completionPercent + "%");
   const completion = document.querySelector("#stats-completion-bar");
   if (completion) completion.style.width = stats.completionPercent + "%";
