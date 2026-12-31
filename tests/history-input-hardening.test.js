@@ -76,3 +76,16 @@ test("history timestamp updates reject padded event IDs", () => {
   assert.equal(result.updated, false);
   assert.equal(result.reason, "input");
 });
+
+test("history filters bound scans of malformed oversized event arrays", () => {
+  const events = [...Array(10000).fill(null), {
+    id: "beyond-limit", title: "Hidden", type: "note", source: "manual",
+    occurredAt: "2026-12-30T10:00:00.000Z"
+  }];
+  assert.deepEqual(filterHistoryEvents(events), []);
+  const withinLimit = [...Array(9999).fill(null), {
+    id: "within-limit", title: "Visible", type: "note", source: "manual",
+    occurredAt: "2026-12-30T10:00:00.000Z"
+  }];
+  assert.deepEqual(filterHistoryEvents(withinLimit).map(event => event.id), ["within-limit"]);
+});
