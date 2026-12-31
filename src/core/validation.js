@@ -17,7 +17,8 @@ export function validateProfile(input = {}) {
   const validAvatarPayload = avatarPayload.length > 0 && avatarPayload.length % 4 === 0 &&
     /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(avatarPayload);
   const avatarData = allowedImagePrefix && validAvatarPayload && input.avatarData.length <= 700000 ? input.avatarData : "";
-  if (input.avatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };
+  const hasAvatarData = input.avatarData !== undefined && input.avatarData !== null && input.avatarData !== "";
+  if (hasAvatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };
   return { valid: true, value: { name, bio, avatarStyle, avatarData, background } };
 }
 
