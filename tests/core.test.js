@@ -1261,3 +1261,13 @@ test("storage adapter preserves valid keys and string values", () => {
   assert.deepEqual(readJson("gamer-place-rank-state"), { xp: 100 });
   assert.equal(values.size, 2);
 });
+
+
+test("profile validation rejects non-string optional avatar values instead of treating them as empty", () => {
+  for (const avatarData of [false, 0, 1, {}, [], ["data:image/png;base64,AAECAw=="]]) {
+    assert.equal(validateProfile({ name: "Player", avatarData }).valid, false);
+  }
+  for (const avatarData of [undefined, null, ""]) {
+    assert.equal(validateProfile({ name: "Player", avatarData }).valid, true);
+  }
+});
