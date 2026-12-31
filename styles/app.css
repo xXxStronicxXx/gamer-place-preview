@@ -2583,3 +2583,30 @@ body{background:radial-gradient(ellipse at 68% 0%,#14251a 0,transparent 34%),var
 @keyframes gp-emblem-orbit{to{transform:rotate(405deg)}}
 @media(prefers-reduced-motion:reduce){.emblem-ring{animation:none}}
 @media(max-width:760px){.hero-emblem{right:4%;opacity:.62}.emblem-ring{width:clamp(88px,25vw,112px);height:clamp(88px,25vw,112px)}.emblem-core{width:58px;height:58px;border-radius:17px;padding:7px}.hero-emblem>span{font-size:5px;letter-spacing:.13em}}
+
+
+/* Gamer Place 0.60 — section rhythm and responsive navigation */
+html{scroll-padding-top:22px}
+.main-content>section[id]{scroll-margin-top:22px}
+.main-content>section[id]:not(.hero-panel){position:relative}
+.main-content>section[id]>.section-title-row{padding-bottom:13px;border-bottom:1px solid #263d2b}
+.main-content>section[id]>.section-title-row h2{color:#f1f8f0}
+.main-content>section[id]>.section-title-row .section-meta{color:#86a18a}
+.section-subtitle,.history-intro,.sync-intro,.settings-intro,.support-intro{max-width:760px;color:#a0b0a2;line-height:1.7}
+.community-feature,.release-feature,.support-card,.settings-card{box-shadow:0 12px 30px #0002}
+.community-club,.release-feature{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.community-club:hover,.release-feature:hover{transform:translateY(-2px);border-color:#5d8a4c}
+.support-card details{border-top:1px solid #293d2d;padding:12px 0}
+.support-card details summary{color:#d8e6d9;font-weight:700;cursor:pointer}
+.support-card details p{color:#9eafa0;line-height:1.65}
+.support-card details[open] summary{color:#a7ef78}
+.mobile-nav a{min-width:0;transition:color .18s ease,transform .18s ease}
+.mobile-nav a.active{transform:translateY(-2px)}
+@media(max-width:760px){
+ .main-content>section[id]>.section-title-row{align-items:flex-start;gap:12px;margin-top:27px}
+ .main-content>section[id]>.section-title-row h2{font-size:20px}
+ .main-content>section[id]>.section-title-row .section-meta{max-width:105px;text-align:right;line-height:1.5}
+ .section-subtitle,.history-intro,.sync-intro,.settings-intro,.support-intro{font-size:11px}
+ .support-grid,.settings-grid{gap:10px}
+ .support-card,.settings-card{border-radius:13px}
+}
