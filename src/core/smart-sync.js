@@ -54,9 +54,8 @@ export function setScanDetection(batch, itemId, detection) {
 }
 
 export function getScanBatchSummary(batch) {
-  const items = Array.isArray(batch?.items) ? batch.items : [];
-  const validItems = items.filter(item => item && typeof item === "object" && !Array.isArray(item));
-  return { total: validItems.length, pending: validItems.filter(item => item.status === "pending").length, review: validItems.filter(item => item.status === "review").length, confirmed: validItems.filter(item => item.status === "confirmed").length };
+  const items = normalizeScanBatch(batch).items;
+  return { total: items.length, pending: items.filter(item => item.status === "pending").length, review: items.filter(item => item.status === "review").length, confirmed: items.filter(item => item.status === "confirmed").length };
 }
 
 export function removeScanItem(batch, itemId) {
