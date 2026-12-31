@@ -1,3 +1,17 @@
+/** Return the newest valid manually recorded sessions for one game. */
+export function getGamePlaySessions(history = [], gameId, limit = 8) {
+  if (!Array.isArray(history) || gameId == null) return [];
+  const safeLimit = Number.isSafeInteger(limit) ? Math.max(0, Math.min(50, limit)) : 8;
+  return history
+    .filter(event => event?.type === "play-session" && String(event.gameId || "") === String(gameId)
+      && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440
+      && Number.isFinite(Date.parse(event.occurredAt || "")))
+    .slice()
+    .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+    .slice(0, safeLimit)
+    .map(event => ({ id: event.id, title: event.title, details: event.details || "", occurredAt: new Date(event.occurredAt).toISOString(), durationMinutes: event.durationMinutes }));
+}
+
 /** Aggregate local library metrics without mutating saved games. */
 export function buildGamingStats(games = [], history = []) {
   const list = Array.isArray(games) ? games : [];
