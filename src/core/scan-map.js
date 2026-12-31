@@ -1,4 +1,5 @@
 import { isSupportedScanImage } from "./smart-sync.js";
+import { isValidScanMapPin } from "./scan-map-data.js";
 
 const PINS_KEY = "gamer-place-scan-map-pins";
 
@@ -37,8 +38,7 @@ export function initScanMap(picker) {
   function renderPins() {
     const allPins = readPins();
     const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint].filter(pin =>
-      pin && typeof pin === "object" && Number.isFinite(pin.x) && pin.x >= 0 && pin.x <= 1 &&
-      Number.isFinite(pin.y) && pin.y >= 0 && pin.y <= 1 && typeof pin.label === "string"
+      isValidScanMapPin(pin)
     ).slice(0, 500) : [];
     markerLayer.replaceChildren();
     pinList.replaceChildren();
@@ -95,8 +95,7 @@ export function initScanMap(picker) {
     if (!label || !label.trim()) return;
     const allPins = readPins();
     const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint].filter(pin =>
-      pin && typeof pin === "object" && Number.isFinite(pin.x) && pin.x >= 0 && pin.x <= 1 &&
-      Number.isFinite(pin.y) && pin.y >= 0 && pin.y <= 1 && typeof pin.label === "string"
+      isValidScanMapPin(pin)
     ).slice(0, 500) : [];
     if (pins.length >= 500) { window.alert("Für dieses Bild sind maximal 500 Karten-Pins möglich."); return; }
     const gameId = gameSelect?.value || "";
