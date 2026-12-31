@@ -43,18 +43,18 @@ export function buildGamingStats(games = [], history = []) {
       }
     }
   }
-  const gameById = new Map(list.filter(game => game?.id != null).map(game => [String(game.id), game]));
+  const gameById = new Map(list.filter(game => typeof game?.id === "string" && game.id.trim()).map(game => [game.id, game]));
   const playtimeByGame = new Map();
   for (const event of events) {
     if (event?.type !== "play-session" || (event.gameId != null && (typeof event.gameId !== "string" || !event.gameId.trim())) || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440 || (typeof event.occurredAt !== "string" || !Number.isFinite(Date.parse(event.occurredAt)))) continue;
     const game = typeof event.gameId === "string" ? gameById.get(event.gameId) : null;
     if (!game) continue;
-    const current = playtimeByGame.get(String(game.id)) || { id:String(game.id), name:String(game.name || "Unbekanntes Spiel"), sessions:0, minutes:0, lastPlayedAt:null };
+    const current = playtimeByGame.get(game.id) || { id:game.id, name:typeof game.name === "string" && game.name.trim() ? game.name : "Unbekanntes Spiel", sessions:0, minutes:0, lastPlayedAt:null };
     current.sessions++;
     current.minutes += event.durationMinutes;
     const occurredAt = typeof event.occurredAt === "string" ? Date.parse(event.occurredAt) : NaN;
     if (Number.isFinite(occurredAt) && (!current.lastPlayedAt || occurredAt > Date.parse(current.lastPlayedAt))) current.lastPlayedAt = new Date(occurredAt).toISOString();
-    playtimeByGame.set(String(game.id), current);
+    playtimeByGame.set(game.id, current);
   }
   const topPlayedGames = [...playtimeByGame.values()].map(game => ({ ...game, averageMinutes:Math.round(game.minutes / game.sessions) })).sort((a,b) => b.minutes-a.minutes || b.sessions-a.sessions || a.name.localeCompare(b.name,"de")).slice(0,5);
   const now = Date.now();
