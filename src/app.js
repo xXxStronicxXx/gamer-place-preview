@@ -433,7 +433,10 @@ function renderDashboardPreview() {
         const fill = document.createElement("span");
         fill.style.width = percent + "%";
         progress.append(fill);
-        body.append(title, progress);
+        const progressLabel = document.createElement("small");
+        progressLabel.className = "game-progress-label";
+        progressLabel.textContent = percent + "%";
+        body.append(title, progress, progressLabel);
         tile.append(cover, body);
         tile.addEventListener("click", () => openGameHub(game.id));
         tile.setAttribute("role", "button");
