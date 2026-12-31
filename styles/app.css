@@ -3205,3 +3205,8 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 .history-filters{grid-template-columns:1fr 1fr minmax(150px,1.4fr) 1fr 1fr}
 .history-filters input[type="date"]{color-scheme:dark}
 @media(max-width:600px){.history-filters{grid-template-columns:1fr 1fr}.history-filters label:nth-child(3){grid-column:1/-1}.history-filters label:last-child{grid-column:auto}}
+
+
+/* Original, non-franchise artwork for additional game categories. */
+.game-art-sports{background-image:linear-gradient(0deg,rgba(8,13,12,.94),rgba(8,13,12,.04) 78%),url("../assets/art-sports.svg");background-size:cover;background-position:center}
+.game-art-indie{background-image:linear-gradient(0deg,rgba(8,13,12,.94),rgba(8,13,12,.04) 78%),url("../assets/art-indie.svg");background-size:cover;background-position:center}
