@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats } from "./core/stats.js";
 
 const app = {
-  version: "0.41.0",
+  version: "0.42.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -506,6 +506,24 @@ function renderGamingStats(stats) {
   put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
+  const topGames = document.querySelector("#stats-top-games");
+  if (topGames) {
+    topGames.replaceChildren();
+    if (!stats.topPlayedGames.length) {
+      const empty = document.createElement("p"); empty.className = "stats-empty"; empty.textContent = "Erfasse Spiel-Sitzungen direkt im jeweiligen Game Hub, um deine meistgespielten Titel zu sehen."; topGames.append(empty);
+    } else {
+      stats.topPlayedGames.forEach((game, index) => {
+        const row = document.createElement("div"); row.className = "stats-top-game-row";
+        const rank = document.createElement("span"); rank.className = "stats-top-game-rank"; rank.textContent = String(index + 1).padStart(2,"0");
+        const details = document.createElement("div"); details.className = "stats-top-game-details";
+        const name = document.createElement("strong"); name.textContent = game.name;
+        const meta = document.createElement("small"); meta.textContent = `${game.sessions} ${game.sessions === 1 ? "Session" : "Sessions"} · ${game.minutes.toLocaleString("de-DE")} Min.`;
+        details.append(name,meta);
+        const time = document.createElement("b"); time.textContent = `${Math.floor(game.minutes/60)} h ${game.minutes%60} min`;
+        row.append(rank,details,time); topGames.append(row);
+      });
+    }
+  }
   const activity = document.querySelector("#stats-weekly-activity");
   if (activity) {
     activity.replaceChildren();
