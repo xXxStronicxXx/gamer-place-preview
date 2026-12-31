@@ -1721,3 +1721,94 @@ body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#
 .game-play-session-row strong{color:#eaf4ec;font-size:10px}
 .game-play-session-row small{color:#91a097;font-size:9px}
 .game-play-session-row>b{color:var(--gold2);font-size:11px;white-space:nowrap}
+
+
+/* Gamer Place v0.45.0 — Xbox-inspired visual foundation */
+:root{
+  --bg:#080b0d;--panel:#111619;--panel2:#171e21;--panel3:#20292c;
+  --line:#2b3639;--text:#f5f7f6;--muted:#9ba8a5;--soft:#c5cfcc;
+  --gold:#38df63;--gold2:#8cf5a3;--green:#39e36b;--radius:13px;
+}
+body{background:radial-gradient(ellipse at 68% -12%,#1a3827 0,transparent 34%),#080b0d}
+.sidebar{width:218px;padding:22px 12px 16px;background:#090d0f;border-right:1px solid #26332c}
+.brand{padding:0 10px 28px}
+.brand-symbol{width:42px;height:42px;border:0;background:linear-gradient(145deg,#293b32,#0d1712);color:#e9fff0;clip-path:polygon(0 20%,75% 0,100% 12%,100% 88%,25% 100%);font-size:20px;text-shadow:0 0 12px #39e36b}
+.brand-name{font-size:13px;letter-spacing:-.02em}.brand-name span{color:var(--green);letter-spacing:.13em}
+.sidebar-label{color:#64736b}
+.main-nav{gap:3px}
+.nav-link{height:40px;border-radius:8px;color:#b5c0bb;font-size:12px}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#123b22,#10251a);color:#fff}
+.nav-link.active{box-shadow:inset 3px 0 #39e36b,0 0 18px #39e36b12}
+.nav-link.active .nav-icon,.nav-icon{color:#d8e6dc}
+.sidebar-note{background:#101a14;border-color:#263e2d}
+.live-dot{background:#39e36b;box-shadow:0 0 12px #39e36b88}
+.sidebar-version span{color:#6c7d72}
+.main-content{margin-left:218px;padding:0 clamp(22px,3vw,48px)}
+.topbar{height:68px;border-bottom-color:#202a25}
+.topbar-search{border-radius:24px;background:#111719;border-color:#34413a}
+.topbar-search:focus-within{border-color:#39e36b;box-shadow:0 0 0 3px #39e36b18}
+.auth-open-button,.icon-button{border-color:#303b35;background:#111719}
+.avatar{border-radius:50%;background:#193323;color:#a6ffb7;border:1px solid #3c9256}
+.welcome-row{margin:27px 0 15px}
+.welcome-row h1{font-size:clamp(28px,3.2vw,40px);font-weight:760;letter-spacing:-.06em}
+.eyebrow{color:#62eb83}
+.primary-button{background:#39df63;border-color:#39df63;color:#07130b;border-radius:22px;min-height:40px;padding:0 19px}
+.primary-button:hover{background:#8cf5a3;border-color:#8cf5a3}
+.secondary-button{border-radius:22px;background:#151c19;border-color:#394a40}
+.secondary-button:hover{border-color:#39df63;color:#8cf5a3}
+.hero-panel{min-height:320px;padding:40px;border:1px solid #34463a;border-radius:15px;background-image:linear-gradient(90deg,#070d0beF 0%,#0b1512c9 42%,#0b151230 100%),url("./../assets/hero-ops.svg");background-size:cover;background-position:center 42%;box-shadow:0 18px 50px #0006}
+.hero-panel:after{background:linear-gradient(0deg,#07100b4d,transparent 40%);pointer-events:none}
+.hero-glow{right:12%;background:radial-gradient(circle,#39e36b22 0,transparent 68%)}
+.hero-content h2{font-size:clamp(37px,4.4vw,58px);letter-spacing:-.065em;text-shadow:0 4px 24px #0008}
+.hero-content h2 em{font-family:inherit;font-weight:800;color:#8cf5a3}
+.hero-content p{color:#d0d9d3}
+.hero-kicker{color:#a7f5b8}
+.hero-index{color:#b7c8bd}
+.section-title-row{margin:28px 0 13px}
+.section-title-row h2{font-size:20px;letter-spacing:-.045em}
+.overview-card,.feature-card,.activity-tile,.game-tile,.gaming-stat-card,.gaming-stats-detail,.achievement-summary-card,.settings-card{background:linear-gradient(145deg,#151d1a,#101614);border-color:#293a30;border-radius:12px}
+.overview-card{box-shadow:0 8px 25px #0002}
+.rank-badge{border-color:#3b8c53;background:linear-gradient(145deg,#183724,#102016);color:#a4ffb6}
+.xp-track span,.game-card-progress span,.stats-mini-track i{background:linear-gradient(90deg,#26c94f,#8cf5a3)}
+.metric small,.card-icon,.tiny-emblem,.text-link,.feature-icon,.feature-arrow{color:#75ed91}
+.text-link{font-size:10px}
+.feature-card:hover{border-color:#3d9d5a;background:#17251c}
+.bottom-callout{background:linear-gradient(105deg,#102219,#111a15);border-color:#31513a}
+.recent-games{grid-template-columns:repeat(3,minmax(0,1fr))}
+.game-tile{min-height:190px;border-color:#304337}
+.game-tile:before{background:linear-gradient(180deg,#06100912 0%,#07100b35 30%,#07100bf0 100%)}
+.game-placeholder-one{background-image:radial-gradient(ellipse at 76% 18%,#a7f7b755,transparent 35%),linear-gradient(135deg,#273e31,#17251c 55%,#0c120e)}
+.game-placeholder-two{background-image:radial-gradient(ellipse at 78% 25%,#8bb9a755,transparent 34%),linear-gradient(135deg,#263a32,#17251c 55%,#0c120e)}
+.game-status{color:#9df8b1}
+.activity-bars i{background:linear-gradient(180deg,#8cf5a3,#25b94a)}
+.games-library,.gaming-history{background:linear-gradient(145deg,#121a16,#0e1411);border-color:#2b3b31}
+.add-game-form input,.add-game-form select,.library-filter-bar select,.history-filters select,.history-filters input{background:#0b110e;border-color:#304137}
+.library-game{background:linear-gradient(145deg,#1a2820,#111a15);border-color:#304738}
+.library-game .game-platform{color:#8cf5a3}
+.library-game .game-hub-button{background:#14351f;border-color:#33834a;color:#a6ffb8}
+.mobile-nav{background:#090f0cf5;border-top-color:#26382c}
+.mobile-nav a.active{color:#55ec7a}
+.mobile-nav a.active span{filter:drop-shadow(0 0 7px #39e36b66)}
+.modal-backdrop{background:#030806d9}
+.tutorial-modal{background:#111a15;border-color:#34513b}
+.tutorial-progress span{background:#39df63}
+.profile-form input,.profile-form textarea,.profile-form select{background:#0b110e;border-color:#304137}
+@media(min-width:1200px){
+  .main-content{padding-left:clamp(28px,2.6vw,46px);padding-right:clamp(28px,2.6vw,46px)}
+  .hero-panel{min-height:340px}
+}
+@media(max-width:900px){.recent-games{grid-template-columns:1fr 1fr}.activity-tile{grid-column:1/-1}}
+@media(max-width:760px){
+  body{background:radial-gradient(ellipse at 85% 4%,#183522 0,transparent 31%),#080b0d}
+  .main-content{padding-left:15px;padding-right:15px}
+  .hero-panel{min-height:245px;padding:24px 20px;background-position:58% center}
+  .hero-content{max-width:79%}
+  .hero-content h2{font-size:clamp(31px,8.5vw,41px)}
+  .hero-index{display:none}
+  .section-title-row h2{font-size:18px}
+  .recent-games{grid-template-columns:1fr 1fr;gap:8px}
+  .game-tile{min-height:156px}
+  .overview-card,.feature-card{border-radius:11px}
+  .games-library,.gaming-history{padding:14px}
+}
+@media(max-width:390px){.hero-panel{min-height:225px}.hero-content{max-width:84%}.game-tile{min-height:145px}}
