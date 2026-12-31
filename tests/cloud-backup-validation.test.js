@@ -77,3 +77,14 @@ test("backup validation rejects non-string feedback timestamps without coercion"
   }
   assert.equal(coerced, false);
 });
+
+
+test("backup validation rejects game IDs with surrounding whitespace", () => {
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-demo-games": [{
+      id: " local-1 ", name: "Halo", platform: "xbox"
+    }] }
+  });
+  assert.equal(result.valid, false);
+});
