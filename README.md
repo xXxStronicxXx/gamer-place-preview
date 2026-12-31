@@ -443,3 +443,14 @@ This repository is the isolated public preview of Gamer Place v2. It is separate
 - Cover-Karten, Lesbarkeit, Kontrast, Abstände und responsive Darstellung weiter vereinheitlicht.
 - Service-Worker-Cache und sichtbare App-Version auf 0.51.0 aktualisiert.
 - Keine vorhandenen Spielstände, Profile oder lokalen Bibliotheksdaten verändert.
+
+
+## Version 0.52.0 — Dashboard-Neuaufbau
+
+- Startseite als mehrteiliges Gaming-Dashboard neu strukturiert, orientiert an den bereitgestellten Desktop- und iPhone-Referenzen.
+- Großes visuelles Hero-Banner, eigenständige Spiele-Entdecken-Leiste mit fünf Genre-Coverkarten sowie Community-, Smart-Sync- und Erfolge-Einstiege ergänzt.
+- Navigation um Game Hubs und Freunde erweitert.
+- Entdeckungskarten übernehmen den ausgewählten Spielnamen in das Bibliotheksformular; es werden keine Spiele automatisch hinzugefügt.
+- Keine erfundenen Spieler, Freunde, Mitgliederzahlen, Erfolge oder Fortschrittswerte eingebaut.
+- Mobile und Desktop-Dashboard mit separaten Raster-, Cover- und Bannerlayouts ausgestattet.
+- Service-Worker-Cache und sichtbare App-Version auf 0.52.0 aktualisiert.
