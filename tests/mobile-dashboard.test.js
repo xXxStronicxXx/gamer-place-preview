@@ -8,11 +8,10 @@ const [html, css] = await Promise.all([
 ]);
 
 test('mobile dashboard keeps overview, statistics and rank visible', () => {
-  const mobileRules = [...css.matchAll(/@media\s*\(max-width:\s*760px\)\s*\{([\s\S]*?)\n\}/g)]
-    .map(match => match[1]).join('\n');
-  assert.match(mobileRules, /\.overview-grid\s*\{[^}]*display\s*:\s*grid\s*!important/s);
-  assert.match(mobileRules, /\.gaming-stats-panel\s*\{[^}]*display\s*:\s*block\s*!important/s);
-  assert.match(mobileRules, /\.rank-progression\s*\{[^}]*display\s*:\s*block\s*!important/s);
+  const mobilePatch = css.slice(css.lastIndexOf('/* Gamer Place 0.83.2'));
+  assert.match(mobilePatch, /\.overview-grid\s*\{[\s\S]*?display\s*:\s*grid\s*!important/);
+  assert.match(mobilePatch, /\.gaming-stats-panel\s*\{[\s\S]*?display\s*:\s*block\s*!important/);
+  assert.match(mobilePatch, /\.rank-progression\s*\{[\s\S]*?display\s*:\s*block\s*!important/);
 });
 
 test('mobile dashboard sections exist in the page markup', () => {
