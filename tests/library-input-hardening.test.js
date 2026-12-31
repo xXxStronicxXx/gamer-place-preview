@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { addAchievement, addObjective, isDuplicateGame, searchGames, sortGames } from "../src/core/library.js";
+
+test("library duplicate checks ignore non-string values without coercion", () => {
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  const games = [{ id: "1", name: "Halo", platform: "xbox" }, { id: "2", name: hostile, platform: "pc" }];
+  assert.equal(isDuplicateGame(games, { name: "HALO", platform: "xbox" }), true);
+  assert.equal(isDuplicateGame(games, { name: hostile, platform: "pc" }), false);
+  assert.equal(isDuplicateGame(games, { name: "Halo", platform: hostile }), false);
+});
+
+test("library search only indexes explicit text values", () => {
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  const games = [{ name: "Halo", platform: "xbox", notes: hostile, objectives: [{ text: hostile }], achievements: [{ name: hostile }] }];
+  assert.deepEqual(searchGames(games, "halo"), games);
+  assert.deepEqual(searchGames(games, hostile), games);
+  assert.deepEqual(searchGames(games, "private"), []);
+});
+
+test("objective and achievement duplicate checks do not coerce stored values", () => {
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  assert.equal(addObjective([{ text: hostile }], "Reach the tower").added, true);
+  assert.equal(addAchievement([{ name: hostile }], "First win").added, true);
+});
+
+test("sorting ignores non-string names and non-string timestamps safely", () => {
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  const games = [{ name: hostile, addedAt: hostile }, { name: "Alpha", addedAt: "2026-01-01T00:00:00Z" }];
+  assert.doesNotThrow(() => sortGames(games, "name"));
+  assert.doesNotThrow(() => sortGames(games, "recent"));
+});
