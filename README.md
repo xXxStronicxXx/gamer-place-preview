@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.46.0
+
+- Dashboard-Komposition stärker an die bereitgestellte Xbox-Referenz angenähert: kompaktere linke Navigation, breiter Hero-Bereich, fünf kompakte Weiterspielen-Kacheln und rechte Informationsleiste.
+- Desktop und iPhone erhalten eine gezieltere Startseiten-Hierarchie; bestehende Daten- und Funktionsbereiche bleiben in der App erhalten.
+
+
 ## Gamer Place v0.45.0
 
 - Erste zusammenhängende visuelle Neuausrichtung in Richtung eines Xbox-inspirierten Gaming-Dashboards.
