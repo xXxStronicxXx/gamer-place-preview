@@ -115,7 +115,9 @@ Deno.serve(async (request) => {
   let query: string;
   try {
     const body = await readLimitedJson(request, 2048);
-    query = body && typeof body === "object" && "query" in body && typeof body.query === "string"\n      ? body.query.trim()\n      : "";
+    query = body && typeof body === "object" && "query" in body && typeof body.query === "string"
+      ? body.query.trim()
+      : "";
   } catch (error) {
     if (error instanceof Error && error.message === "REQUEST_TOO_LARGE") {
       return json({ error: "REQUEST_TOO_LARGE" }, 413, cors);
