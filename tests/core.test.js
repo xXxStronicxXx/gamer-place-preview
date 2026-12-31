@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { validateGame, validateProfile, validateGameCover } from "../src/core/validation.js";
 import { validateBackup } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { MAX_GAMES, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
+import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -166,6 +166,13 @@ test("game objectives add normalized unique goals", () => {
   assert.equal(addObjective(first.objectives, "   ").reason, "invalid");
 });
 
+test("game objectives enforce the per-game limit", () => {
+  const objectives = Array.from({ length: MAX_OBJECTIVES_PER_GAME }, (_, index) => ({ id: String(index), text: `Goal ${index}` }));
+  const result = addObjective(objectives, "One more");
+  assert.equal(result.reason, "limit");
+  assert.equal(result.objectives, objectives);
+});
+
 test("game objectives toggle completion without mutating source", () => {
   const items = [{ id: "o1", text: "Collect items", done: false }];
   const updated = toggleObjective(items, "o1", true);
@@ -186,6 +193,13 @@ test("manual achievements validate, add and reject duplicates", () => {
   assert.equal(addAchievement(first.achievements, "", 10).reason, "invalid");
   assert.equal(addAchievement(first.achievements, "Bad score", 1001).reason, "invalid");
   assert.equal(addAchievement(first.achievements, "Fraction", 2.5).reason, "invalid");
+});
+
+test("manual achievements enforce the per-game limit", () => {
+  const achievements = Array.from({ length: MAX_ACHIEVEMENTS_PER_GAME }, (_, index) => ({ id: String(index), name: `Achievement ${index}`, gamerscore: 0 }));
+  const result = addAchievement(achievements, "One more", 0);
+  assert.equal(result.reason, "limit");
+  assert.equal(result.achievements, achievements);
 });
 
 test("manual achievement toggling preserves source and calculates Gamerscore", () => {
