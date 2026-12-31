@@ -342,6 +342,19 @@ test("game catalog searches known titles without changing the catalog", () => {
   assert.equal(searchCatalog("").length, 0);
 });
 
+test("game catalog ranks exact aliases and token matches ahead of loose substring matches", () => {
+  const exact = searchCatalog("gta 5");
+  assert.equal(exact[0].name, "Grand Theft Auto V");
+
+  const tokenMatches = searchCatalog("duty warfare", 8);
+  assert.ok(tokenMatches.length > 0);
+  assert.equal(tokenMatches[0].name, "Call of Duty: Modern Warfare");
+
+  const limited = searchCatalog("call of duty", 2);
+  assert.equal(limited.length, 2);
+  assert.equal(limited[0].name, "Call of Duty: Black Ops 6");
+});
+
 test("game catalog lookup is case-insensitive and returns supported platform metadata", () => {
   const game = findCatalogGame("  MINECRAFT ");
   assert.deepEqual(game.platforms, ["xbox", "playstation", "pc", "nintendo"]);

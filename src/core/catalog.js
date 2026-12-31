@@ -146,9 +146,19 @@ function normalizeCatalogText(value) {
     .replace(/\s+/g, " ");
 }
 
-function matchesCatalogEntry(game, query) {
+function catalogMatchScore(game, query) {
   const values = [game.name, ...game.aliases].map(normalizeCatalogText);
-  return values.some(value => value === query || value.startsWith(query) || value.includes(query));
+  if (values.some(value => value === query)) return 0;
+  if (values.some(value => value.startsWith(query))) return 1;
+
+  const queryTokens = query.split(" ");
+  if (values.some(value => {
+    const titleTokens = value.split(" ");
+    return queryTokens.every(token => titleTokens.some(titleToken => titleToken.startsWith(token)));
+  })) return 2;
+
+  if (values.some(value => value.includes(query))) return 3;
+  return null;
 }
 
 export function searchCatalog(query, limit = 8) {
@@ -156,15 +166,11 @@ export function searchCatalog(query, limit = 8) {
   if (!normalized) return [];
   const safeLimit = Number.isInteger(limit) ? Math.min(20, Math.max(1, limit)) : 8;
   return GAME_CATALOG
-    .filter(game => matchesCatalogEntry(game, normalized))
-    .sort((a, b) => {
-      const score = game => {
-        const values = [game.name, ...game.aliases].map(normalizeCatalogText);
-        return values.includes(normalized) ? 0 : values.some(value => value.startsWith(normalized)) ? 1 : 2;
-      };
-      return score(a) - score(b) || a.name.localeCompare(b.name, "de");
-    })
-    .slice(0, safeLimit);
+    .map(game => ({ game, score: catalogMatchScore(game, normalized) }))
+    .filter(result => result.score !== null)
+    .sort((a, b) => a.score - b.score || a.game.name.localeCompare(b.game.name, "de"))
+    .slice(0, safeLimit)
+    .map(result => result.game);
 }
 
 export function findCatalogGame(name) {
