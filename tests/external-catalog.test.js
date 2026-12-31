@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeExternalGame, normalizeExternalGameResults } from "../src/core/external-catalog.js";
+import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog } from "../src/core/external-catalog.js";
 
 test("normalizes IGDB metadata without exposing image assets", () => {
   const result = normalizeExternalGame({
@@ -69,4 +69,33 @@ test("IGDB Edge Function keeps credentials server-side and image fields excluded
   assert.match(source, /record\.name\.trim\(\)\.slice\(0, 160\)/);
   assert.match(source, /record\.summary\.trim\(\)\.slice\(0, 1200\)/);
   assert.match(source, /record\.first_release_date > 0/);
+});
+
+test("external catalog client validates input and normalizes endpoint responses", async () => {
+  let received = null;
+  const invoke = async body => {
+    received = body;
+    return {
+      data: { games: [
+        { id: 8, name: "  Valid Game  ", cover: { url: "https://example.test/cover.jpg" } },
+        { id: -1, name: "Invalid" },
+        { id: 8, name: "Duplicate" }
+      ] },
+      error: null
+    };
+  };
+  const result = await searchExternalGameCatalog("  example  ", invoke);
+  assert.deepEqual(received, { query: "example" });
+  assert.equal(result.error, null);
+  assert.deepEqual(result.games.map(game => game.name), ["Valid Game"]);
+  assert.equal("cover" in result.games[0], false);
+});
+
+test("external catalog client fails closed for invalid input, errors and malformed data", async () => {
+  assert.equal((await searchExternalGameCatalog("", async () => ({}))).error, "invalid_query");
+  assert.equal((await searchExternalGameCatalog("x".repeat(81), async () => ({}))).error, "invalid_query");
+  assert.equal((await searchExternalGameCatalog("game", null)).error, "not_configured");
+  assert.equal((await searchExternalGameCatalog("game", async () => ({ error: new Error("offline") }))).error, "catalog_unavailable");
+  assert.equal((await searchExternalGameCatalog("game", async () => ({ data: {}, error: null }))).error, "invalid_response");
+  assert.equal((await searchExternalGameCatalog("game", async () => { throw new Error("offline"); })).error, "catalog_unavailable");
 });

@@ -43,3 +43,25 @@ export function normalizeExternalGameResults(records, limit = 20) {
   }
   return normalized;
 }
+
+/**
+ * Calls the prepared catalog endpoint through an injected authenticated invoke
+ * function. Keeping the transport injectable makes the contract testable and
+ * avoids coupling this module to a specific Supabase client instance.
+ */
+export async function searchExternalGameCatalog(query, invoke) {
+  const normalizedQuery = typeof query === "string" ? query.trim() : "";
+  if (!normalizedQuery || normalizedQuery.length > 80) {
+    return { games: [], error: "invalid_query" };
+  }
+  if (typeof invoke !== "function") return { games: [], error: "not_configured" };
+
+  try {
+    const { data, error } = await invoke({ query: normalizedQuery });
+    if (error) return { games: [], error: "catalog_unavailable" };
+    if (!data || !Array.isArray(data.games)) return { games: [], error: "invalid_response" };
+    return { games: normalizeExternalGameResults(data.games, 10), error: null };
+  } catch {
+    return { games: [], error: "catalog_unavailable" };
+  }
+}
