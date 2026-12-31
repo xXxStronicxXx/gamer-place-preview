@@ -54,7 +54,7 @@ test("IGDB Edge Function keeps credentials server-side and image fields excluded
   assert.match(source, /Deno\.env\.get\("TWITCH_CLIENT_ID"\)/);
   assert.match(source, /https:\/\/api\.igdb\.com\/v4\/games/);
   assert.match(source, /readLimitedJson\(request, 2048\)/);
-  assert.match(source, /query\.length > 80/);
+  assert.match(source, /readLimitedText\\(igdbResponse, 256 \\* 1024\\)/);\n  assert.match(source, /AbortSignal\\.timeout\\(10_000\\)/);\n  assert.match(source, /PROVIDER_RESPONSE_TOO_LARGE/);\n  assert.match(source, /query\.length > 80/);
   assert.match(source, /Access-Control-Allow-Origin/);
   assert.doesNotMatch(source, /fields[^;]*(cover|artworks|screenshots|url)/i);
   assert.doesNotMatch(source, /TWITCH_CLIENT_SECRET\s*[:=]\s*["'][^"']+["']/);
