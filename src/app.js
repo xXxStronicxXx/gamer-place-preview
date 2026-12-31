@@ -1105,7 +1105,24 @@ function initGames() {
     }
     const exact = findCatalogGame(event.target.value);
     const platform = document.querySelector("#new-game-platform");
+    const hint = document.querySelector("#game-catalog-hint");
     if (exact && exact.platforms.includes(platform.value) === false) platform.value = exact.platforms[0];
+    if (hint) {
+      if (!event.target.value.trim()) {
+        hint.textContent = "Spiele aus dem Katalog auswählen oder eigene Titel eintragen.";
+        hint.dataset.state = "idle";
+      } else if (exact) {
+        const labels = { xbox: "Xbox", playstation: "PlayStation", pc: "PC", nintendo: "Nintendo" };
+        hint.textContent = `Katalogtreffer: ${exact.name} · ${exact.platforms.map(item => labels[item] || item).join(" / ")}`;
+        hint.dataset.state = "match";
+      } else if (matches.length) {
+        hint.textContent = `${matches.length} passende Katalogtreffer – wähle einen Vorschlag oder trage den Titel selbst ein.`;
+        hint.dataset.state = "results";
+      } else {
+        hint.textContent = "Kein Katalogtreffer. Du kannst das Spiel trotzdem manuell hinzufügen.";
+        hint.dataset.state = "manual";
+      }
+    }
   });
 }
 

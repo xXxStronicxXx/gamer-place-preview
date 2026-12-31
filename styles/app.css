@@ -2858,3 +2858,7 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 .showcase-art.has-user-cover .showcase-franchise{
  text-shadow:0 2px 10px #000,0 1px 3px #000;
 }
+
+.game-catalog-hint{grid-column:1/-1;margin:-2px 2px 1px;color:#8b9b91;font-size:10px;line-height:1.45}
+.game-catalog-hint[data-state="match"]{color:#9be66e}
+.game-catalog-hint[data-state="manual"]{color:#c4b58a}
