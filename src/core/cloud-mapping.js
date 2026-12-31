@@ -31,7 +31,7 @@ export function buildCloudSyncPreview(input = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const errors = [];
   const warnings = [];
-  const userId = String(input.userId || "");
+  const userId = typeof input.userId === "string" ? input.userId : "";
   if (!UUID_RE.test(userId)) errors.push("Eine gültige angemeldete Benutzer-ID fehlt.");
 
   const hasProfile = input.profile && typeof input.profile === "object" && !Array.isArray(input.profile);
@@ -45,11 +45,13 @@ export function buildCloudSyncPreview(input = {}) {
   const mappedProgress = [];
   const mappedHistory = [];
   const seenGameIds = new Set();
+  const reservedLocalIds = new Set(["__proto__", "prototype", "constructor"]);
 
   for (const game of games) {
-    const localId = String(game?.id ?? "");
-    const cloudId = String(gameIdMap[localId] || "");
-    if (!localId || !UUID_RE.test(cloudId)) {
+    const localId = typeof game?.id === "string" ? game.id : "";
+    const hasCloudId = localId && Object.prototype.hasOwnProperty.call(gameIdMap, localId);
+    const cloudId = hasCloudId && typeof gameIdMap[localId] === "string" ? gameIdMap[localId] : "";
+    if (!localId || localId.trim() !== localId || localId.length > 120 || reservedLocalIds.has(localId) || !UUID_RE.test(cloudId)) {
       errors.push(`Für das lokale Spiel „${String(game?.name || "Unbenannt")}“ fehlt eine stabile Cloud-UUID.`);
       continue;
     }
@@ -59,11 +61,12 @@ export function buildCloudSyncPreview(input = {}) {
       errors.push(`Das Spiel „${gameName || "Unbenannt"}“ hat keinen gültigen Namen oder keine gültige Plattform.`);
       continue;
     }
-    if (seenGameIds.has(cloudId)) {
+    const normalizedCloudId = cloudId.toLowerCase();
+    if (seenGameIds.has(normalizedCloudId)) {
       errors.push(`Die Cloud-UUID für „${String(game?.name || localId)}“ ist doppelt vergeben.`);
       continue;
     }
-    seenGameIds.add(cloudId);
+    seenGameIds.add(normalizedCloudId);
     const gameData = { ...game, localId };
     delete gameData.id;
     mappedGames.push({
@@ -103,8 +106,9 @@ export function buildCloudSyncPreview(input = {}) {
       warnings.push("Ein nicht unterstütztes Verlaufsereignis wurde ausgelassen.");
       continue;
     }
-    const localGameId = event?.gameId == null ? "" : String(event.gameId);
-    const cloudGameId = localGameId ? String(gameIdMap[localGameId] || "") : "";
+    const localGameId = typeof event?.gameId === "string" ? event.gameId : "";
+    const hasHistoryCloudId = localGameId && Object.prototype.hasOwnProperty.call(gameIdMap, localGameId);
+    const cloudGameId = hasHistoryCloudId && typeof gameIdMap[localGameId] === "string" ? gameIdMap[localGameId] : "";
     if (localGameId && !UUID_RE.test(cloudGameId)) {
       warnings.push(`Ein Verlaufseintrag zu „${localGameId}“ bleibt ohne Spielverknüpfung.`);
     }
