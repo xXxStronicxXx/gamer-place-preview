@@ -12,11 +12,12 @@ export function validateProfile(input = {}) {
     return { valid: false, message: "Deine Bio darf höchstens 300 Zeichen enthalten." };
   }
   const background = ["graphite", "arena", "forest", "sunset"].includes(input.background) ? input.background : "graphite";
-  const allowedImagePrefix = typeof input.avatarData === "string" && ["data:image/png;base64,", "data:image/jpeg;base64,", "data:image/webp;base64,"].some(prefix => input.avatarData.startsWith(prefix));
-  const avatarPayload = typeof input.avatarData === "string" ? input.avatarData.slice(input.avatarData.indexOf(",") + 1) : "";
+  const avatarWithinLimit = typeof input.avatarData === "string" && input.avatarData.length <= 700000;
+  const allowedImagePrefix = avatarWithinLimit && ["data:image/png;base64,", "data:image/jpeg;base64,", "data:image/webp;base64,"].some(prefix => input.avatarData.startsWith(prefix));
+  const avatarPayload = allowedImagePrefix ? input.avatarData.slice(input.avatarData.indexOf(",") + 1) : "";
   const validAvatarPayload = avatarPayload.length > 0 && avatarPayload.length % 4 === 0 &&
     /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(avatarPayload);
-  const avatarData = allowedImagePrefix && validAvatarPayload && input.avatarData.length <= 700000 ? input.avatarData : "";
+  const avatarData = allowedImagePrefix && validAvatarPayload ? input.avatarData : "";
   const hasAvatarData = input.avatarData !== undefined && input.avatarData !== null && input.avatarData !== "";
   if (hasAvatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };
   return { valid: true, value: { name, bio, avatarStyle, avatarData, background } };
@@ -40,12 +41,15 @@ export function validateGame(input = {}) {
 export function validateGameCover(input = "") {
   if (input === "" || input === null || input === undefined) return { valid: true, value: "" };
   if (typeof input !== "string") return { valid: false, message: "Das Game-Cover ist ungültig." };
+  if (input.length > 477868) {
+    return { valid: false, message: "Bitte ein gültiges JPG-, PNG- oder WebP-Cover bis 350 KB wählen." };
+  }
   const allowed = ["data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,"]
     .some(prefix => input.startsWith(prefix));
   const payload = input.slice(input.indexOf(",") + 1);
   const validBase64 = payload.length > 0 && payload.length % 4 === 0 &&
     /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(payload);
-  if (!allowed || !validBase64 || input.length > 477868) {
+  if (!allowed || !validBase64) {
     return { valid: false, message: "Bitte ein gültiges JPG-, PNG- oder WebP-Cover bis 350 KB wählen." };
   }
   return { valid: true, value: input };
