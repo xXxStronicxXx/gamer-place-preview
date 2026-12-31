@@ -147,9 +147,10 @@ export function removeAchievementById(achievements, id) {
 /** Return a sorted copy of a game library without mutating stored order. */
 export function sortGames(games, sortBy = "recent") {
   if (!Array.isArray(games)) return [];
+  const boundedGames = games.slice(0, MAX_GAMES);
   const statusOrder = { "In Arbeit": 0, "Nicht begonnen": 1, "Abgeschlossen": 2 };
   const collator = new Intl.Collator("de", { sensitivity: "base", numeric: true });
-  return [...games].sort((a, b) => {
+  return [...boundedGames].sort((a, b) => {
     if (sortBy === "name") return collator.compare(textValue(a?.name), textValue(b?.name));
     if (sortBy === "status") {
       const statusDifference = (statusOrder[a?.progress || "Nicht begonnen"] ?? 3) -
