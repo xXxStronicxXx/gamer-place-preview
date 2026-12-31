@@ -34,3 +34,32 @@ test("assistant is transparent when a request needs the real AI service", () => 
   const context = buildAssistantContext({});
   assert.match(getLocalAssistantReply("Erzähl mir etwas über Elden Ring", context), /Backend-Verbindung/);
 });
+
+test("assistant safely handles malformed context and limits exposed data", () => {
+  for (const input of [null, [], "bad", 42]) {
+    const context = buildAssistantContext(input);
+    assert.equal(context.profile.name, "Spieler");
+    assert.equal(context.games.length, 0);
+    assert.doesNotThrow(() => getLocalAssistantReply("Hallo", context));
+  }
+  const context = buildAssistantContext({
+    profile: { name: { toString() { throw new Error("unsafe coercion"); } } },
+    games: [null, [], { name: { toString() { throw new Error("unsafe coercion"); } }, platform: "xbox" }],
+    history: [null, [], { title: "Valid" }],
+    rank: { level: "70", totalXp: -1, progress: 120, prestige: 99 }
+  });
+  assert.equal(context.profile.name, "Spieler");
+  assert.equal(context.games.length, 1);
+  assert.equal(context.games[0].name, "Unbenanntes Spiel");
+  assert.equal(context.history.length, 1);
+  assert.equal(context.rank.level, 1);
+  assert.equal(context.rank.totalXp, 0);
+  assert.equal(context.rank.progress, 0);
+  assert.equal(context.rank.prestige, 0);
+});
+
+test("assistant caps game context and rejects non-string messages", () => {
+  const context = buildAssistantContext({ games: Array.from({ length: 600 }, (_, i) => ({ name: `Game ${i}` })) });
+  assert.equal(context.games.length, 500);
+  assert.match(getLocalAssistantReply({}, context), /Schreib mir kurz/);
+});
