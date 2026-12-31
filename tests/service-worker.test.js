@@ -84,3 +84,14 @@ test("closing app dialogs restores keyboard focus to the opener", async () => {
     assert.match(appSource, new RegExp(`hideAppModal\\("${id}"\\)`));
   }
 });
+
+test("every local app-shell resource exists in the repository", async () => {
+  for (const resource of cachedPaths()) {
+    if (resource === "./") continue;
+    const relative = resource.replace(/^\.\//, "");
+    await assert.doesNotReject(
+      readFile(new URL(`../${relative}`, import.meta.url)),
+      `${resource} must exist before it is precached`
+    );
+  }
+});
