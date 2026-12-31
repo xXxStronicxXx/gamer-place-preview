@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.67.0",
+  version: "0.68.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -566,15 +566,20 @@ function renderGamingStats(stats) {
   const activity = document.querySelector("#stats-weekly-activity");
   if (activity) {
     activity.replaceChildren();
+    activity.setAttribute("role", "group");
+    activity.setAttribute("aria-label", "Spielaktivität der letzten sieben Tage");
     const maxMinutes = Math.max(60, ...stats.weeklyPlayActivity.map(day => day.minutes));
     stats.weeklyPlayActivity.forEach(day => {
       const column = document.createElement("div"); column.className = "stats-activity-day";
-      const value = document.createElement("strong"); value.textContent = day.minutes ? `${day.minutes} Min.` : "–";
+      const fullDate = new Intl.DateTimeFormat("de-DE", { dateStyle: "full", timeZone: "UTC" }).format(new Date(day.date + "T12:00:00Z"));
+      column.setAttribute("role", "img");
+      column.setAttribute("aria-label", fullDate + ": " + day.minutes + " Minuten, " + day.sessions + " " + (day.sessions === 1 ? "Session" : "Sessions"));
+      const value = document.createElement("strong"); value.textContent = day.minutes ? day.minutes + " Min." : "–";
       const track = document.createElement("div"); track.className = "stats-activity-track";
-      const fill = document.createElement("i"); fill.style.height = `${Math.round(day.minutes / maxMinutes * 100)}%`;
+      const fill = document.createElement("i"); fill.style.height = Math.round(day.minutes / maxMinutes * 100) + "%";
       track.append(fill);
       const label = document.createElement("span"); label.textContent = day.label;
-      const count = document.createElement("small"); count.textContent = `${day.sessions} ${day.sessions === 1 ? "Session" : "Sessions"}`;
+      const count = document.createElement("small"); count.textContent = day.sessions + " " + (day.sessions === 1 ? "Session" : "Sessions");
       column.append(value, track, label, count); activity.append(column);
     });
   }
