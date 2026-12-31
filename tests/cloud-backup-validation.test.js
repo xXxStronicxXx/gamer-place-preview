@@ -30,3 +30,33 @@ test("backup validation still accepts a valid cloud ID mapping", () => {
   });
   assert.equal(result.valid, true);
 });
+
+
+test("backup validation rejects malformed scan-map pin fields and arrays", () => {
+  const validPin = { x: 0.5, y: 0.25, label: "Secret", gameId: "game-1", gameName: "Halo", createdAt: "2026-12-31T12:00:00.000Z" };
+  const invalidPins = [
+    { ...validPin, label: " ".repeat(1) },
+    { ...validPin, label: "x".repeat(81) },
+    { ...validPin, gameId: {} },
+    { ...validPin, gameName: 42 },
+    { ...validPin, createdAt: {} },
+    []
+  ];
+  for (const pin of invalidPins) {
+    const result = validateBackup({
+      ...base,
+      data: { "gamer-place-scan-map-pins": { "map-fingerprint": [pin] } }
+    });
+    assert.equal(result.valid, false);
+  }
+});
+
+test("backup validation accepts valid scan-map pins with optional metadata", () => {
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-scan-map-pins": {
+      "map-fingerprint": [{ x: 0, y: 1, label: "  Safe spot  ", gameId: "game-1", gameName: "Halo", createdAt: "2026-12-31T12:00:00.000Z" }]
+    } }
+  });
+  assert.equal(result.valid, true);
+});
