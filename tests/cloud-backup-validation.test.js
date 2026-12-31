@@ -150,3 +150,16 @@ test("backup validation rejects blank and padded scan-map fingerprint keys", () 
   });
   assert.equal(valid.valid, true);
 });
+
+
+test("backup validation rejects scan-map fingerprints that differ only by letter case", () => {
+  const pin = { x: 0.5, y: 0.5, label: "Safe location" };
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-scan-map-pins": {
+      "MAP-FINGERPRINT": [pin],
+      "map-fingerprint": [pin]
+    } }
+  });
+  assert.equal(result.valid, false);
+});
