@@ -8,8 +8,8 @@ export function buildGamingStats(games = [], history = []) {
     if (status === "In Arbeit") stats.inProgress++;
     else if (status === "Abgeschlossen") stats.completed++;
     else stats.notStarted++;
-    const playtime = Number(game?.playtimeMinutes);
-    if (Number.isFinite(playtime) && Number.isInteger(playtime) && playtime > 0) stats.totalPlaytimeMinutes += playtime;
+    const playtime = game?.playtimeMinutes;
+    if (Number.isSafeInteger(playtime) && playtime > 0 && playtime <= 10000000) stats.totalPlaytimeMinutes += playtime;
     const platform = String(game?.platform || "other");
     stats.platforms[platform] = (stats.platforms[platform] || 0) + 1;
     const objectives = Array.isArray(game?.objectives) ? game.objectives : [];
