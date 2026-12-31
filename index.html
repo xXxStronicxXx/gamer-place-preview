@@ -75,7 +75,7 @@
     </aside>
     <main class="main-content" id="home">
       <header class="topbar">
-        <div class="mobile-brand"><span class="brand-symbol">G<span>P</span></span><strong>GAMER PLACE</strong></div>
+        <div class="mobile-brand"><span class="mobile-controller">⌘</span><strong>Gamer Place</strong><button class="mobile-avatar" type="button" id="mobile-open-profile" aria-label="Profil öffnen">GP</button></div>
         <div class="breadcrumb"><span>GAMER PLACE</span><b>/</b> <span id="current-view-label">HOME</span></div>
         <label class="topbar-search"><span aria-hidden="true">⌕</span><input type="search" id="library-search" aria-label="Persönliche Spielebibliothek durchsuchen" placeholder="Meine Games durchsuchen"></label>
         <div class="topbar-actions">
@@ -88,8 +88,8 @@
       <section class="welcome-row">
         <div>
           <p class="eyebrow">DEIN GAMING-ZUHAUSE</p>
-          <h1>Deine Spiele. <em>Dein Fortschritt.</em></h1>
-          <p class="welcome-copy">Alles, was dich als Gamer ausmacht – an einem Ort.</p>
+          <h1>Welcome back!</h1>
+          <p class="welcome-copy">Tracke deine Games, Erfolge und deinen Fortschritt – alles an einem Ort.</p>
         </div>
         <button class="secondary-button" type="button" id="reopen-tutorial"><span>ⓘ</span> Einführung ansehen</button>
       </section>
@@ -106,7 +106,12 @@
         <div class="hero-index">GP <span>—</span> 001</div>
       </section>
 
-      <section class="section-title-row">
+
+      <section class="mobile-library-summary" aria-label="Deine Spielesammlung">
+        <div class="mobile-total-games"><span class="mobile-stat-icon">♧</span><div><small>Total Games</small><strong id="mobile-total-games">0</strong></div></div>
+        <a href="#games" class="mobile-library-link"><span class="mobile-stack-icon">▱</span><strong>Library</strong><span>›</span></a>
+      </section>
+      <section class="section-title-row mobile-hide-status-title">
         <div><p class="eyebrow">DEIN STATUS</p><h2>Spielerübersicht</h2></div>
         <span class="section-meta">DEIN GAMING STATUS</span>
       </section>
@@ -131,6 +136,11 @@
         </article>
       </section>
 
+
+      <section class="mobile-progress-cards" aria-label="Erfolge und Gamerscore">
+        <a class="mobile-progress-card" href="#achievements"><span class="mobile-progress-icon">♜</span><div><strong>Achievements</strong><small id="mobile-achievement-count">0 / 0 unlocked</small><div class="mobile-progress-track"><i id="mobile-achievement-bar"></i></div></div><b id="mobile-achievement-percent">0%</b></a>
+        <a class="mobile-progress-card" href="#achievements"><span class="mobile-progress-icon gamerscore">G</span><div><strong>Gamerscore</strong><small id="mobile-gamerscore-count">0 / 10.000</small><div class="mobile-progress-track"><i id="mobile-gamerscore-bar"></i></div></div><b id="mobile-gamerscore-percent">0%</b></a>
+      </section>
       <section class="rank-progression" id="rewards" aria-labelledby="rank-screen-title">
         <div class="section-title-row"><div><p class="eyebrow">KLASSISCHER AUFSTIEG</p><h2 id="rank-screen-title">Rang & Prestige</h2></div><span class="section-meta">70 LEVEL · 10 PRESTIGE</span></div>
         <div class="rank-command-panel"><div class="rank-command-emblem" id="rank-screen-emblem">Ⅰ</div><div><strong id="rank-screen-level">LEVEL 1 / 70</strong><small id="rank-screen-title-name">REKRUT</small><small id="rank-screen-prestige">PRESTIGE 0 / 10</small><div class="rank-command-track"><span id="rank-screen-progress"></span></div><small id="rank-screen-total-xp">0 XP GESAMT</small></div></div>
@@ -332,8 +342,7 @@
     <a href="#games"><span>▣</span>Games</a>
     <a href="#achievements"><span>🏆</span>Erfolge</a>
     <a href="#community"><span>♧</span>Community</a>
-    <a href="#history"><span>◷</span>History</a>
-    <a href="#settings"><span>⚙</span>Setup</a>
+    <a href="#profile"><span>♙</span>Profile</a>
   </nav>
 
   <div class="modal-backdrop" id="profile-modal" hidden>
