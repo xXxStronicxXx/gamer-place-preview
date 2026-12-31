@@ -703,6 +703,14 @@ test("backup validation accepts valid playtime and rejects invalid playtime", ()
   }
 });
 
+test("backup validation rejects invalid profile fields and oversized profile images", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-profile": { name: "Player", bio: "Ready", avatarStyle: "ghost", background: "forest" } } }).valid, true);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-profile": { name: " ", bio: "" } } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-profile": { name: "Player", bio: "x".repeat(301) } } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-profile": { name: "Player", avatarData: "data:image/png;base64,!" } } }).valid, false);
+});
+
 test("backup validation rejects unknown data keys and duplicate or malformed games", () => {
   const base = { product: "Gamer Place", backupVersion: 1, data: {} };
   assert.equal(validateBackup({ ...base, data: { unexpected: true } }).valid, false);
