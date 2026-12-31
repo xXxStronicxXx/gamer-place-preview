@@ -9,6 +9,7 @@ Projekt: Gamer Place – kostenloses, nicht-kommerzielles Gaming-Projekt
 - Externe Spieledaten und Bilddateien werden technisch und rechtlich getrennt behandelt.
 - Eine API-Lizenz oder Datenbankpartnerschaft ist keine pauschale Lizenz an Marken, Logos, Screenshots oder Cover-Artworks Dritter.
 - Bis eine konkrete Bildnutzung belastbar freigegeben ist, zeigt Gamer Place nur eigene Grafiken und vom jeweiligen Nutzer selbst bereitgestellte Cover.
+- Die im Repository enthaltenen Genre-Motive (SVG) sind eigens für Gamer Place erstellte, franchise-neutrale Illustrationen. Sie dürfen als eigene Projektgrafiken verwendet werden; sie enthalten bewusst keine Publisher-Logos, Figuren oder offiziellen Cover.
 - Keine API-Schlüssel, Client-Secrets oder Access Tokens in Browser-Code, GitHub Pages, öffentlichen Dateien oder Git-Commits.
 
 ## IGDB – verifizierter technischer und vertraglicher Stand
@@ -78,6 +79,7 @@ RAWG nennt Attributionspflichten und Nutzungsgrenzen für den kostenlosen Zugang
 ## Aktueller Umsetzungsstatus
 
 - [x] Trennung von Metadaten und Bildrechten dokumentiert
+- [x] Eigene Genre-SVGs für zusätzliche Spielkategorien ergänzt und als Projektgrafiken dokumentiert
 - [x] Technische IGDB-Sicherheitsanforderungen dokumentiert
 - [x] RAWG als nicht hinreichende pauschale Cover-Freigabe bewertet
 - [x] Client-Vertrag für spätere authentifizierte Katalogsuche vorbereitet und lokal getestet
