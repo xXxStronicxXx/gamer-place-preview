@@ -1,5 +1,10 @@
 # Gamer Place
 
+## Gamer Place v0.83.0
+
+- Smart-Sync-Änderungen werden erst nach erfolgreichem lokalem Speichern übernommen.
+- Bei Speicherfehlern bleibt die bisherige Liste erhalten; Entfernen und Leeren nutzen denselben sicheren Speicherschritt.
+
 ## Gamer Place v0.82.0
 
 - Die Smart-Sync-Übersicht zeigt offene, zu prüfende und bestätigte Dateien getrennt an.
