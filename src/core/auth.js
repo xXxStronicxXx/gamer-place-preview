@@ -1,4 +1,5 @@
 import { AUTH_CONFIGURED, SUPABASE_ANON_KEY, SUPABASE_URL } from "./auth-config.js";
+import { searchExternalGameCatalog } from "./external-catalog.js";
 
 const redirectUrl = () => window.location.origin + window.location.pathname;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -76,6 +77,17 @@ export async function getAuthenticatedUser() {
     return error ? null : data?.user || null;
   } catch {
     return null;
+  }
+}
+
+export async function searchAuthenticatedGameCatalog(query, client = activeAuthClient) {
+  if (!client) return { games: [], error: "not_configured" };
+  try {
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (sessionError || !sessionData?.session?.access_token) return { games: [], error: "unauthorized" };
+    return searchExternalGameCatalog(query, body => client.functions.invoke("game-catalog", { body }));
+  } catch {
+    return { games: [], error: "catalog_unavailable" };
   }
 }
 

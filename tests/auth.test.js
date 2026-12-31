@@ -25,3 +25,26 @@ test("maps common authentication errors to German messages", () => {
   assert.equal(getAuthErrorMessage({ code: "invalid_credentials" }), "E-Mail-Adresse oder Passwort ist nicht korrekt.");
   assert.match(getAuthErrorMessage({ code: "email_not_confirmed" }), /E-Mail-Adresse/);
 });
+
+import { searchAuthenticatedGameCatalog } from "../src/core/auth.js";
+
+test("authenticated catalog search requires a valid session and calls the protected function", async () => {
+  let invoked = null;
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async (name, options) => {
+      invoked = { name, body: options.body };
+      return { data: { games: [{ id: 21, name: "Example" }] }, error: null };
+    } }
+  };
+  const result = await searchAuthenticatedGameCatalog(" Example ", client);
+  assert.deepEqual(invoked, { name: "game-catalog", body: { query: "Example" } });
+  assert.equal(result.error, null);
+  assert.equal(result.games[0].name, "Example");
+});
+
+test("authenticated catalog search fails closed without a session or client", async () => {
+  assert.equal((await searchAuthenticatedGameCatalog("Example", null)).error, "not_configured");
+  const client = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", client)).error, "unauthorized");
+});
