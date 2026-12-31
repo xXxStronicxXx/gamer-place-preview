@@ -64,8 +64,12 @@ function uniqueEntryId(items, prefix, requestedId) {
   const base = normalizedId && normalizedId.length <= 180 ? normalizedId : `${prefix}-${Date.now()}`;
   if (!used.has(base)) return base;
   let suffix = 2;
-  while (used.has(`${base}-${suffix}`)) suffix += 1;
-  return `${base}-${suffix}`;
+  while (true) {
+    const suffixText = `-${suffix}`;
+    const candidate = `${base.slice(0, 180 - suffixText.length)}${suffixText}`;
+    if (!used.has(candidate)) return candidate;
+    suffix += 1;
+  }
 }
 
 export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
