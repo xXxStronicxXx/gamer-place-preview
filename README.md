@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.74.0
+
+- Ungültige Zeitstempel werden bei Spielzeit-Sessions nicht mehr in Gesamtanzahl, Minuten oder Top-Spiele eingerechnet.
+- Statistiken und Game-Hub-Sitzungsliste verwenden damit dieselbe Gültigkeitsregel.
+- Regressionstests decken ungültige Session-Zeitstempel in der Statistik ab.
+
 ## Gamer Place v0.73.0
 
 - Smart-Sync-Fingerprints werden beim Wiederherstellen einheitlich kleingeschrieben; doppelte Einträge, die sich nur durch Groß-/Kleinschreibung unterscheiden, werden zuverlässig erkannt.
