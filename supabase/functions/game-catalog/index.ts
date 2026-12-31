@@ -24,6 +24,7 @@ async function getAccessToken(): Promise<string> {
   const response = await fetch("https://id.twitch.tv/oauth2/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    signal: AbortSignal.timeout(10_000),
     body: new URLSearchParams({
       client_id: clientId,
       client_secret: clientSecret,
@@ -68,6 +69,34 @@ async function readLimitedJson(request: Request, maxBytes: number): Promise<unkn
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+async function readLimitedText(response: Response, maxBytes: number): Promise<string> {
+  const reader = response.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("PROVIDER_RESPONSE_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin") ?? "";
   const cors = corsHeaders(origin);
@@ -104,6 +133,7 @@ Deno.serve(async (request) => {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "text/plain",
       },
+      signal: AbortSignal.timeout(10_000),
       body: `search "${query.replace(/["\\\\]/g, " ")}"; fields id,name,summary,first_release_date,platforms; limit 10;`,
     });
     if (!igdbResponse.ok) {
@@ -113,7 +143,7 @@ Deno.serve(async (request) => {
       }
       return json({ error: "CATALOG_PROVIDER_ERROR" }, 502, cors);
     }
-    const records = await igdbResponse.json();
+    const records = JSON.parse(await readLimitedText(igdbResponse, 256 * 1024));
     if (!Array.isArray(records)) return json({ error: "INVALID_PROVIDER_RESPONSE" }, 502, cors);
 
     const games = records
