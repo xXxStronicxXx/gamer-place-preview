@@ -14,7 +14,7 @@ import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 import { getTopmostDialog, trapDialogTab } from "./core/dialogs.js";
 
 const app = {
-  version: "0.63.0",
+  version: "0.64.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
