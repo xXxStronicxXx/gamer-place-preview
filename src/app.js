@@ -1023,12 +1023,13 @@ function renderGameHubCompletion(game) {
     + achievements.filter(item => item && item.unlocked === true).length;
   const percent = total ? Math.round((completed / total) * 100) : 0;
   const value = document.querySelector("#game-hub-completion");
-  const bar = document.querySelector("#game-hub-completion-bar");
+  const progress = document.querySelector("#game-hub-completion-bar");
   if (value) value.textContent = total ? `${percent}%` : "Noch offen";
-  if (bar) {
-    bar.style.width = `${percent}%`;
-    bar.setAttribute("aria-valuenow", String(percent));
-    bar.setAttribute("aria-valuetext", total ? `${percent} Prozent abgeschlossen` : "Noch keine Ziele oder Erfolge erfasst");
+  if (progress) {
+    progress.setAttribute("aria-valuenow", String(percent));
+    progress.setAttribute("aria-valuetext", total ? `${percent} Prozent abgeschlossen` : "Noch keine Ziele oder Erfolge erfasst");
+    const fill = progress.querySelector(".game-hub-completion-fill");
+    if (fill) fill.style.width = `${percent}%`;
   }
 }
 
