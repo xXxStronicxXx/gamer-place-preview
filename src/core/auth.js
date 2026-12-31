@@ -10,7 +10,7 @@ export function validateAuthInput(input = {}, { requirePassword = false } = {}) 
   const email = input.email;
   const password = typeof input.password === "string" ? input.password : "";
   const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
-  if (typeof email !== "string") return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
+  if (typeof email !== "string" || email.length > 254) return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
   const normalizedEmail = email.trim().toLowerCase();
   const hasPassword = Object.prototype.hasOwnProperty.call(input, "password");
   if (requirePassword && !hasPassword) return { valid: false, message: "Bitte gib dein Passwort ein." };
