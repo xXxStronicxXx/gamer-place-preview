@@ -28,3 +28,53 @@ test("cloud preview remains non-destructive and requires stable game UUIDs", () 
   assert.equal(result.valid, false);
   assert.match(result.errors.join(" "), /Cloud-UUID/);
 });
+
+
+test("cloud preview rejects non-string and unsafe local IDs without coercion", () => {
+  const userId = "123e4567-e89b-42d3-a456-426614174000";
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  for (const id of [hostile, "local-1 ", "__proto__", "constructor"]) {
+    const result = buildCloudSyncPreview({
+      userId,
+      games: [{ id, name: "Example", platform: "xbox" }],
+      gameIdMap: { "local-1": "123e4567-e89b-42d3-a456-426614174001" }
+    });
+    assert.equal(result.valid, false);
+  }
+  assert.equal(coerced, false);
+});
+
+test("cloud preview rejects object-valued mappings and duplicate UUIDs ignoring case", () => {
+  const userId = "123e4567-e89b-42d3-a456-426614174000";
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  const invalid = buildCloudSyncPreview({
+    userId, games: [{ id: "local-1", name: "Example", platform: "xbox" }],
+    gameIdMap: { "local-1": hostile }
+  });
+  assert.equal(invalid.valid, false);
+  const duplicate = buildCloudSyncPreview({
+    userId,
+    games: [
+      { id: "local-1", name: "One", platform: "xbox" },
+      { id: "local-2", name: "Two", platform: "xbox" }
+    ],
+    gameIdMap: {
+      "local-1": "123e4567-e89b-42d3-a456-426614174001",
+      "local-2": "123E4567-E89B-42D3-A456-426614174001"
+    }
+  });
+  assert.equal(duplicate.valid, false);
+  assert.equal(coerced, false);
+});
+
+test("cloud preview does not use inherited mapping properties", () => {
+  const mapping = Object.create({ "local-1": "123e4567-e89b-42d3-a456-426614174001" });
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{ id: "local-1", name: "Example", platform: "xbox" }],
+    gameIdMap: mapping
+  });
+  assert.equal(result.valid, false);
+});
