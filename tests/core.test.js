@@ -719,3 +719,39 @@ test("backup validation rejects malformed gaming history records", () => {
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": [{ id: "bad", title: "No type", source: "manual" }] } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": [{ id: "h1", title: "Valid note", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00Z", gameId: null, dedupeKey: null, details: "" }] } }).valid, true);
 });
+
+
+import { buildGamingStats } from "../src/core/stats.js";
+
+test("gaming statistics aggregate game status, objectives, achievements and platforms", () => {
+  const stats = buildGamingStats([
+    { id:"a",platform:"xbox",progress:"In Arbeit",objectives:[{done:true},{done:false}],achievements:[{gamerscore:50,unlocked:true},{gamerscore:100,unlocked:false}] },
+    { id:"b",platform:"pc",progress:"Abgeschlossen",objectives:[{done:true}],achievements:[{gamerscore:25,unlocked:true}] },
+    { id:"c",platform:"xbox",progress:"Nicht begonnen" }
+  ], []);
+  assert.equal(stats.totalGames,3);
+  assert.equal(stats.inProgress,1);
+  assert.equal(stats.completed,1);
+  assert.equal(stats.notStarted,1);
+  assert.equal(stats.totalObjectives,3);
+  assert.equal(stats.completedObjectives,2);
+  assert.equal(stats.objectivePercent,67);
+  assert.equal(stats.totalAchievements,3);
+  assert.equal(stats.unlockedAchievements,2);
+  assert.equal(stats.unlockedGamerscore,75);
+  assert.equal(stats.totalGamerscore,175);
+  assert.equal(stats.achievementPercent,67);
+  assert.deepEqual(stats.platforms.map(item=>[item.name,item.count]),[["Xbox",2],["PC",1]]);
+});
+
+test("gaming statistics tolerate missing data and do not mutate source arrays", () => {
+  const games=[{id:"x",platform:"xbox",progress:"Unknown",objectives:"bad",achievements:null}];
+  const stats=buildGamingStats(games,[{occurredAt:"not-a-date"}]);
+  assert.equal(stats.totalGames,1);
+  assert.equal(stats.notStarted,1);
+  assert.equal(stats.totalObjectives,0);
+  assert.equal(stats.totalAchievements,0);
+  assert.equal(stats.activeDays,0);
+  assert.equal(stats.completionPercent,0);
+  assert.deepEqual(games[0].objectives,"bad");
+});
