@@ -1,5 +1,14 @@
 # Gamer Place
 
+## Gamer Place v0.39.9
+
+- Spielekatalog von 12 auf über 100 kuratierte Titel erweitert, inklusive Xbox-, PlayStation-, PC- und Nintendo-Auswahl.
+- Alternative Namen und gängige Kürzel werden erkannt (z. B. GTA 6, MW3, RDR2 und Pokémon Arceus).
+- Die Suche ignoriert Groß-/Kleinschreibung, Akzente und Satzzeichen; exakte Treffer werden priorisiert.
+- Vorschläge zeigen unterstützte Plattformen an und wählen bei einem eindeutigen Katalogtreffer eine passende Plattform vor.
+- Katalogdaten und Plattformlisten sind unveränderlich; Suchlimit ist begrenzt.
+
+
 Dein persönlicher Gaming-Hub für Spielebibliothek, Spielziele, Erfolge, Gamerscore, Rangsystem und Gaming-History.
 
 ## Aktueller Entwicklungsstand — v0.39.8
