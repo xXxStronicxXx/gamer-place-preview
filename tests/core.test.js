@@ -1162,3 +1162,15 @@ test("gaming history date filters can be used independently", () => {
   assert.deepEqual(filterHistoryEvents(events, { from: "2026-12-20" }).map(event => event.id), ["recent"]);
   assert.deepEqual(filterHistoryEvents(events, { to: "2026-12-10" }).map(event => event.id), ["old"]);
 });
+
+ 
+test("gaming statistics safely group malformed and prototype-like platforms as other", () => {
+  const stats = buildGamingStats([
+    { id: "a", platform: "__proto__" },
+    { id: "b", platform: "constructor" },
+    { id: "c", platform: "toString" },
+    { id: "d", platform: "xbox" }
+  ], []);
+  assert.deepEqual(stats.platforms.map(item => [item.id, item.count]), [["other", 3], ["xbox", 1]]);
+  assert.equal(stats.platforms.reduce((sum, item) => sum + item.count, 0), 4);
+});

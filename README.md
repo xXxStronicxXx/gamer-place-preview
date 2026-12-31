@@ -1,3 +1,11 @@
+## Gamer Place v0.99.5 – Statistik- und Plattformvalidierung
+
+- Die Statistik-Auswertung akzeptiert nur bekannte Plattformkennungen.
+- Unbekannte oder manipulierte Plattformwerte werden unter „Andere“ zusammengefasst.
+- Die interne Plattformzählung verwendet ein prototypfreies Objekt; Namen wie `__proto__`, `constructor` oder `toString` können die Zählung nicht mehr verfälschen.
+- Ein Regressionstest prüft manipulierte Plattformwerte und die vollständige Summe der Plattformzahlen.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.5 angehoben.
+
 ## Gamer Place v0.99.4 – Rangsystem-Validierung
 
 - Rangdaten normalisieren jetzt auch fehlerhafte Eingaben wie `null`, Arrays und primitive Werte sicher.

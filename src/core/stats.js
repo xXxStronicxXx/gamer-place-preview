@@ -16,7 +16,7 @@ export function getGamePlaySessions(history = [], gameId, limit = 8) {
 export function buildGamingStats(games = [], history = []) {
   const list = Array.isArray(games) ? games : [];
   const events = Array.isArray(history) ? history : [];
-  const stats = { totalGames:list.length, inProgress:0, completed:0, notStarted:0, totalObjectives:0, completedObjectives:0, totalAchievements:0, unlockedAchievements:0, totalGamerscore:0, unlockedGamerscore:0, totalPlaytimeMinutes:0, playSessions:0, sessionMinutes:0, platforms:{}, activeDays:new Set(), recentEvents:0 };
+  const stats = { totalGames:list.length, inProgress:0, completed:0, notStarted:0, totalObjectives:0, completedObjectives:0, totalAchievements:0, unlockedAchievements:0, totalGamerscore:0, unlockedGamerscore:0, totalPlaytimeMinutes:0, playSessions:0, sessionMinutes:0, platforms:Object.create(null), activeDays:new Set(), recentEvents:0 };
   for (const game of list) {
     const status = game?.progress || "Nicht begonnen";
     if (status === "In Arbeit") stats.inProgress++;
@@ -24,7 +24,7 @@ export function buildGamingStats(games = [], history = []) {
     else stats.notStarted++;
     const playtime = game?.playtimeMinutes;
     if (Number.isSafeInteger(playtime) && playtime > 0 && playtime <= 10000000) stats.totalPlaytimeMinutes += playtime;
-    const platform = String(game?.platform || "other");
+    const platform = ["xbox", "playstation", "pc", "nintendo", "other"].includes(game?.platform) ? game.platform : "other";
     stats.platforms[platform] = (stats.platforms[platform] || 0) + 1;
     const objectives = Array.isArray(game?.objectives) ? game.objectives : [];
     stats.totalObjectives += objectives.length;
