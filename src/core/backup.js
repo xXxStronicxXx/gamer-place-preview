@@ -2,6 +2,7 @@ import { validateGameCover, validateProfile } from "./validation.js";
 import { normalizeScanBatch } from "./smart-sync.js";
 import { createHistoryEvent, MAX_HISTORY_EVENTS } from "./history.js";
 import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME } from "./library.js";
+import { isValidScanMapPin } from "./scan-map-data.js";
 
 const BACKUP_KEYS = new Set(["gamer-place-demo-games","gamer-place-demo-profile","gamer-place-demo-history","gamer-place-demo-feedback","gamer-place-tutorial-complete","gamer-place-settings","gamer-place-smart-sync-batch","gamer-place-cloud-game-id-map","gamer-place-scan-map-pins","gamer-place-rank-state"]);
 const BACKUP_KEYS_SET = BACKUP_KEYS;
@@ -46,11 +47,7 @@ export function validateBackup(backup) {
     const pinGroups = data["gamer-place-scan-map-pins"];
     if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.keys(pinGroups).length > MAX_GAMES || Object.values(pinGroups).reduce((total, pins) => total + (Array.isArray(pins) ? pins.length : 0), 0) > 10000 || Object.entries(pinGroups).some(([fingerprint, pins]) =>
       !fingerprint || fingerprint.length > 500 || !Array.isArray(pins) || pins.length > 500 ||
-      pins.some(pin => !pin || typeof pin !== "object" || !Number.isFinite(pin.x) || pin.x < 0 || pin.x > 1 ||
-        !Number.isFinite(pin.y) || pin.y < 0 || pin.y > 1 || typeof pin.label !== "string" ||
-        pin.label.trim().length < 1 || pin.label.length > 80 ||
-        (pin.gameId !== undefined && (typeof pin.gameId !== "string" || pin.gameId.length > 120)) ||
-        (pin.gameName !== undefined && (typeof pin.gameName !== "string" || pin.gameName.length > 100)))
+      pins.some(pin => !isValidScanMapPin(pin))
     )) return { valid: false, message: "Die Karten-Pins im Backup sind ungültig." };
   }
   if (data["gamer-place-cloud-game-id-map"] !== undefined) {
