@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.47.0
+
+- Mobile Hauptnavigation auf vier Ziele reduziert und an die Referenz angepasst: Home, Spiele, Community und Profil.
+- Profil öffnet weiterhin direkt den bestehenden Profil-Dialog; Erfolge bleiben über Spiele- und Desktop-Navigation erreichbar.
+- Service-Worker-Cache und interne App-Version auf v0.47.0 angehoben.
+
 ## Gamer Place v0.46.0
 
 - Dashboard-Komposition stärker an die bereitgestellte Xbox-Referenz angenähert: kompaktere linke Navigation, breiter Hero-Bereich, fünf kompakte Weiterspielen-Kacheln und rechte Informationsleiste.
