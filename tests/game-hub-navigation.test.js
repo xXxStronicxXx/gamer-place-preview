@@ -26,7 +26,8 @@ test('Game Hub active navigation state is visible and accessible', () => {
 
 test('Game Hub section buttons retain smooth scrolling and active state updates', () => {
   assert.match(app, /target\.scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/);
-  assert.match(app, /button\.classList\.toggle\("is-active", active\)/);\n  assert.match(app, /setActiveSection\(target\.id\)/);
+  assert.match(app, /button\.classList\.toggle\("is-active", active\)/);
+  assert.match(app, /setActiveSection\(target\.id\)/);
 });
 
 test('app and offline cache use release version 0.89.0', () => {
