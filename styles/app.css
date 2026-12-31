@@ -1895,3 +1895,46 @@ body{background:radial-gradient(ellipse at 68% -12%,#1a3827 0,transparent 34%),#
   .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bottom-callout{margin-top:20px}
 }
+
+
+/* Gamer Place v0.48.0 — refined four-tab mobile navigation */
+@media(max-width:760px){
+  .mobile-nav{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:center!important;
+    gap:4px!important;
+    min-height:74px!important;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;
+    box-shadow:0 -12px 32px #0007!important;
+    backdrop-filter:blur(18px);
+  }
+  .mobile-nav a{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:4px!important;
+    min-width:0!important;
+    min-height:52px!important;
+    padding:5px 2px!important;
+    border-radius:11px!important;
+    color:#91a19a!important;
+    font-size:9px!important;
+    font-weight:700!important;
+    letter-spacing:.01em!important;
+    line-height:1.1!important;
+  }
+  .mobile-nav a span{
+    display:block!important;
+    font-size:20px!important;
+    line-height:1!important;
+  }
+  .mobile-nav a.active{
+    background:linear-gradient(145deg,#173522,#101c14)!important;
+    color:#a4f0ae!important;
+  }
+  .mobile-nav a.active:after{display:none!important}
+  .mobile-nav a:focus-visible{outline:2px solid #70e184;outline-offset:2px}
+  .main-content{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+}
