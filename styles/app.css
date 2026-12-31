@@ -1208,3 +1208,72 @@ body{background:#06090b;color:var(--text);font-family:Inter,ui-sans-serif,system
  .assistant-launcher{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
 @media(max-width:390px){.library-cover-art{height:155px}.game-tile{min-height:165px}.overview-card{padding:11px}}
+
+
+/* Mobile home — rebuilt against the supplied Gamer Place phone reference */
+@media(max-width:760px){
+ body{background:#050708!important}
+ .main-content{padding:0 15px calc(88px + env(safe-area-inset-bottom))!important}
+ .topbar{height:66px!important;margin:0 -15px 0!important;padding:0 18px!important;background:linear-gradient(180deg,#0a0e10,#070a0c)!important;border-bottom:1px solid #1e292e!important}
+ .mobile-brand{width:100%;display:flex!important;align-items:center;gap:11px!important}
+ .mobile-controller{width:38px;height:34px;display:grid;place-items:center;color:#75e28b;font-size:30px;font-weight:900;line-height:1;text-shadow:0 0 15px #60d87955}
+ .mobile-brand strong{font-size:21px!important;letter-spacing:-.04em!important;font-weight:760!important;color:#f4f7f5}
+ .mobile-avatar{margin-left:auto;width:37px;height:37px;border-radius:50%;border:2px solid #76dc88;background:radial-gradient(circle at 30% 25%,#52645a,#101b16 68%);color:#e8f7eb;font-weight:800;font-size:11px}
+ .welcome-row{position:relative;display:block!important;min-height:196px;margin:0 -15px 0!important;padding:33px 21px 20px!important;overflow:hidden;background:linear-gradient(90deg,#05090cf2 0%,#060b0edb 48%,#07100c66 100%),url("../assets/hero-ops.svg") 66% 38%/cover!important;border-bottom:1px solid #24332e}
+ .welcome-row:after{content:"";position:absolute;inset:auto 0 0;height:65px;background:linear-gradient(0deg,#050708,transparent);pointer-events:none}
+ .welcome-row>div{position:relative;z-index:1;max-width:80%}
+ .welcome-row .eyebrow{display:none!important}
+ .welcome-row h1{font-size:32px!important;line-height:1.04!important;letter-spacing:-.04em!important;margin:0 0 10px!important;color:#f5f7f6}
+ .welcome-row h1 em{display:none}
+ .welcome-copy{font-size:12px!important;line-height:1.5!important;max-width:265px;color:#c3ccca!important}
+ .welcome-row .secondary-button{position:relative;z-index:2;margin-top:12px!important;min-height:34px!important;padding:0 11px!important;font-size:10px!important}
+ .hero-panel{display:none!important}
+ .mobile-library-summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:0 0 27px!important;padding:17px 15px!important;min-height:104px;border:1px solid #30383c;border-radius:14px;background:linear-gradient(145deg,#191d20,#111517 70%);box-shadow:0 12px 25px #0005}
+ .mobile-total-games{display:flex;align-items:center;gap:13px;min-width:0}
+ .mobile-stat-icon{font-size:38px;color:#f2f5f3;line-height:1}
+ .mobile-total-games small{display:block;color:#b5c0c0;font-size:11px;font-weight:650}
+ .mobile-total-games strong{display:block;font-size:35px;line-height:1.05;letter-spacing:-.04em}
+ .mobile-library-link{display:flex;align-items:center;gap:9px;padding-left:13px;border-left:1px solid #41494c;color:#f1f5f2;text-decoration:none}
+ .mobile-library-link strong{font-size:12px}
+ .mobile-library-link>span:last-child{font-size:27px;color:#aab5b4}
+ .mobile-stack-icon{font-size:28px;color:#70dc85}
+ .mobile-hide-status-title{display:none!important}
+ .overview-grid{display:none!important}
+ .recent-heading{margin:0 0 12px!important;display:flex;align-items:center}
+ .recent-heading .eyebrow{display:none}
+ .recent-heading h2{font-size:22px!important}
+ .recent-heading .text-link{font-size:11px;color:#75df89}
+ .recent-games{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 24px!important}
+ .recent-game-list{display:contents!important}
+ .game-tile{position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0;min-height:0!important;height:auto;aspect-ratio: .73;padding:0!important;border-radius:10px!important;overflow:hidden;border:1px solid #384449!important;background:#10171a!important}
+ .game-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#030607f5 0%,#0306078c 36%,transparent 78%);z-index:0}
+ .game-tile .game-art-label{position:absolute;z-index:1;top:8px;left:8px;font-size:7px;letter-spacing:.13em;color:#d4e5d7}
+ .game-tile>div:last-child{position:relative;z-index:1;padding:8px!important}
+ .game-tile .game-status{display:none!important}
+ .game-tile h3{font-size:10px!important;line-height:1.18!important;margin:0 0 5px!important;overflow-wrap:anywhere}
+ .game-tile p{font-size:8px!important;line-height:1.25!important;margin:0!important;color:#b5c0be}
+ .game-placeholder-one{background-image:url("../assets/hero-ops.svg")!important;background-position:60% center!important;background-size:cover!important}
+ .game-placeholder-two{background-image:url("../assets/art-fantasy.svg")!important;background-position:center!important;background-size:cover!important}
+ .game-art-racing{background-image:url("../assets/art-racing.svg")!important;background-position:center!important;background-size:cover!important}
+ .game-art-fantasy{background-image:url("../assets/art-fantasy.svg")!important;background-position:center!important;background-size:cover!important}
+ .game-art-urban{background-image:url("../assets/hero-ops.svg")!important;background-position:60% center!important;background-size:cover!important}
+ .activity-tile{display:none!important}
+ .mobile-progress-cards{display:grid!important;gap:10px;margin:0 0 27px}
+ .mobile-progress-card{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:90px;padding:13px;border:1px solid #30383c;border-radius:13px;background:linear-gradient(145deg,#191d20,#111517);color:#f4f7f5;text-decoration:none;box-shadow:0 10px 24px #0004}
+ .mobile-progress-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#24292c;color:#e8eeeb;font-size:29px}
+ .mobile-progress-icon.gamerscore{font-weight:900;font-size:25px;border:3px solid #596469}
+ .mobile-progress-card>div strong{display:block;font-size:14px;margin-bottom:3px}
+ .mobile-progress-card>div small{display:block;color:#aab4b4;font-size:10px;margin-bottom:9px}
+ .mobile-progress-card>b{font-size:19px;text-align:right}
+ .mobile-progress-track{height:7px;background:#3a4144;border-radius:20px;overflow:hidden}
+ .mobile-progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#56d66f,#8bed98);border-radius:20px}
+ .rank-progression{display:none!important}
+ .games-library,.gaming-history,.smart-sync-center,.settings-center,.support-center{margin-top:22px!important}
+ .mobile-nav{left:0!important;right:0!important;bottom:0!important;border-radius:18px 18px 0 0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;background:rgba(9,13,15,.97)!important}
+ .mobile-nav a{font-size:9px!important;min-height:49px!important}
+ .mobile-nav a span{font-size:19px!important}
+ .assistant-launcher{display:none!important}
+}
+@media(min-width:761px){
+ .mobile-library-summary,.mobile-progress-cards{display:none!important}
+}
