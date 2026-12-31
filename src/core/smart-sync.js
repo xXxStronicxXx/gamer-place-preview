@@ -19,7 +19,8 @@ export function createScanBatch(id = `scan-${Date.now()}`) {
 }
 
 export function addScanFiles(batch, files) {
-  const current = batch && Array.isArray(batch.items) ? batch : createScanBatch();
+  const source = batch && Array.isArray(batch.items) ? batch : createScanBatch();
+  const current = { ...source, items: source.items.filter(item => item && typeof item === "object" && !Array.isArray(item)) };
   const next = [...current.items];
   const rejected = [];
   const seen = new Set(next.map(item => item.fingerprint));
@@ -40,7 +41,7 @@ export function addScanFiles(batch, files) {
 }
 
 export function setScanDetection(batch, itemId, detection) {
-  if (!batch || !Array.isArray(batch.items) || !batch.items.some(item => item.id === itemId)) return batch;
+  if (!batch || !Array.isArray(batch.items) || !batch.items.some(item => item && typeof item === "object" && item.id === itemId)) return batch;
   const allowed = detection && typeof detection === "object" && !Array.isArray(detection) ? detection : {};
   const confidence = allowed.confidence;
   return { ...batch, items: batch.items.map(item => item.id === itemId ? {
@@ -54,12 +55,13 @@ export function setScanDetection(batch, itemId, detection) {
 
 export function getScanBatchSummary(batch) {
   const items = Array.isArray(batch?.items) ? batch.items : [];
-  return { total: items.length, pending: items.filter(item => item.status === "pending").length, review: items.filter(item => item.status === "review").length, confirmed: items.filter(item => item.status === "confirmed").length };
+  const validItems = items.filter(item => item && typeof item === "object" && !Array.isArray(item));
+  return { total: validItems.length, pending: validItems.filter(item => item.status === "pending").length, review: validItems.filter(item => item.status === "review").length, confirmed: validItems.filter(item => item.status === "confirmed").length };
 }
 
 export function removeScanItem(batch, itemId) {
   if (!batch || !Array.isArray(batch.items)) return batch;
-  return { ...batch, items: batch.items.filter(item => item.id !== itemId) };
+  return { ...batch, items: batch.items.filter(item => !item || typeof item !== "object" || item.id !== itemId) };
 }
 
 export function clearScanBatch(batch) {
