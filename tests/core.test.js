@@ -743,6 +743,14 @@ test("backup validation rejects invalid profile fields and oversized profile ima
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-profile": { name: "Player", avatarData: "data:image/png;base64,!" } } }).valid, false);
 });
 
+test("backup validation rejects malformed Smart Sync metadata", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  const validItem = { id: "scan-1", name: "shot.png", fingerprint: "shot.png:100:image/png:1", type: "image/png", size: 100, status: "pending" };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: [validItem] } } }).valid, true);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: [{ ...validItem, name: " " }] } } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-smart-sync-batch": { id: "batch-1", items: Array(31).fill(validItem) } } }).valid, false);
+});
+
 test("backup validation rejects unknown data keys and duplicate or malformed games", () => {
   const base = { product: "Gamer Place", backupVersion: 1, data: {} };
   assert.equal(validateBackup({ ...base, data: { unexpected: true } }).valid, false);
