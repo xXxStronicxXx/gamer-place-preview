@@ -116,3 +116,10 @@ test("merges online suggestions without replacing curated matches or duplicating
   assert.equal(merged[2].source, "igdb");
   assert.deepEqual(merged[2].platforms, []);
 });
+
+test("external catalog bounds record and platform scanning", () => {
+  const oversizedPlatforms = normalizeExternalGame({ id: 20, name: "Game", platforms: [...Array(100).fill(0), 49] });
+  assert.deepEqual(oversizedPlatforms.platforms, []);
+  const rows = [...Array(500).fill(null), { id: 21, name: "Beyond scan cap" }];
+  assert.deepEqual(normalizeExternalGameResults(rows), []);
+});
