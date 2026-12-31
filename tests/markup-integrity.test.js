@@ -20,8 +20,8 @@ test("mobile profile navigation opens the profile dialog instead of navigating t
 });
 
 test("all in-page navigation links resolve or use the known profile modal hash", () => {
-  const ids = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
-  const targets = [...html.matchAll(/\\bhref="#([^"]+)"/g)].map(match => match[1]);
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  const targets = [...html.matchAll(/\bhref="#([^"]+)"/g)].map(match => match[1]);
   const missing = [...new Set(targets.filter(target => !ids.has(target)))];
   assert.deepEqual(missing, ["profile"], "the profile link is the only intentional modal hash");
 });
