@@ -198,7 +198,7 @@ test("manual achievement removal deletes only the selected entry", () => {
 });
 
 
-import { addHistoryEvent, createHistoryEvent, filterHistoryEvents } from "../src/core/history.js";
+import { addHistoryEvent, createHistoryEvent, filterHistoryEvents, MAX_HISTORY_EVENTS } from "../src/core/history.js";
 
 test("gaming history validates events and normalizes timestamps", () => {
   const result = createHistoryEvent({
@@ -672,4 +672,20 @@ test("backup validation rejects excessive history and feedback collections", () 
   const base = { product: "Gamer Place", backupVersion: 1, data: {} };
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": Array(10001).fill({}) } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": Array(1001).fill({}) } }).valid, false);
+});
+
+
+test("gaming history validates stable event and game identifiers", () => {
+  assert.equal(createHistoryEvent({ title: "Note", type: "note" }, "").valid, false);
+  assert.equal(createHistoryEvent({ title: "Note", type: "note", gameId: 7 }, "h1").valid, false);
+  assert.equal(createHistoryEvent({ title: "Note", type: "note", gameId: "x".repeat(121) }, "h1").valid, false);
+  assert.equal(createHistoryEvent({ title: "Note", type: "note" }, "x".repeat(181)).valid, false);
+});
+
+test("gaming history refuses additions after its safe event limit", () => {
+  const events = Array.from({ length: MAX_HISTORY_EVENTS }, (_, index) => ({ id: String(index) }));
+  const result = addHistoryEvent(events, { title: "New event", type: "note" }, "last");
+  assert.equal(result.added, false);
+  assert.equal(result.reason, "limit");
+  assert.equal(result.events, events);
 });
