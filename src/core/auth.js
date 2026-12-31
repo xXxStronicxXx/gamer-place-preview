@@ -97,7 +97,11 @@ export async function askGamingAssistant({ message, context } = {}) {
     : { error: "ai_unavailable" };
 }
 
-export function isAuthConfigured() {\n  return AUTH_CONFIGURED === true;\n}\n\nexport function initAuthUI({ openOnStart = false } = {}) {
+export function isAuthConfigured() {
+  return AUTH_CONFIGURED === true;
+}
+
+export function initAuthUI({ openOnStart = false } = {}) {
   const modal = document.querySelector("#auth-modal");
   const openButton = document.querySelector("#open-auth");
   const closeButton = document.querySelector("#close-auth");
