@@ -15,7 +15,7 @@ const HISTORY_TYPES = new Set([
 const HISTORY_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 
 function safeDate(value, fallback = null) {
-  if ((typeof value !== "string" && typeof value !== "number") || !value) return fallback;
+  if ((typeof value !== "string" && typeof value !== "number") || value === "") return fallback;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
 }
@@ -155,7 +155,7 @@ export function buildCloudSyncPreview(input = {}) {
       continue;
     }
     const rawDedupeKey = textValue(event?.dedupeKey);
-    const dedupeKey = rawDedupeKey && rawDedupeKey.trim() === rawDedupeKey ? rawDedupeKey.slice(0, 180) : null;
+    const dedupeKey = rawDedupeKey && rawDedupeKey.trim() === rawDedupeKey && rawDedupeKey.length <= 180 ? rawDedupeKey : null;
     if (dedupeKey && seenHistoryDedupeKeys.has(dedupeKey)) {
       warnings.push("Ein doppelter Verlaufseintrag wurde anhand seines Deduplizierungsschlüssels ausgelassen.");
       continue;
