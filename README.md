@@ -1,5 +1,13 @@
 # Gamer Place
 
+## Gamer Place v0.39.10
+
+- Im Game Hub kann für jedes Spiel ein eigenes Coverbild (JPG, PNG oder WebP bis 350 KB) hinzugefügt oder entfernt werden.
+- Eigene Cover werden lokal am jeweiligen Spieleintrag gespeichert und in der Bibliothek angezeigt.
+- Backup-Wiederherstellung prüft Cover-Daten vor dem Import; unsichere oder zu große Bilddaten werden abgewiesen.
+- Cover-Validierung und erlaubte Bildformate sind durch Tests abgesichert.
+
+
 ## Gamer Place v0.39.9
 
 - Spielekatalog von 12 auf über 100 kuratierte Titel erweitert, inklusive Xbox-, PlayStation-, PC- und Nintendo-Auswahl.
