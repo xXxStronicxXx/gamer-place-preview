@@ -62,8 +62,16 @@ export function filterHistoryEvents(events, filters = {}) {
   const gameId = String(filters.gameId || "");
   const source = String(filters.source || "");
   const query = String(filters.query || "").trim().toLocaleLowerCase();
-  const from = filters.from ? new Date(`${filters.from}T00:00:00`).getTime() : -Infinity;
-  const to = filters.to ? new Date(`${filters.to}T00:00:00`).getTime() + 86400000 : Infinity;
+  const localDayBoundary = (value, addDays = 0) => {
+    if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    date.setDate(date.getDate() + addDays);
+    return date.getTime();
+  };
+  const from = filters.from ? (localDayBoundary(filters.from) ?? -Infinity) : -Infinity;
+  const to = filters.to ? (localDayBoundary(filters.to, 1) ?? Infinity) : Infinity;
   return events.filter(event =>
     event && typeof event === "object" &&
     typeof event.title === "string" && event.title.trim().length > 0 &&
