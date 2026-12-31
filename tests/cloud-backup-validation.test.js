@@ -133,3 +133,20 @@ test("backup validation rejects padded rank award and tutorial identifiers", () 
   });
   assert.equal(valid.valid, true);
 });
+
+
+test("backup validation rejects blank and padded scan-map fingerprint keys", () => {
+  const pin = { x: 0.5, y: 0.5, label: "Safe location" };
+  for (const fingerprint of [" ", " map-fingerprint "]) {
+    const result = validateBackup({
+      ...base,
+      data: { "gamer-place-scan-map-pins": { [fingerprint]: [pin] } }
+    });
+    assert.equal(result.valid, false);
+  }
+  const valid = validateBackup({
+    ...base,
+    data: { "gamer-place-scan-map-pins": { "map-fingerprint": [pin] } }
+  });
+  assert.equal(valid.valid, true);
+});
