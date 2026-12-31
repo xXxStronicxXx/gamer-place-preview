@@ -5,7 +5,7 @@ const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export function validateScanFile(file) {
   if (!file || typeof file !== "object" || Array.isArray(file) || typeof file.type !== "string" || !ALLOWED_TYPES.has(file.type)) return { valid: false, reason: "type" };
-  if (!Number.isFinite(file.size) || file.size <= 0 || file.size > MAX_SCAN_FILE_BYTES) return { valid: false, reason: "size" };
+  if (!Number.isSafeInteger(file.size) || file.size <= 0 || file.size > MAX_SCAN_FILE_BYTES) return { valid: false, reason: "size" };
   return { valid: true };
 }
 
@@ -77,7 +77,7 @@ export function normalizeScanBatch(input) {
     if (!item || typeof item.id !== "string" || !item.id.trim() || item.id.length > 80 ||
       typeof item.name !== "string" || typeof item.fingerprint !== "string" ||
       !item.fingerprint.trim() || item.fingerprint.trim().length > 500 ||
-      !ALLOWED_TYPES.has(item.type) || !Number.isFinite(item.size) ||
+      !ALLOWED_TYPES.has(item.type) || !Number.isSafeInteger(item.size) ||
       item.size <= 0 || item.size > MAX_SCAN_FILE_BYTES ||
       !["pending", "review", "confirmed"].includes(item.status)) continue;
     const id = item.id.trim().slice(0, 80);
