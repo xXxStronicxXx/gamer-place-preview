@@ -97,7 +97,7 @@ export async function askGamingAssistant({ message, context } = {}) {
     : { error: "ai_unavailable" };
 }
 
-export function initAuthUI() {
+export function initAuthUI({ openOnStart = false } = {}) {
   const modal = document.querySelector("#auth-modal");
   const openButton = document.querySelector("#open-auth");
   const closeButton = document.querySelector("#close-auth");
@@ -154,7 +154,7 @@ export function initAuthUI() {
     setMode(mode);
     email.focus();
   };
-  const close = () => { modal.hidden = true; openButton.focus(); };
+  const close = () => { modal.hidden = true; openButton.focus(); document.dispatchEvent(new CustomEvent("gamerplace:auth-closed")); };
   openButton.addEventListener("click", open);
   closeButton?.addEventListener("click", close);
   modal.addEventListener("click", event => { if (event.target === modal) close(); });
@@ -181,17 +181,22 @@ export function initAuthUI() {
       if (client) {
         const { data } = await client.auth.getSession();
         updateAccountUI(data.session?.user || null);
+        if (openOnStart && !data.session?.user) document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
         const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
           updateAccountUI(session?.user || null);
           if (session?.user && mode === "reset") showStatus("E-Mail bestätigt. Du kannst jetzt dein neues Passwort speichern.", "success");
         });
         authSubscription = listener.subscription;
-      } else updateAccountUI(null);
+      } else {
+        updateAccountUI(null);
+        if (openOnStart) document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
+      }
       setMode(mode);
     } catch (error) {
       configured = false;
       updateAccountUI(null);
       showStatus("Die Authentifizierung konnte nicht geladen werden. Bitte versuche es später erneut.", "error");
+      if (openOnStart) document.addEventListener("gamerplace:splash-finished", () => window.setTimeout(open, 220), { once: true });
     }
   })();
 

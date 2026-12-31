@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.55.0",
+  version: "0.56.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1396,10 +1396,14 @@ async function registerOfflineSupport() {
 function finishStartupScreen() {
   const splash = document.querySelector("#app-splash");
   if (!splash) return;
-  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1050;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const delay = reduced ? 180 : 2050;
   window.setTimeout(() => {
     splash.classList.add("is-leaving");
-    window.setTimeout(() => splash.remove(), 600);
+    window.setTimeout(() => {
+      splash.remove();
+      document.dispatchEvent(new CustomEvent("gamerplace:splash-finished"));
+    }, reduced ? 80 : 650);
   }, delay);
 }
 
@@ -1637,7 +1641,7 @@ function init() {
   document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
   initFeaturedDiscoveries();
-  initAuthUI();
+  initAuthUI({ openOnStart: true });
   initSettings();
   initProfile();
   document.querySelector("#mobile-open-profile")?.addEventListener("click", () => document.querySelector("#open-profile")?.click());
@@ -1694,7 +1698,7 @@ function init() {
       first.focus();
     }
   });
-  if (!readText(app.tutorialKey, "")) openTutorial();
+  document.addEventListener("gamerplace:auth-closed", () => { if (!readText(app.tutorialKey, "")) openTutorial(); }, { once: true });
 }
 
 init();

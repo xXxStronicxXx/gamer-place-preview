@@ -2424,3 +2424,29 @@ body{background:radial-gradient(ellipse at 68% 0%,#142b20 0,transparent 31%),#05
  .showcase-art{height:140px}
  .recent-games{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* v0.56.0 — cinematic GP identity and animated startup sequence */
+.app-splash{z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#10271a 0%,#080d0e 42%,#030506 78%);opacity:1;transition:opacity .62s ease,visibility .62s ease}
+.app-splash:before{content:"";position:absolute;width:min(78vw,720px);aspect-ratio:1;border:1px solid #45e87516;border-radius:50%;box-shadow:0 0 0 56px #45e87509,0 0 0 112px #45e87505,0 0 100px #32df5a0b;animation:gp-orbit 8s linear infinite}
+.app-splash:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#9effb30a 48%,transparent 61%);transform:translateX(-100%);animation:gp-scan 2.4s ease-in-out .2s infinite}
+.splash-mark{position:relative;z-index:1;width:clamp(112px,17vw,184px);height:auto;aspect-ratio:1;display:grid;place-items:center;margin-bottom:22px;color:transparent;filter:none;animation:gp-logo-arrive 1.15s cubic-bezier(.16,1,.3,1) both}
+.splash-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px #3cf16b55);animation:gp-logo-float 3.8s ease-in-out 1.15s infinite}
+.splash-mark:after{content:"";position:absolute;left:15%;right:15%;bottom:-7px;height:2px;background:linear-gradient(90deg,transparent,#48f078,transparent);box-shadow:0 0 18px #43e36b;transform:scaleX(0);transform-origin:center;animation:gp-logo-line .8s ease 1s forwards}
+.splash-kicker,.app-splash h1,.splash-subtitle,.splash-loader,.app-splash>small{position:relative;z-index:1}
+.splash-kicker{color:#8df2a3;letter-spacing:.25em;font-size:9px;animation:gp-copy-in .8s ease .55s both}
+.app-splash h1{font-size:clamp(30px,5vw,48px);letter-spacing:.12em;color:#eef3f1;text-shadow:0 4px 30px #000;animation:gp-copy-in .8s ease .72s both}
+.app-splash h1 span{color:#70ed8a}
+.splash-subtitle{color:#a7b5ac;letter-spacing:.07em;animation:gp-copy-in .8s ease .88s both}
+.splash-loader{width:170px;height:3px;margin-top:27px;background:#1a2820;border-radius:8px;overflow:hidden}
+.splash-loader span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#1cae48,#a4ffb2);box-shadow:0 0 14px #43e36b;animation:gp-load 1.8s cubic-bezier(.2,.7,.2,1) .25s forwards}
+.app-splash>small{margin-top:12px;color:#66766c;font-size:8px;letter-spacing:.22em;animation:gp-copy-in .8s ease 1s both}
+.app-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes gp-logo-arrive{0%{opacity:0;transform:translateY(25px) scale(.72) rotate(-8deg);filter:blur(8px)}65%{opacity:1;filter:blur(0)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes gp-logo-float{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 16px #3cf16b44)}50%{transform:translateY(-5px);filter:drop-shadow(0 0 28px #3cf16b88)}}
+@keyframes gp-logo-line{to{transform:scaleX(1)}}
+@keyframes gp-copy-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gp-load{to{transform:scaleX(1)}}
+@keyframes gp-orbit{to{transform:rotate(360deg)}}
+@keyframes gp-scan{0%,20%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.app-splash:before,.app-splash:after,.splash-mark,.splash-mark img,.splash-mark:after,.splash-kicker,.app-splash h1,.splash-subtitle,.splash-loader span,.app-splash>small{animation:none!important}.splash-loader span{transform:scaleX(1)}}
