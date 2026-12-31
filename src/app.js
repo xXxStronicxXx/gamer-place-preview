@@ -10,9 +10,10 @@ import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/auth.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
+import { buildGamingStats } from "./core/stats.js";
 
 const app = {
-  version: "0.39.14",
+  version: "0.39.15",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -370,6 +371,7 @@ function renderActivitySummary() {
 
 function renderDashboardPreview() {
   const allGames = readGames();
+  renderGamingStats(buildGamingStats(allGames, readHistory()));
   const gameMetric = document.querySelector("#dashboard-game-total");
   if (gameMetric) gameMetric.textContent = String(allGames.length);
   const mobileTotal = document.querySelector("#mobile-total-games");
@@ -488,6 +490,41 @@ function renderDashboardPreview() {
       });
     }
   }
+}
+
+function renderGamingStats(stats) {
+  const put = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+  put("#stats-total-games", String(stats.totalGames));
+  put("#stats-in-progress", String(stats.inProgress));
+  put("#stats-completed", String(stats.completed));
+  put("#stats-objectives", stats.completedObjectives + " / " + stats.totalObjectives);
+  put("#stats-achievements", stats.unlockedAchievements + " / " + stats.totalAchievements);
+  put("#stats-gamerscore", stats.unlockedGamerscore.toLocaleString("de-DE") + " G");
+  put("#stats-active-days", stats.activeDays + " / 7");
+  put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
+  put("#stats-completion-percent", stats.completionPercent + "%");
+  const completion = document.querySelector("#stats-completion-bar");
+  if (completion) completion.style.width = stats.completionPercent + "%";
+  const objectives = document.querySelector("#stats-objective-bar");
+  if (objectives) objectives.style.width = stats.objectivePercent + "%";
+  const achievements = document.querySelector("#stats-achievement-bar");
+  if (achievements) achievements.style.width = stats.achievementPercent + "%";
+  const platforms = document.querySelector("#stats-platforms");
+  if (!platforms) return;
+  platforms.replaceChildren();
+  if (!stats.platforms.length) {
+    const empty = document.createElement("p"); empty.className = "stats-empty";
+    empty.textContent = "Füge Spiele hinzu, damit deine Plattformverteilung hier erscheint.";
+    platforms.append(empty); return;
+  }
+  stats.platforms.forEach(platform => {
+    const row = document.createElement("div"); row.className = "stats-platform-row";
+    const label = document.createElement("span"); label.textContent = platform.name;
+    const count = document.createElement("strong"); count.textContent = String(platform.count);
+    const track = document.createElement("div"); track.className = "stats-platform-track";
+    const fill = document.createElement("i"); fill.style.width = platform.percent + "%";
+    track.append(fill); row.append(label,count,track); platforms.append(row);
+  });
 }
 
 function renderAchievementsOverview() {
