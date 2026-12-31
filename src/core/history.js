@@ -9,15 +9,19 @@ const ALLOWED_TYPES = new Set([
   "collectible-found", "note", "manual-sync-confirmed", "level-up", "prestige"
 ]);
 const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
+export const MAX_HISTORY_EVENTS = 10000;
 
 export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   const title = String(input?.title || "").trim();
+  const eventId = typeof id === "string" ? id.trim() : "";
   const type = String(input?.type || "");
   const source = String(input?.source || "manual");
   const occurredAt = input?.occurredAt || new Date().toISOString();
   const gameId = input?.gameId == null ? null : String(input.gameId);
   const dedupeKey = input?.dedupeKey == null ? null : String(input.dedupeKey).trim();
+  if (input?.gameId != null && (typeof input.gameId !== "string" || input.gameId.length > 120)) return { valid: false, reason: "game-id" };
 
+  if (!eventId || eventId.length > 180) return { valid: false, reason: "id" };
   if (!title || title.length > 160) return { valid: false, reason: "title" };
   if (!ALLOWED_TYPES.has(type)) return { valid: false, reason: "type" };
   if (!ALLOWED_SOURCES.has(source)) return { valid: false, reason: "source" };
@@ -27,7 +31,7 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   return {
     valid: true,
     value: {
-      id, title, type, source, occurredAt: new Date(occurredAt).toISOString(),
+      id: eventId, title, type, source, occurredAt: new Date(occurredAt).toISOString(),
       gameId, dedupeKey: dedupeKey || null,
       details: String(input?.details || "").trim().slice(0, 1000)
     }
@@ -36,6 +40,7 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
 
 export function addHistoryEvent(events, input, id) {
   const current = Array.isArray(events) ? events : [];
+  if (current.length >= MAX_HISTORY_EVENTS) return { added: false, events: current, reason: "limit" };
   const result = createHistoryEvent(input, id);
   if (!result.valid) return { added: false, events: current, reason: result.reason };
   const event = result.value;
