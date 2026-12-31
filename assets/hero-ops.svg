@@ -1,20 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172126"/><stop offset=".52" stop-color="#0b1114"/><stop offset="1" stop-color="#050708"/></linearGradient>
- <radialGradient id="mist"><stop stop-color="#9ca9a2" stop-opacity=".28"/><stop offset="1" stop-color="#9ca9a2" stop-opacity="0"/></radialGradient>
- <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#202b2e"/><stop offset="1" stop-color="#070b0d"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111720"/><stop offset=".48" stop-color="#222b35"/><stop offset="1" stop-color="#080b11"/></linearGradient>
+ <radialGradient id="dawn"><stop stop-color="#d9c39d" stop-opacity=".75"/><stop offset="1" stop-color="#d9c39d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#49505a"/><stop offset="1" stop-color="#10151c"/></linearGradient>
+ <linearGradient id="armor" x2="1" y2="1"><stop stop-color="#555c66"/><stop offset=".35" stop-color="#1b222c"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
 </defs>
 <rect width="1600" height="900" fill="url(#sky)"/>
-<circle cx="1130" cy="300" r="430" fill="url(#mist)"/>
-<path d="M0 580 170 470 300 515 470 330 590 465 760 280 910 470 1070 355 1220 490 1420 320 1600 445V900H0Z" fill="#192328" opacity=".8"/>
-<path d="M0 690 210 560 390 650 560 500 760 665 940 530 1110 680 1320 520 1600 655V900H0Z" fill="#0d1417"/>
-<path d="M0 770 250 650 420 710 620 620 820 760 1020 650 1210 730 1410 610 1600 700V900H0Z" fill="url(#ridge)"/>
-<path d="M980 900 1110 710 1230 670 1350 700 1600 570V900Z" fill="#070a0c"/>
-<g transform="translate(1250 360)" fill="#080d0f" stroke="#111a1d" stroke-width="8" stroke-linejoin="round">
- <path d="M-26 72q-4-48 24-70 30-22 60 0 24 20 18 70l-10 30h-83Z"/>
- <path d="M-12 95-55 145l-26 130 40 14 35-96 12 95h42l12-95 34 96 40-14-26-130-43-50Z"/>
- <path d="m-15 115-60 38-42 105 27 14 64-78 20-40Zm75 0 60 38 42 105-27 14-64-78-20-40Z"/>
- <path d="m-18 280-20 130 32 8 29-112 12 112 32-8-20-130Z"/>
+<circle cx="1170" cy="320" r="340" fill="url(#dawn)" filter="url(#blur)"/>
+<path d="M0 520 140 400 255 445 390 260 520 440 670 220 820 430 980 260 1130 440 1320 245 1600 460V900H0Z" fill="#303944" opacity=".8"/>
+<path d="m0 600 170-120 145 95 160-155 150 175 175-180 170 160 170-190 190 185 170-155v390H0Z" fill="url(#mount)"/>
+<path d="M0 730 260 610 420 710 610 570 820 735 1010 600 1210 730 1410 570 1600 690V900H0Z" fill="#111720"/>
+<path d="M0 830 330 700 520 790 760 670 970 830 1220 700 1450 800 1600 740V900H0Z" fill="#080b10"/>
+<g fill="none" stroke="#a9a18f" stroke-opacity=".38" stroke-width="15">
+ <path d="M1010 550V245q0-80 80-80t80 80v305"/><path d="M1040 550V280q0-50 50-50t50 50v270"/>
+ <path d="M1160 550V300q0-60 60-60t60 60v250"/>
 </g>
-<path d="M0 830Q300 790 520 830t440 0 640-30" fill="none" stroke="#263338" stroke-width="6" opacity=".45"/>
+<path d="M980 570q150-70 300 0" fill="none" stroke="#d7c49f" stroke-opacity=".4" stroke-width="5"/>
+<g transform="translate(1290 210)">
+ <path d="M-65 115q-22-70 8-118 32-48 94-24 55 21 51 98l-13 72-119 0Z" fill="url(#armor)" stroke="#626a74" stroke-width="9"/>
+ <path d="m-48 78 46-25 64 10 31 34-10 45-117 4-28-34Z" fill="#090e15" stroke="#737b85" stroke-width="7"/>
+ <path d="m-27 93 29-20 45 9 18 20-26 16-57-5Z" fill="#c6a36c"/>
+ <path d="m-65 150-88 82-35 188 52 28 72-130 21 176h127l23-176 73 130 52-28-35-188-87-82Z" fill="url(#armor)" stroke="#4e5661" stroke-width="10" stroke-linejoin="round"/>
+ <path d="m-60 177 55 47 62-48 37 62-52 60H-45l-55-60Z" fill="#202833" stroke="#626a74" stroke-width="7"/>
+ <path d="m-15 304-34 119 48 25 28-111 24 111 47-25-34-119Z" fill="#111720" stroke="#555e68" stroke-width="7"/>
+ <path d="m-152 245-82 102-15 112 37 13 61-87 42-91Zm225 0 82 102 15 112-37 13-61-87-42-91Z" fill="#1a212b" stroke="#4b535e" stroke-width="10"/>
+ <path d="m-95 175-30 70 40 30 55-32 48 32 40-30-30-70-61-26Z" fill="#303844" stroke="#707984" stroke-width="7"/>
+ <path d="m-15 457-25 146 40 10 38-126 31 126 41-10-25-146Z" fill="#111720" stroke="#4d5661" stroke-width="8"/>
+</g>
+<path d="M0 0H1600V900H0Z" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="3"/>
 </svg>
