@@ -1,3 +1,11 @@
+## Gamer Place v0.99.3 – Smart-Sync-Dateiprüfung
+
+- Smart Sync verwendet jetzt eine gemeinsame Dateiprüfung für unterstützte Bild- und Videoformate sowie die maximale Dateigröße von 20 MB.
+- Die Kartenansicht übernimmt nur JPEG-, PNG- und WebP-Bilder; SVG/GIF und übergroße Bilder werden nicht mehr als Karten-Screenshot geladen.
+- Die Scan-Metadaten-Normalisierung verwirft Arrays, wenn ein echtes Erkennungsobjekt erwartet wird.
+- Neue Tests sichern Dateiformate, Größenlimits, Ablehnungsgründe und fehlerhafte Erkennungsdaten ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.3 angehoben.
+
 ## Gamer Place v0.99.2 – Cloud-ID- und Backup-Sicherheit
 
 - Stabile Cloud-Spiel-IDs prüfen jetzt die lokale ID auf Leerzeichen, maximale Länge und reservierte Objektschlüssel.

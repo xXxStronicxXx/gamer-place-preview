@@ -1,3 +1,5 @@
+import { isSupportedScanImage } from "./smart-sync.js";
+
 const PINS_KEY = "gamer-place-scan-map-pins";
 
 function readPins() {
@@ -71,7 +73,7 @@ export function initScanMap(picker) {
   }
 
   picker.addEventListener("change", () => {
-    const file = Array.from(picker.files || []).reverse().find(item => item.type.startsWith("image/"));
+    const file = Array.from(picker.files || []).reverse().find(isSupportedScanImage);
     if (!file) return;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = URL.createObjectURL(file);
