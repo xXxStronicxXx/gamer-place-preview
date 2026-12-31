@@ -20,6 +20,8 @@ function safeDate(value, fallback = null) {
   return Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
 }
 
+const textValue = value => typeof value === "string" ? value : "";
+
 function cleanObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
 }
@@ -53,18 +55,18 @@ export function buildCloudSyncPreview(input = {}) {
     const hasCloudId = localId && Object.prototype.hasOwnProperty.call(gameIdMap, localId);
     const cloudId = hasCloudId && typeof gameIdMap[localId] === "string" ? gameIdMap[localId] : "";
     if (!localId || localId.trim() !== localId || localId.length > 120 || reservedLocalIds.has(localId) || !UUID_RE.test(cloudId)) {
-      errors.push(`Für das lokale Spiel „${String(game?.name || "Unbenannt")}“ fehlt eine stabile Cloud-UUID.`);
+      errors.push(`Für das lokale Spiel „${textValue(game?.name) || "Unbenannt"}“ fehlt eine stabile Cloud-UUID.`);
       continue;
     }
-    const gameName = String(game?.name || "").trim();
-    const platform = String(game?.platform || "").trim();
+    const gameName = textValue(game?.name).trim();
+    const platform = textValue(game?.platform).trim();
     if (!gameName || gameName.length > 120 || !platform || platform.length > 40) {
       errors.push(`Das Spiel „${gameName || "Unbenannt"}“ hat keinen gültigen Namen oder keine gültige Plattform.`);
       continue;
     }
     const normalizedCloudId = cloudId.toLowerCase();
     if (seenGameIds.has(normalizedCloudId)) {
-      errors.push(`Die Cloud-UUID für „${String(game?.name || localId)}“ ist doppelt vergeben.`);
+      errors.push(`Die Cloud-UUID für „${textValue(game?.name) || localId}“ ist doppelt vergeben.`);
       continue;
     }
     seenGameIds.add(normalizedCloudId);
@@ -83,8 +85,8 @@ export function buildCloudSyncPreview(input = {}) {
     });
 
     for (const objective of Array.isArray(game.objectives) ? game.objectives : []) {
-      const key = String(objective?.id || "");
-      if (!key || key.length > 180) { warnings.push(`Ein Ziel in „${game.name}“ ohne gültige ID wurde ausgelassen.`); continue; }
+      const key = textValue(objective?.id);
+      if (!key || key.length > 180) { warnings.push(`Ein Ziel in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "objective",
         item_key: key, state: objective.done ? "completed" : "unknown",
@@ -92,8 +94,8 @@ export function buildCloudSyncPreview(input = {}) {
       });
     }
     for (const achievement of Array.isArray(game.achievements) ? game.achievements : []) {
-      const key = String(achievement?.id || "");
-      if (!key || key.length > 180) { warnings.push(`Ein Erfolg in „${game.name}“ ohne gültige ID wurde ausgelassen.`); continue; }
+      const key = textValue(achievement?.id);
+      if (!key || key.length > 180) { warnings.push(`Ein Erfolg in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "achievement",
         item_key: key, state: achievement.unlocked ? "completed" : "unknown",
@@ -103,8 +105,8 @@ export function buildCloudSyncPreview(input = {}) {
   }
 
   for (const event of history) {
-    const type = String(event?.type || "");
-    const source = String(event?.source || "manual");
+    const type = textValue(event?.type);
+    const source = event?.source === undefined ? "manual" : textValue(event.source);
     if (!HISTORY_TYPES.has(type) || !HISTORY_SOURCES.has(source)) {
       warnings.push("Ein nicht unterstütztes Verlaufsereignis wurde ausgelassen.");
       continue;
@@ -116,7 +118,8 @@ export function buildCloudSyncPreview(input = {}) {
       warnings.push(`Ein Verlaufseintrag zu „${localGameId}“ bleibt ohne Spielverknüpfung.`);
     }
     const occurredAt = safeDate(event?.occurredAt);
-    if (!occurredAt || !String(event?.title || "").trim()) {
+    const title = textValue(event?.title).trim();
+    if (!occurredAt || !title) {
       warnings.push("Ein ungültiger Verlaufseintrag wurde ausgelassen.");
       continue;
     }
@@ -124,11 +127,11 @@ export function buildCloudSyncPreview(input = {}) {
       user_id: userId,
       user_game_id: UUID_RE.test(cloudGameId) ? cloudGameId : null,
       event_type: type,
-      title: String(event.title).trim().slice(0, 160),
-      details: String(event.details || "").slice(0, 1000),
+      title: title.slice(0, 160),
+      details: textValue(event.details).slice(0, 1000),
       source,
       occurred_at: occurredAt,
-      dedupe_key: event.dedupeKey ? String(event.dedupeKey).slice(0, 180) : null
+      dedupe_key: textValue(event.dedupeKey) ? textValue(event.dedupeKey).slice(0, 180) : null
     });
   }
 
@@ -136,11 +139,11 @@ export function buildCloudSyncPreview(input = {}) {
   const profileUpdatedAt = safeDate(profile.updatedAt);
   const profileRow = {
     user_id: userId,
-    display_name: String(profile.name || "Player").trim().slice(0, 40) || "Player",
-    bio: String(profile.bio || "").slice(0, 300),
+    display_name: textValue(profile.name || "Player").trim().slice(0, 40) || "Player",
+    bio: textValue(profile.bio).slice(0, 300),
     profile_data: {
-      avatarStyle: profile.avatarStyle || "initials",
-      background: profile.background || "graphite",
+      avatarStyle: textValue(profile.avatarStyle) || "initials",
+      background: textValue(profile.background) || "graphite",
       rank: {
         xp: Number.isSafeInteger(rank.xp) && rank.xp >= 0 ? rank.xp : 0,
         totalXp: Number.isSafeInteger(rank.totalXp) && rank.totalXp >= 0 ? rank.totalXp : 0,
