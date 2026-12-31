@@ -1,3 +1,13 @@
+## Gamer Place v0.99.8 – Bibliotheks- und Erfolgsvalidierung
+
+- Spielziele und Erfolgsnamen akzeptieren nur Textwerte; fehlerhafte Objekte werden abgewiesen.
+- Gamerscore wird nur als echte Ganzzahl von 0 bis 1.000 akzeptiert.
+- Die Fortschrittsanzeige addiert keine manipulierten oder ungültigen Gamerscore-Werte.
+- Ziel- und Erfolgsstatus ändern sich nur mit echten Boolean-Werten.
+- Die Oberfläche wandelt das Zahlenfeld vor der Validierung ausdrücklich in eine Zahl um.
+- Regressionstests decken ungültige Eingaben und Statuswerte ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.8 angehoben.
+
 ## Gamer Place v0.99.7 – Statistikdaten abgesichert
 
 - Die Spielzeit-Auswertung akzeptiert nur echte Text-Zeitstempel und passende Spiel-IDs.

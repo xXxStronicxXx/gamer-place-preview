@@ -66,7 +66,7 @@ function uniqueEntryId(items, prefix, requestedId) {
 
 export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
   const current = Array.isArray(objectives) ? objectives : [];
-  const title = String(text || "").trim();
+  const title = typeof text === "string" ? text.trim() : "";
   if (!title || title.length > 120) return { added: false, objectives: current, reason: "invalid" };
   if (current.length >= MAX_OBJECTIVES_PER_GAME) return { added: false, objectives: current, reason: "limit" };
   if (current.some(item => String(item?.text || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
@@ -77,6 +77,7 @@ export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
 
 export function toggleObjective(objectives, id, done) {
   if (!Array.isArray(objectives)) return [];
+  if (typeof done !== "boolean") return [...objectives];
   return objectives.map(item => item?.id === id ? { ...item, done: Boolean(done) } : item);
 }
 
@@ -89,8 +90,8 @@ export function getObjectiveProgress(objectives) {
 /** Add a manually tracked achievement to a game. */
 export function addAchievement(achievements, name, gamerscore = 0, id = `achievement-${Date.now()}`) {
   const current = Array.isArray(achievements) ? achievements : [];
-  const title = String(name || "").trim();
-  const score = Number(gamerscore);
+  const title = typeof name === "string" ? name.trim() : "";
+  const score = gamerscore;
   if (!title || title.length > 120 || !Number.isInteger(score) || score < 0 || score > 1000) {
     return { added: false, achievements: current, reason: "invalid" };
   }
@@ -103,6 +104,7 @@ export function addAchievement(achievements, name, gamerscore = 0, id = `achieve
 
 export function toggleAchievement(achievements, id, unlocked) {
   if (!Array.isArray(achievements)) return [];
+  if (typeof unlocked !== "boolean") return [...achievements];
   return achievements.map(item => item?.id === id
     ? { ...item, unlocked: Boolean(unlocked), unlockedAt: unlocked ? new Date().toISOString() : null }
     : item);
@@ -114,8 +116,14 @@ export function getAchievementProgress(achievements) {
   return {
     total: items.length,
     unlocked: unlocked.length,
-    gamerscore: items.reduce((sum, item) => sum + (Number(item?.gamerscore) || 0), 0),
-    unlockedGamerscore: unlocked.reduce((sum, item) => sum + (Number(item?.gamerscore) || 0), 0),
+    gamerscore: items.reduce((sum, item) => {
+      const score = item?.gamerscore;
+      return sum + (Number.isSafeInteger(score) && score >= 0 && score <= 1000 ? score : 0);
+    }, 0),
+    unlockedGamerscore: unlocked.reduce((sum, item) => {
+      const score = item?.gamerscore;
+      return sum + (Number.isSafeInteger(score) && score >= 0 && score <= 1000 ? score : 0);
+    }, 0),
     percent: items.length ? Math.round(unlocked.length / items.length * 100) : 0
   };
 }

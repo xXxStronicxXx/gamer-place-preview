@@ -197,6 +197,7 @@ test("game objectives add normalized unique goals", () => {
   assert.equal(first.objectives[0].text, "Finish campaign");
   assert.equal(addObjective(first.objectives, "finish CAMPAIGN", "o2").reason, "duplicate");
   assert.equal(addObjective(first.objectives, "   ").reason, "invalid");
+  assert.equal(addObjective([], { text: "script" }).reason, "invalid");
 });
 
 test("game objectives enforce the per-game limit", () => {
@@ -211,6 +212,7 @@ test("game objectives toggle completion without mutating source", () => {
   const updated = toggleObjective(items, "o1", true);
   assert.equal(updated[0].done, true);
   assert.equal(items[0].done, false);
+  assert.equal(toggleObjective(items, "o1", "false")[0].done, false);
 });
 
 test("game objective progress counts completed goals", () => {
@@ -226,6 +228,8 @@ test("manual achievements validate, add and reject duplicates", () => {
   assert.equal(addAchievement(first.achievements, "", 10).reason, "invalid");
   assert.equal(addAchievement(first.achievements, "Bad score", 1001).reason, "invalid");
   assert.equal(addAchievement(first.achievements, "Fraction", 2.5).reason, "invalid");
+  assert.equal(addAchievement(first.achievements, "Text score", "25").reason, "invalid");
+  assert.equal(addAchievement(first.achievements, { name: "script" }, 25).reason, "invalid");
 });
 
 test("manual achievements enforce the per-game limit", () => {
@@ -242,6 +246,8 @@ test("manual achievement toggling preserves source and calculates Gamerscore", (
   assert.equal(items[0].unlocked, false);
   assert.deepEqual(getAchievementProgress(updated), { total: 2, unlocked: 2, gamerscore: 30, unlockedGamerscore: 30, percent: 100 });
   assert.deepEqual(getAchievementProgress([]), { total: 0, unlocked: 0, gamerscore: 0, unlockedGamerscore: 0, percent: 0 });
+  assert.equal(toggleAchievement(items, "a1", "false")[0].unlocked, false);
+  assert.deepEqual(getAchievementProgress([{ gamerscore: "100", unlocked: true }, { gamerscore: 1001, unlocked: true }, { gamerscore: 25, unlocked: true }]), { total: 3, unlocked: 3, gamerscore: 25, unlockedGamerscore: 25, percent: 100 });
 });
 
 

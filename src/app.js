@@ -1328,7 +1328,7 @@ function initGameHub() {
     const input = document.querySelector("#new-achievement");
     const scoreInput = document.querySelector("#new-achievement-score");
     const game = readGames().find(item => item.id === activeGameId);
-    const result = addAchievement(game?.achievements || [], input.value, scoreInput.value);
+    const result = addAchievement(game?.achievements || [], input.value, Number(scoreInput.value));
     if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Diesen Erfolg gibt es bereits." : result.reason === "limit" ? "Für dieses Spiel sind maximal 1.000 Erfolge möglich." : "Bitte gib einen Namen und einen Gamerscore zwischen 0 und 1000 ein.", "error"); return; }
     const games = updateGameById(readGames(), activeGameId, { achievements: result.achievements, updatedAt: new Date().toISOString() });
     if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Erfolg konnte nicht gespeichert werden.", "error"); return; }
