@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.66.0",
+  version: "0.67.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -820,7 +820,9 @@ function formatPlaytime(minutes = 0) {
 function renderGamePlaySessions(gameId) {
   const list = document.querySelector("#game-play-session-list");
   if (!list) return;
-  const sessions = getGamePlaySessions(readHistory(), gameId, 8);
+  const sessions = getGamePlaySessions(readHistory(), gameId, 50);
+  const count = document.querySelector("#game-play-session-count");
+  if (count) count.textContent = `${sessions.length} / 50`;
   list.replaceChildren();
   if (!sessions.length) {
     const empty = document.createElement("p");
