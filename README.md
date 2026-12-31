@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.50.0
+
+- Vier originale Cover-Artworks für Tactical, Open World, Fantasy und Racing als skalierbare SVG-Assets ergänzt.
+- Eigenständiges Gamer-Place-Emblem erstellt und in den Markenbereichen der Oberfläche integriert.
+- Cover-Art-Stile für Spielkacheln vorbereitet; vorhandene Bibliotheks- und Upload-Funktionen bleiben unverändert.
+- Neue Grafiken in den Offline-App-Shell-Cache aufgenommen und Versionsstände synchronisiert.
+
 ## Gamer Place v0.49.0
 
 - Hero-Bereich mit stärkerer cineastischer Bildstaffelung, besserer Textlesbarkeit und abgestimmtem Xbox-Grün verfeinert.
