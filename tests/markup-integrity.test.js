@@ -16,6 +16,6 @@ test("page markup uses unique non-empty element IDs", () => {
 });
 
 test("mobile profile navigation opens the profile dialog instead of navigating to a missing section", () => {
-  assert.match(html, /<a[^>]+href="#profile"[^>]*>[^<]*<span>♙<\\/span>Profil<\\/a>/);
-  assert.match(app, /document\\.querySelector\\("\\.mobile-nav a\\[href='#profile'\\]"\\)\\?\\.addEventListener\\("click", event => \\{[\\s\\S]*?event\\.preventDefault\\(\\);[\\s\\S]*?openProfile\\(\\);/);
+  assert.match(html, /<a[^>]+href="#profile"[^>]*>[^<]*<span>♙<\/span>Profil<\/a>/);
+  assert.match(app, /document\.querySelector\("\.mobile-nav a\[href='#profile'\]"\)\?\.addEventListener\("click", event => \{[\s\S]*?event\.preventDefault\(\);[\s\S]*?openProfile\(\);/);
 });
