@@ -69,8 +69,15 @@ export async function requestPasswordReset(client, email) {
 }
 
 export async function updateAccountPassword(client, password, confirmPassword) {
-  if (!password || password.length < 8) return { error: { message: "Das neue Passwort muss mindestens 8 Zeichen haben." } };
-  if (password !== confirmPassword) return { error: { message: "Die Passwörter stimmen nicht überein." } };
+  if (typeof password !== "string" || password.length < 8) {
+    return { error: { message: "Das neue Passwort muss mindestens 8 Zeichen haben." } };
+  }
+  if (typeof confirmPassword !== "string" || password !== confirmPassword) {
+    return { error: { message: "Die Passwörter stimmen nicht überein." } };
+  }
+  if (!client?.auth || typeof client.auth.updateUser !== "function") {
+    return { error: { message: "Die Konto-Verbindung ist nicht verfügbar." } };
+  }
   return client.auth.updateUser({ password });
 }
 

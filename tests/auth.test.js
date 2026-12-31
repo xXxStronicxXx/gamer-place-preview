@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateAuthInput, getAuthErrorMessage, registerAccount, signInAccount } from "../src/core/auth.js";
+import { validateAuthInput, getAuthErrorMessage, registerAccount, signInAccount, updateAccountPassword } from "../src/core/auth.js";
 
 test("normalizes valid email addresses", () => {
   assert.deepEqual(validateAuthInput({ email: "  PLAYER@Example.com ", password: "securepass" }), {
@@ -158,4 +158,29 @@ test("login and registration require a non-empty valid password", async () => {
     if (originalWindow === undefined) delete globalThis.window;
     else globalThis.window = originalWindow;
   }
+});
+
+
+test("password update rejects malformed values and missing clients without calling the provider", async () => {
+  let calls = 0;
+  const client = { auth: { updateUser: async () => { calls += 1; return { error: null }; } } };
+  for (const [password, confirmation] of [
+    ["short", "short"],
+    [42, 42],
+    ["securepass", 42],
+    ["securepass", "different"],
+    [null, null]
+  ]) {
+    assert.ok((await updateAccountPassword(client, password, confirmation)).error);
+  }
+  assert.ok((await updateAccountPassword(null, "securepass", "securepass")).error);
+  assert.equal(calls, 0);
+});
+
+test("password update sends only a matching valid string password", async () => {
+  let payload = null;
+  const client = { auth: { updateUser: async value => { payload = value; return { error: null }; } } };
+  const result = await updateAccountPassword(client, "securepass", "securepass");
+  assert.equal(result.error, null);
+  assert.deepEqual(payload, { password: "securepass" });
 });
