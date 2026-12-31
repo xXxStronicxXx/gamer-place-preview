@@ -2,7 +2,7 @@
 export function getGamePlaySessions(history = [], gameId, limit = 8) {
   if (!Array.isArray(history) || typeof gameId !== "string" || !gameId.trim() || gameId.trim() !== gameId) return [];
   const safeLimit = Number.isSafeInteger(limit) ? Math.max(0, Math.min(50, limit)) : 8;
-  return history
+  return history.slice(0, 10000)
     .filter(event => event?.type === "play-session" && event.gameId === gameId
       && typeof event.id === "string" && typeof event.title === "string"
       && (event.details === undefined || typeof event.details === "string")
@@ -16,8 +16,8 @@ export function getGamePlaySessions(history = [], gameId, limit = 8) {
 
 /** Aggregate local library metrics without mutating saved games. */
 export function buildGamingStats(games = [], history = []) {
-  const list = Array.isArray(games) ? games : [];
-  const events = Array.isArray(history) ? history : [];
+  const list = Array.isArray(games) ? games.slice(0, 2000) : [];
+  const events = Array.isArray(history) ? history.slice(0, 10000) : [];
   const stats = { totalGames:list.length, inProgress:0, completed:0, notStarted:0, totalObjectives:0, completedObjectives:0, totalAchievements:0, unlockedAchievements:0, totalGamerscore:0, unlockedGamerscore:0, totalPlaytimeMinutes:0, playSessions:0, sessionMinutes:0, platforms:Object.create(null), activeDays:new Set(), recentEvents:0 };
   for (const game of list) {
     const status = game?.progress || "Nicht begonnen";
@@ -28,10 +28,10 @@ export function buildGamingStats(games = [], history = []) {
     if (Number.isSafeInteger(playtime) && playtime > 0 && playtime <= 10000000) stats.totalPlaytimeMinutes += playtime;
     const platform = ["xbox", "playstation", "pc", "nintendo", "other"].includes(game?.platform) ? game.platform : "other";
     stats.platforms[platform] = (stats.platforms[platform] || 0) + 1;
-    const objectives = Array.isArray(game?.objectives) ? game.objectives : [];
+    const objectives = Array.isArray(game?.objectives) ? game.objectives.slice(0, 500) : [];
     stats.totalObjectives += objectives.length;
     stats.completedObjectives += objectives.filter(item => item?.done === true).length;
-    const achievements = Array.isArray(game?.achievements) ? game.achievements : [];
+    const achievements = Array.isArray(game?.achievements) ? game.achievements.slice(0, 1000) : [];
     stats.totalAchievements += achievements.length;
     for (const achievement of achievements) {
       const score = achievement?.gamerscore;
