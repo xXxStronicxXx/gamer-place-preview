@@ -139,15 +139,17 @@ test("profile model accepts maximum supported name and bio lengths", () => {
 });
 
 
-test("library search matches game name, platform, progress, and notes", () => {
+test("library search matches game details, objectives, and achievements", () => {
   const games = [
-    { id: "1", name: "Halo Infinite", platform: "xbox", progress: "In Bearbeitung", notes: "Campaign" },
-    { id: "2", name: "Stardew Valley", platform: "pc", progress: "Abgeschlossen", notes: "Farm" }
+    { id: "1", name: "Halo Infinite", platform: "xbox", progress: "In Bearbeitung", notes: "Campaign", objectives: [{ text: "Find the hidden signal" }], achievements: [{ name: "First contact" }] },
+    { id: "2", name: "Stardew Valley", platform: "pc", progress: "Abgeschlossen", notes: "Farm", objectives: [{ text: "Plant parsnips" }], achievements: [{ name: "Green thumb" }] }
   ];
   assert.deepEqual(searchGames(games, "HALO").map(game => game.id), ["1"]);
   assert.deepEqual(searchGames(games, "xbox").map(game => game.id), ["1"]);
   assert.deepEqual(searchGames(games, "abgeschlossen").map(game => game.id), ["2"]);
   assert.deepEqual(searchGames(games, "farm").map(game => game.id), ["2"]);
+  assert.deepEqual(searchGames(games, "hidden signal").map(game => game.id), ["1"]);
+  assert.deepEqual(searchGames(games, "green thumb").map(game => game.id), ["2"]);
 });
 
 test("library search returns all games for an empty query and handles invalid input", () => {
