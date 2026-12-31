@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.98.0",
+  version: "0.99.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -333,10 +333,16 @@ function recordHistory(input) {
 function renderHistory() {
   const type = document.querySelector("#history-type").value;
   const source = document.querySelector("#history-source").value;
+  const gameFilter = document.querySelector("#history-game");
+  const selectedGameId = gameFilter.value;
+  const games = readGames().slice().sort((left, right) => String(left.name || "").localeCompare(String(right.name || ""), "de"));
+  gameFilter.replaceChildren(new Option("Alle Spiele", ""), ...games.map(game => new Option(game.name, game.id)));
+  gameFilter.value = games.some(game => game.id === selectedGameId) ? selectedGameId : "";
+  const gameId = gameFilter.value;
   const query = document.querySelector("#history-search").value;
   const from = document.querySelector("#history-from").value;
   const to = document.querySelector("#history-to").value;
-  const events = filterHistoryEvents(readHistory(), { type, source, query, from, to });
+  const events = filterHistoryEvents(readHistory(), { type, source, gameId, query, from, to });
   const list = document.querySelector("#history-list");
   list.replaceChildren();
   document.querySelector("#history-count").textContent = `${events.length} / ${readHistory().length}`;
@@ -371,9 +377,15 @@ function renderHistory() {
 }
 
 function initHistory() {
-  ["#history-type", "#history-source", "#history-search", "#history-from", "#history-to"].forEach(selector => {
+  ["#history-type", "#history-source", "#history-game", "#history-search", "#history-from", "#history-to"].forEach(selector => {
     const control = document.querySelector(selector);
     control.addEventListener(selector === "#history-search" ? "input" : "change", renderHistory);
+  });
+  document.querySelector("#history-reset").addEventListener("click", () => {
+    ["#history-type", "#history-source", "#history-game", "#history-search", "#history-from", "#history-to"].forEach(selector => {
+      document.querySelector(selector).value = "";
+    });
+    renderHistory();
   });
   renderHistory();
 }
