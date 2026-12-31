@@ -2668,3 +2668,100 @@ html{scroll-padding-top:22px}
  .mobile-progress-cards{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Gamer Place 0.64.6 — Xbox-inspired dashboard, horizontal game rail and stronger contrast */
+:root{
+ --gold:#9bf00b;
+ --gold2:#c6ff6b;
+ --green:#9bf00b;
+ --bg:#0b0f12;
+ --panel:#151b20;
+ --panel2:#1c252c;
+ --panel3:#25313a;
+ --line:#2b3942;
+ --text:#f4f8f3;
+ --muted:#a3b0b7;
+ --soft:#d2dbe0;
+ --gp-glow:#9bf00b;
+ --gp-border:#36542a;
+}
+body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:var(--text)}
+.sidebar{background:linear-gradient(180deg,#11191b,#0d1316);border-right-color:#263b2b}
+.brand-symbol{border-color:#9bf00b;color:#b8ff57;box-shadow:0 0 22px #9bf00b18}
+.brand-name span,.eyebrow,.section-title-row .eyebrow,.home-showcase-head .eyebrow{color:#a7f33c}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#20351d,#17241a);color:#fff}
+.nav-link.active{box-shadow:inset 3px 0 #9bf00b}
+.nav-link.active .nav-icon,.nav-icon{color:#a7e65a}
+.main-content{background:linear-gradient(180deg,#0b1012 0%,#0d1215 100%)}
+.topbar{border-bottom-color:#26352c}
+.auth-open-button{border-color:#466d2c!important;background:#17251a!important;color:#d9ffb5!important}
+.auth-status-dot,.live-dot{background:#9bf00b;box-shadow:0 0 12px #9bf00b77}
+.profile-chip .avatar,.rail-avatar{background:linear-gradient(145deg,#294a24,#17251a);color:#caff80;border:1px solid #527d35}
+.hero-panel{min-height:250px;border-color:#41652d;background:radial-gradient(ellipse at 78% 45%,#4c7a2a66 0%,transparent 34%),linear-gradient(112deg,#17251b 0%,#18241b 48%,#101b1b 100%);box-shadow:0 18px 48px #0006}
+.hero-glow{background:radial-gradient(circle,#9bf00b32 0,transparent 70%)}
+.hero-content h2 em{color:#baff68}
+.hero-kicker{color:#d5e9c9}
+.primary-button{background:#9bf00b;border-color:#9bf00b;color:#10170d;box-shadow:0 7px 22px #9bf00b20}
+.primary-button:hover{background:#b4ff46;border-color:#b4ff46}
+.secondary-button{background:#17221a;border-color:#3a5b2b;color:#e0f3d4}
+.secondary-button:hover{border-color:#9bf00b;color:#caff80}
+.home-showcase{gap:13px;margin-bottom:22px}
+.home-showcase-head{align-items:center}
+.home-showcase-head h2{font-size:clamp(22px,2.2vw,29px)}
+.home-showcase-head p:not(.eyebrow){color:#b4c0b7}
+.showcase-grid{
+ display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
+ padding:3px 2px 13px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+ overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#527d35 #172019;
+}
+.showcase-grid::-webkit-scrollbar{height:6px}
+.showcase-grid::-webkit-scrollbar-track{background:#172019;border-radius:8px}
+.showcase-grid::-webkit-scrollbar-thumb{background:#527d35;border-radius:8px}
+.showcase-game{flex:0 0 clamp(184px,17vw,224px);scroll-snap-align:start;border-color:#34443a;background:#111a16;border-radius:12px;box-shadow:0 9px 24px #0005}
+.showcase-game:hover{transform:translateY(-3px);border-color:#9bf00b;box-shadow:0 16px 34px #0008,0 0 0 1px #9bf00b22}
+.showcase-art{height:clamp(190px,17vw,230px);background-position:center 42%;padding:14px}
+.showcase-art:before{background:linear-gradient(180deg,#05080a0a 0%,#05080a05 34%,#05080adf 100%)}
+.showcase-art:after{inset:7px;border-color:#d8ffd044}
+.showcase-art .showcase-franchise{color:#d9ffad;text-shadow:0 2px 10px #000}
+.showcase-art b{font-size:clamp(15px,1.4vw,20px);letter-spacing:-.02em}
+.showcase-game-info{padding:12px 13px 14px;gap:5px}
+.showcase-game-info strong{font-size:13px;color:#f5fff0}
+.showcase-game-info small{color:#b1c2b0;font-size:9px}
+.home-feature-card{border-color:#304936!important;background:linear-gradient(145deg,#18271b,#111a16)!important}
+.home-feature-card:hover{border-color:#78bd3b!important;box-shadow:0 14px 30px #0006,0 0 24px #9bf00b0c}
+.home-feature-icon{color:#a9f44b!important}
+.overview-card,.gaming-stat-card{background:linear-gradient(145deg,#17221b,#121a17);border-color:#2d4231}
+.metric,.rank-main strong{color:#f4fff0}
+.text-link{color:#b9fa6a}
+.right-rail{background:linear-gradient(180deg,#111a16,#0d1412);border-left-color:#263b2b;overflow-y:auto}
+.rail-panel,.rail-profile{border-color:#293d2d}
+.rail-xp{background:#293b2b}
+.rail-xp span{background:#9bf00b}
+.rail-notice,.rail-summary>div{background:#18251b;border-color:#304b30}
+.rail-empty,.rail-footnote{color:#9eafa0}
+.mobile-nav{background:#0e1712f5;border-top-color:#2c432d}
+.mobile-nav a.active,.mobile-nav a.active span{color:#baff68}
+.mobile-nav a.active{background:linear-gradient(180deg,#1d321d,#122015);border-radius:9px}
+@media(min-width:761px){
+ .main-content{padding-top:0}
+ .home-showcase{margin-top:0}
+ .showcase-grid{scrollbar-gutter:stable}
+}
+@media(max-width:760px){
+ body{background:linear-gradient(180deg,#101912 0%,#0b0f12 36%)}
+ .main-content{background:transparent}
+ .hero-panel{min-height:225px;padding:24px 18px}
+ .hero-content{max-width:76%}
+ .hero-content h2{font-size:clamp(30px,8vw,39px)}
+ .hero-emblem{opacity:.42}
+ .showcase-grid{gap:11px;margin-right:-14px;padding-right:14px}
+ .showcase-game{flex-basis:166px}
+ .showcase-art{height:190px}
+ .home-showcase-head{align-items:flex-start}
+ .home-showcase-head>div{min-width:0}
+ .home-showcase-head p:not(.eyebrow){max-width:270px;line-height:1.5}
+ .home-showcase-head .text-link{white-space:nowrap;margin-top:24px}
+ .home-feature-panels{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.showcase-game{transition:none}}
