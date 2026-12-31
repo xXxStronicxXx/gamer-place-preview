@@ -1,0 +1,4 @@
+project_id = "gamer-place"
+
+[functions.game-catalog]
+verify_jwt = true
