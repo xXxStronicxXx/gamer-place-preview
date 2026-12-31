@@ -6,6 +6,9 @@
 - Smart Sync übernimmt Erkennungsnamen und Zusammenfassungen nur als echte Textwerte und Confidence nur als echte Zahl.
 - Wiederhergestellte Erkennungsdaten werden ohne implizite Typumwandlung bereinigt; fehlerhafte Dateiobjekte und Dateinamen werden abgewiesen.
 - Regressionstests decken Datenminimierung, Eingabevalidierung und manipulierte Scan-Metadaten ab.
+- Cloud-Sync-Vorschauen akzeptieren lokale Spiel-IDs und Cloud-UUIDs nur als sichere Textwerte; implizite Objekt-Konvertierung und geerbte Mapping-Einträge werden abgewiesen.
+- Cloud-UUID-Duplikate werden unabhängig von Groß-/Kleinschreibung erkannt; Backup-Prüfung und Vorschau verwenden dieselben strengen Regeln.
+- Neue Regressionstests prüfen manipulierte IDs, geerbte Zuordnungen, doppelte UUIDs und ungültige Backup-Mappings.
 - App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.10 angehoben.
 
 - Der Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht mehr automatisch in Text umgewandelt.
