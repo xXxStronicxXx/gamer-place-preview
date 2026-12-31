@@ -28,6 +28,10 @@ export function buildGamingStats(games = [], history = []) {
   }
   const weekStart = Date.now() - 7 * 86400000;
   for (const event of events) {
+    if (event?.type === "play-session" && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440) {
+      stats.playSessions++;
+      stats.sessionMinutes += event.durationMinutes;
+    }
     const time = Date.parse(event?.occurredAt || "");
     if (!Number.isFinite(time) || time < weekStart || time > Date.now()) continue;
     stats.activeDays.add(new Date(time).toISOString().slice(0, 10));
