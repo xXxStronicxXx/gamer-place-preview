@@ -60,3 +60,20 @@ test("backup validation accepts valid scan-map pins with optional metadata", () 
   });
   assert.equal(result.valid, true);
 });
+
+
+test("backup validation rejects non-string feedback timestamps without coercion", () => {
+  let coerced = false;
+  const hostile = { toString() { coerced = true; throw new Error("must not coerce"); } };
+  for (const createdAt of [hostile, 123, null, "not-a-date"]) {
+    assert.doesNotThrow(() => validateBackup({
+      ...base,
+      data: { "gamer-place-demo-feedback": [{ message: "Feedback", createdAt }] }
+    }));
+    assert.equal(validateBackup({
+      ...base,
+      data: { "gamer-place-demo-feedback": [{ message: "Feedback", createdAt }] }
+    }).valid, false);
+  }
+  assert.equal(coerced, false);
+});
