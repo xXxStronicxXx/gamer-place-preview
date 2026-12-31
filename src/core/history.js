@@ -26,7 +26,7 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   if (!ALLOWED_TYPES.has(type)) return { valid: false, reason: "type" };
   if (!ALLOWED_SOURCES.has(source)) return { valid: false, reason: "source" };
   if (!Number.isFinite(Date.parse(occurredAt))) return { valid: false, reason: "date" };
-  if (dedupeKey && dedupeKey.length > 180) return { valid: false, reason: "dedupe-key" };
+  if (dedupeKey && dedupeKey.length > 180) return { valid: false, reason: "dedupe-key" };\n  if (input?.durationMinutes !== undefined && (!Number.isSafeInteger(input.durationMinutes) || input.durationMinutes < 1 || input.durationMinutes > 1440)) return { valid: false, reason: "duration" };
 
   return {
     valid: true,
