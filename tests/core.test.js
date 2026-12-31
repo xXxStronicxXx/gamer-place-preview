@@ -902,3 +902,23 @@ test("game hub session history returns newest valid sessions for only the select
   assert.deepEqual(getGamePlaySessions(history,"g1",1).map(item=>item.id),["new"]);
   assert.deepEqual(getGamePlaySessions(history,"missing"),[]);
 });
+
+test("weekly gaming activity uses local calendar dates", () => {
+  const now = new Date();
+  const today = new Date(now);
+  today.setHours(12, 0, 0, 0);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const stats = buildGamingStats([], [
+    { type:"play-session", durationMinutes:40, occurredAt:new Date(today.getTime()).toISOString() },
+    { type:"play-session", durationMinutes:25, occurredAt:new Date(yesterday.getTime()).toISOString() }
+  ]);
+  assert.equal(stats.weeklyPlayActivity[6].date, [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-"));
+  assert.equal(stats.weeklyPlayActivity[6].minutes, 40);
+  assert.equal(stats.weeklyPlayActivity[5].minutes, 25);
+});
+
