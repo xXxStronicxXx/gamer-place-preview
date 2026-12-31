@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.39.16
+
+- Im Game Hub lässt sich die eigene Spielzeit pro Spiel in Minuten ergänzen.
+- Die App zeigt die aufsummierte Spielzeit je Spiel und die Gesamtspielzeit in den Gaming-Statistiken.
+- Jede Erfassung wird in der lokalen Gaming-History dokumentiert; bestehende Spieldaten bleiben erhalten.
+- Aggregation und fehlerhafte Spielzeitwerte sind durch Tests abgesichert.
+
 ## Gamer Place v0.39.15
 
 - Pro Spiel sind maximal 500 eigene Ziele und 1.000 manuell erfasste Erfolge erlaubt.
