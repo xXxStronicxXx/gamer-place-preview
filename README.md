@@ -4,6 +4,7 @@
 - Leere oder fehlerhaft codierte Bilddaten werden vor dem Speichern abgewiesen.
 - Die maximale Größe ist jetzt konsistent auf 350 KiB begrenzt.
 - Neue automatisierte Tests decken gültige Formate, fehlerhafte Payloads und die Größenbegrenzung ab.
+- Die neu ergänzten Sport- und Indie-Grafiken sind jetzt auch im Offline-App-Shell-Cache enthalten; ein Regressionstest schützt diese Zuordnung.
 
 ## Gamer Place v0.99.0
 
