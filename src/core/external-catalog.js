@@ -73,10 +73,10 @@ export async function searchExternalGameCatalog(query, invoke) {
 export function mergeExternalCatalogSuggestions(localMatches, externalGames, limit = 8) {
   const safeLimit = Number.isInteger(limit) ? Math.min(20, Math.max(1, limit)) : 8;
   const local = Array.isArray(localMatches) ? localMatches.filter(game => game && typeof game.name === "string") : [];
-  const seen = new Set(local.map(game => game.name.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "")));
+  const seen = new Set(local.map(game => game.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "")));
   const merged = local.slice(0, safeLimit);
   for (const game of normalizeExternalGameResults(externalGames, safeLimit)) {
-    const key = game.name.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const key = game.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     if (seen.has(key)) continue;
     seen.add(key);
     merged.push(Object.freeze({ name: game.name, platforms: Object.freeze([]), source: "igdb" }));
