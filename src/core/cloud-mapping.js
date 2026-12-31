@@ -25,6 +25,7 @@ const MAX_GAMES = 2000;
 const MAX_HISTORY_EVENTS = 10000;
 const MAX_OBJECTIVES_PER_GAME = 500;
 const MAX_ACHIEVEMENTS_PER_GAME = 1000;
+const MAX_PROGRESS_ITEMS = 50000;
 
 function cleanObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -52,7 +53,10 @@ export function buildCloudSyncPreview(input = {}) {
     games.some(game =>
       (Array.isArray(game?.objectives) && game.objectives.length > MAX_OBJECTIVES_PER_GAME) ||
       (Array.isArray(game?.achievements) && game.achievements.length > MAX_ACHIEVEMENTS_PER_GAME)
-    )) {
+    ) ||
+    games.reduce((total, game) => total +
+      (Array.isArray(game?.objectives) ? game.objectives.length : 0) +
+      (Array.isArray(game?.achievements) ? game.achievements.length : 0), 0) > MAX_PROGRESS_ITEMS) {
     return {
       valid: false,
       errors: ["Die Cloud-Vorschau überschreitet die unterstützten Datenlimits."],
