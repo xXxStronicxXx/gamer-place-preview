@@ -75,3 +75,11 @@ test("cloud ID preparation reports read-back mismatches", () => {
   assert.equal(result.valid, false);
   assert.match(result.errors.join(" "), /nicht zuverlässig gespeichert/);
 });
+
+test("cloud ID preparation rejects oversized stored JSON before parsing", () => {
+  const storage = memoryStorage(" ".repeat(500001));
+  const result = prepareAndStoreCloudGameIds([{ id: "local-1" }], storage, () => uuid(0));
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /zu groß/);
+  assert.equal(storage.writes, 0);
+});
