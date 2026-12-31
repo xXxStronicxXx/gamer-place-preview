@@ -8,7 +8,7 @@ test("normalizes IGDB metadata without exposing image assets", () => {
     name: "  Example Game  ",
     summary: "  A short description. ",
     first_release_date: 1700000000,
-    platforms: [ XboxId = 49, 49, "6", -1 ],
+    platforms: [49, 49, "6", -1],
     cover: { url: "https://images.igdb.com/cover.jpg" },
     artworks: [{ url: "https://images.igdb.com/art.jpg" }]
   });
