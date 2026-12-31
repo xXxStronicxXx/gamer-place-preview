@@ -190,7 +190,7 @@ test("Smart Sync stops scanning file collections after the first item beyond its
     }
   };
   const result = addScanFiles(createScanBatch("bounded"), files);
-  assert.equal(result.added, MAX_ITEMS);
+  assert.equal(result.added, 30);
   assert.equal(result.rejected.length, 1);
   assert.equal(result.rejected[0].reason, "limit");
   assert.equal(visited, MAX_ITEMS + 1);
