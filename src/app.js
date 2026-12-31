@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.86.0",
+  version: "0.87.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -889,10 +889,28 @@ function renderGamePlaySessions(gameId) {
   });
 }
 
+function renderGameHubHero(game) {
+  const art = document.querySelector("#game-hub-hero-art");
+  const name = document.querySelector("#game-hub-hero-name");
+  const platform = document.querySelector("#game-hub-hero-platform");
+  const status = document.querySelector("#game-hub-hero-status");
+  if (!art || !name || !platform || !status) return;
+  const cover = validateGameCover(game.coverData);
+  art.style.backgroundImage = cover.valid && cover.value
+    ? `linear-gradient(90deg,#080d0cf2 0%,#080d0caa 48%,#080d0c18 100%),linear-gradient(0deg,#080d0c99,transparent 70%),url("${cover.value}")`
+    : "";
+  art.classList.toggle("has-cover", Boolean(cover.valid && cover.value));
+  name.textContent = game.name;
+  platform.textContent = String(game.platform || "Andere").toUpperCase();
+  status.textContent = game.progress || "Nicht begonnen";
+  status.dataset.status = game.progress || "Nicht begonnen";
+}
+
 function openGameHub(id) {
   const game = readGames().find(item => item.id === id);
   if (!game) return;
   activeGameId = id;
+  renderGameHubHero(game);
   document.querySelector("#game-modal-title").textContent = game.name;
   document.querySelector("#game-modal-platform").textContent = game.platform.toUpperCase();
   document.querySelector("#game-hub-status").textContent = game.progress || "Nicht begonnen";

@@ -3129,3 +3129,19 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 .library-game .game-card-status[data-status="Abgeschlossen"]{border-color:#75633b;background:#282316;color:#ead69e}
 .library-game .game-card-status[data-status="Nicht begonnen"]{border-color:#394750;background:#172027;color:#c4d0d9}
 .game-card-stats .game-card-playtime{border-color:#42634a;background:#17251b;color:#bce6c2}
+
+
+/* Gamer Place v0.87.0 — cinematic individual Game Hub header */
+.game-hub-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(150px,.8fr);min-height:178px;margin:14px 0 16px;overflow:hidden;border:1px solid #35443a;border-radius:12px;background:linear-gradient(135deg,#1b2b22,#101713 70%);isolation:isolate}
+.game-hub-hero-art{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 24%,#7ba98755,transparent 32%),linear-gradient(120deg,#1b3225,#101813 62%,#080d0b);background-size:cover;background-position:center}
+.game-hub-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d0cf2 0%,#080d0cc9 46%,#080d0c38 100%),linear-gradient(0deg,#080d0c88,transparent 65%)}
+.game-hub-hero-art.has-cover:after{background:linear-gradient(90deg,#080d0cf2 0%,#080d0caa 48%,#080d0c18 100%),linear-gradient(0deg,#080d0c99,transparent 70%)}
+.game-hub-hero-mark{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:0;color:#d9f0df20;font-size:72px;font-weight:950;letter-spacing:-.12em}
+.game-hub-hero-copy{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-width:0;padding:20px}
+.game-hub-hero-status{padding:5px 8px;border:1px solid #78917b88;border-radius:5px;background:#17241bdf;color:#c5e8cb;font-size:8px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.game-hub-hero-status[data-status="Abgeschlossen"]{border-color:#bca66c99;background:#302a1c;color:#f0d99c}
+.game-hub-hero-status[data-status="Nicht begonnen"]{border-color:#9ca9b488;background:#1a2228;color:#d0d9e0}
+.game-hub-hero-platform{color:#a7c7ad;font-size:8px;font-weight:850;letter-spacing:.18em}
+.game-hub-hero-copy strong{max-width:100%;color:#f0f5f0;font-size:clamp(20px,4vw,30px);line-height:1.08;overflow-wrap:anywhere;text-shadow:0 2px 14px #000b}
+.game-hub-hero-copy small{color:#a4b2a7;font-size:7px;font-weight:800;letter-spacing:.16em}
+@media(max-width:600px){.game-hub-hero{min-height:148px;grid-template-columns:1fr;margin:10px 0 12px}.game-hub-hero-copy{padding:16px}.game-hub-hero-mark{right:18px;font-size:58px}.game-hub-hero-copy strong{font-size:23px}}

@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.87.0
+
+- Individueller Game Hub erhält einen großen, dynamischen Cover-Kopfbereich.
+- Eigene Spiele-Cover werden auch im geöffneten Game Hub als Hintergrund angezeigt.
+- Spielname, Plattform und Status erscheinen direkt im Kopfbereich.
+- Statusdarstellung passt sich an den gespeicherten Spielfortschritt an und bleibt mobil nutzbar.
+
 ## Gamer Place v0.86.0
 
 - Spiele-Kacheln zeigen den Spielstatus zusätzlich direkt auf dem Cover.
