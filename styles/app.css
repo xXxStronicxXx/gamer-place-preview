@@ -1571,9 +1571,91 @@ body{background:#070b0d;color:#f3f6f4}
 }
 
 
-/* v0.39.6 — personal overall progress percentage */
-.personal-progress-track{height:7px;margin:12px 0 10px;overflow:hidden;border-radius:20px;background:#26332b;border:1px solid #304537}
-.personal-progress-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#107c10,#70e184);transition:width .25s ease}
-@media(min-width:761px){.overview-grid{grid-template-columns:1.2fr 1fr 1fr 1fr!important}.overview-card .metric{margin-top:17px}}
-@media(max-width:760px){.mobile-progress-cards{grid-template-columns:1fr}.mobile-progress-card:has(#mobile-personal-progress-percent){border-color:#31583a;background:linear-gradient(145deg,#14251a,#101719)}}
-@media(prefers-reduced-motion:reduce){.personal-progress-track span{transition:none}}
+
+/* v0.39.7 — Xbox-inspired Gamer Place dashboard */
+:root{--bg:#070b0d;--panel:#101719;--panel2:#151e20;--panel3:#1a2526;--line:#263436;--text:#f4f7f5;--muted:#9aa8a3;--soft:#c7d1cc;--gold:#70e184;--gold2:#a4f0ae;--green:#70e184;--radius:13px}
+body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#070b0d}
+.sidebar{background:#080d0f;border-right-color:#263436}
+.brand{padding-bottom:29px}
+.brand-symbol{border-color:#70e184;color:#a4f0ae;box-shadow:0 0 18px #70e18422}
+.brand-name span,.eyebrow,.nav-link.active .nav-icon,.tiny-emblem,.card-icon,.text-link{color:#70e184}
+.main-nav{gap:4px}
+.nav-link{height:40px;border-radius:9px;color:#c0cbc5}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#173b26,#10221a);color:#fff}
+.nav-link.active{box-shadow:inset 3px 0 #70e184,0 0 20px #70e18412}
+.nav-link.active .nav-icon{color:#8df29b}
+.sidebar-note{background:#101b17;border-color:#294a32}
+.live-dot{background:#70e184;box-shadow:0 0 12px #70e18488}
+.main-content{max-width:none;padding-left:28px;padding-right:28px}
+.topbar{border-color:#233033}
+.topbar-search input{background:#0d1517;border:1px solid #334347;border-radius:30px}
+.welcome-row{margin:23px 0 14px}
+.welcome-row h1{font-size:clamp(34px,4vw,54px);letter-spacing:-.05em}
+.welcome-row .eyebrow{display:inline-flex;padding:5px 11px;border:1px solid #27743a;border-radius:30px;background:#102b19;color:#85ee95}
+.welcome-copy{color:#c1cbc6;font-size:13px}
+.hero-panel{min-height:320px!important;border:1px solid #34463e!important;border-radius:15px!important;background:linear-gradient(90deg,#05090bf5 0%,#07100de0 34%,#07100d20 100%),url("../assets/hero-ops.svg") 65% 48%/cover no-repeat!important;box-shadow:0 18px 48px #0008,inset 0 1px #ffffff18!important}
+.hero-panel:after{background:linear-gradient(90deg,transparent 42%,#05080925),linear-gradient(0deg,#05080944,transparent 58%)!important}
+.hero-content h2{font-size:clamp(38px,4.2vw,58px);text-shadow:0 3px 20px #0009}
+.hero-content h2 em{font-family:inherit;font-style:normal;color:#a4f0ae}
+.primary-button{background:linear-gradient(135deg,#83ed91,#39b85a)!important;border-color:#70e184!important;color:#07130a!important;border-radius:22px!important;box-shadow:0 5px 20px #35c85a28}
+.primary-button:hover{filter:brightness(1.08)}
+.secondary-button{border-radius:22px!important;background:#121a1c;border-color:#344347}
+.section-title-row{margin:25px 0 11px}
+.section-title-row h2{font-size:20px}
+.overview-grid{grid-template-columns:1.35fr 1fr 1fr!important;gap:12px}
+.overview-card{background:linear-gradient(145deg,#131d1e,#0d1416);border-color:#28383a;border-radius:12px}
+.rank-badge{border-color:#39834a;color:#a4f0ae;background:linear-gradient(145deg,#183322,#101b15)}
+.xp-track span,.rank-command-track span{background:linear-gradient(90deg,#1d9e45,#78ed8d)}
+.metric{color:#f6faf7}
+.recent-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.game-tile,.activity-tile{border:1px solid #2b3a3c;border-radius:12px;background-color:#101719}
+.game-tile{min-height:190px}
+.game-status{color:#8ee99c}
+.activity-tile{background:linear-gradient(145deg,#111a1b,#0c1214)}
+.games-library{background:#0d1416;border:1px solid #263638;border-radius:14px}
+.library-game{background:#10191a!important;border-color:#2a3c3e!important}
+.library-game:hover{border-color:#4b9b5b!important}
+.library-cover-art{border-bottom-color:#2a3d3f}
+.right-rail{background:#080e10!important;border-left-color:#263638!important}
+.rail-panel,.rail-profile{background:#101719;border-color:#263638!important;border-radius:12px}
+.rail-heading span:last-child{color:#70e184}
+.rail-xp span{background:linear-gradient(90deg,#1a9d43,#70e184)}
+.rail-avatar,.avatar,.mobile-avatar{border:1px solid #4d9b5b;background:linear-gradient(145deg,#1a3523,#101819);color:#a4f0ae}
+.mobile-nav{background:#080e10f5!important;border-color:#263638!important}
+.mobile-nav a.active{background:linear-gradient(145deg,#173522,#101c14)!important;color:#a4f0ae!important}
+.mobile-nav a.active span{color:#70e184!important}
+@media(min-width:1181px){
+ .app-layout{grid-template-columns:205px minmax(0,1fr) 276px!important}
+ .main-content{padding-left:22px;padding-right:22px}
+ .hero-panel{min-height:300px!important}
+}
+@media(max-width:1180px){.main-content{padding-left:24px;padding-right:24px}}
+@media(max-width:760px){
+ .main-content{padding:0 14px 88px}
+ .welcome-row{margin:20px 0 13px}
+ .welcome-row h1{font-size:32px!important}
+ .hero-panel{min-height:245px!important;padding:23px 18px!important;background-position:60% center!important}
+ .hero-content{max-width:83%}
+ .hero-content h2{font-size:34px}
+ .overview-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .rank-card{grid-column:1/-1}
+ .overview-card{min-height:130px;padding:13px}
+ .recent-games{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .game-tile{min-height:155px}
+ .activity-tile{grid-column:1/-1}
+ .mobile-progress-cards{grid-template-columns:1fr 1fr}
+ .mobile-progress-card{background:#10191a;border-color:#2a3a3c}
+ .mobile-progress-card b{color:#70e184}
+ .games-library{padding:13px}
+ .library-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .mobile-nav{left:7px!important;right:7px!important}
+}
+@media(max-width:420px){
+ .topbar-search{max-width:132px}
+ .welcome-row h1{font-size:29px!important}
+ .hero-panel{min-height:220px!important}
+ .hero-content h2{font-size:29px}
+ .overview-grid{grid-template-columns:1fr 1fr!important}
+ .recent-games{grid-template-columns:1fr 1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.library-game{transition:none!important}}
