@@ -51,6 +51,22 @@ test("Smart Sync detection metadata accepts only explicit strings and numeric co
   assert.deepEqual(valid.items[0].detected, { gameName: "Halo", summary: "Campaign", confidence: 1 });
 });
 
+test("restored Smart Sync batches deduplicate normalized fingerprints case-insensitively", () => {
+  const baseItem = { name: "shot.png", type: "image/png", size: 10, status: "pending" };
+  const restored = normalizeScanBatch({
+    id: "batch",
+    items: [
+      { ...baseItem, id: "item-1", fingerprint: " Capture-A " },
+      { ...baseItem, id: "item-2", fingerprint: "capture-a" },
+      { ...baseItem, id: "item-3", fingerprint: "Capture-B" }
+    ]
+  });
+  assert.deepEqual(restored.items.map(item => ({ id: item.id, fingerprint: item.fingerprint })), [
+    { id: "item-1", fingerprint: "capture-a" },
+    { id: "item-3", fingerprint: "capture-b" }
+  ]);
+});
+
 test("restored Smart Sync metadata does not coerce malformed detection values", () => {
   const normalized = normalizeScanBatch({
     id: "batch",
