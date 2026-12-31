@@ -49,8 +49,8 @@ export function validateBackup(backup) {
       pins.some(pin => !pin || typeof pin !== "object" || !Number.isFinite(pin.x) || pin.x < 0 || pin.x > 1 ||
         !Number.isFinite(pin.y) || pin.y < 0 || pin.y > 1 || typeof pin.label !== "string" ||
         pin.label.trim().length < 1 || pin.label.length > 80 ||
-        (pin.gameId !== undefined && typeof pin.gameId !== "string") ||
-        (pin.gameName !== undefined && typeof pin.gameName !== "string"))
+        (pin.gameId !== undefined && (typeof pin.gameId !== "string" || pin.gameId.length > 120)) ||
+        (pin.gameName !== undefined && (typeof pin.gameName !== "string" || pin.gameName.length > 100)))
     )) return { valid: false, message: "Die Karten-Pins im Backup sind ungültig." };
   }
   if (data["gamer-place-cloud-game-id-map"] !== undefined) {
