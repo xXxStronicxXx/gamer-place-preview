@@ -13,7 +13,7 @@ export function normalizeExternalGame(record) {
   if (!id || !name) return null;
 
   const platforms = Array.isArray(record.platforms)
-    ? [...new Set(record.platforms.filter(safeInteger))]
+    ? [...new Set(record.platforms.slice(0, 100).filter(safeInteger))]
     : [];
   const releaseDate = safeInteger(record.first_release_date);
   const summary = cleanText(record.summary);
@@ -34,7 +34,7 @@ export function normalizeExternalGameResults(records, limit = 20) {
   const safeLimit = Number.isInteger(limit) ? Math.min(50, Math.max(1, limit)) : 20;
   const seen = new Set();
   const normalized = [];
-  for (const record of records) {
+  for (const record of records.slice(0, 500)) {
     const game = normalizeExternalGame(record);
     if (!game || seen.has(game.externalId)) continue;
     seen.add(game.externalId);
