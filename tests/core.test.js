@@ -1032,3 +1032,13 @@ test("backup validation rejects blank and oversized tutorial status values", () 
   assert.equal(validateBackup({ ...base, data: { "gamer-place-tutorial-complete": "x".repeat(121) } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-tutorial-complete": 42 } }).valid, false);
 });
+
+
+test("backup validation rejects oversized optional scan pin labels", () => {
+  const validPin = { x: 0.5, y: 0.5, label: "Fundort" };
+  const makeBackup = pin => ({ product: "Gamer Place", backupVersion: 1, data: { "gamer-place-scan-map-pins": { map: [pin] } } });
+  assert.equal(validateBackup(makeBackup({ ...validPin, gameId: "game-1", gameName: "Spiel" })).valid, true);
+  assert.equal(validateBackup(makeBackup({ ...validPin, gameId: "x".repeat(121) })).valid, false);
+  assert.equal(validateBackup(makeBackup({ ...validPin, gameName: "x".repeat(101) })).valid, false);
+  assert.equal(validateBackup(makeBackup({ ...validPin, gameId: 7 })).valid, false);
+});
