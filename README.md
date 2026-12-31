@@ -1,5 +1,13 @@
 # Gamer Place
 
+## Gamer Place v0.45.0
+
+- Erste zusammenhängende visuelle Neuausrichtung in Richtung eines Xbox-inspirierten Gaming-Dashboards.
+- Dunkle Konsolen-Optik mit Xbox-grünen Akzenten, überarbeiteter Navigation, Buttons, Karten, Spielbereichen und Fortschrittsanzeigen.
+- Hero-Bereich nutzt das vorhandene Gamer-Place-Keyvisual; bestehende Funktionen und lokale Datenflüsse bleiben erhalten.
+- Desktop- und iPhone-Layouts erhalten angepasste Abstände, Kontraste und Navigation.
+
+
 ## Gamer Place v0.44.0
 
 - Jeder Game Hub zeigt jetzt die acht neuesten manuell erfassten Spielzeit-Sitzungen dieses Spiels.
