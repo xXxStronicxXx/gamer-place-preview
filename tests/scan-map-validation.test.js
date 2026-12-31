@@ -39,3 +39,11 @@ test("scan-map removal safely handles invalid and out-of-range visible indexes",
   assert.deepEqual(removeScanMapPin(pins, 1), pins);
   assert.deepEqual(removeScanMapPin(pins, 0.5), pins);
 });
+
+test("scan-map normalization bounds raw pin scanning", () => {
+  const valid = { x: 0.5, y: 0.5, label: "Visible" };
+  const pins = [...Array(10000).fill(null), valid];
+  assert.deepEqual(normalizeScanMapPins(pins), []);
+  const withinBound = [...Array(9999).fill(null), valid];
+  assert.deepEqual(normalizeScanMapPins(withinBound), [valid]);
+});
