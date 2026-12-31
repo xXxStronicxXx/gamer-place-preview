@@ -69,12 +69,12 @@ export function clearScanBatch(batch) {
 }
 
 export function normalizeScanBatch(input) {
-  if (!input || typeof input !== "object" || !Array.isArray(input.items)) return createScanBatch();
+  if (!input || typeof input !== "object" || Array.isArray(input) || !Array.isArray(input.items)) return createScanBatch();
   const seenIds = new Set();
   const seenFingerprints = new Set();
   const items = [];
   for (const item of input.items.slice(0, MAX_ITEMS)) {
-    if (!item || typeof item.id !== "string" || !item.id.trim() ||
+    if (!item || typeof item.id !== "string" || !item.id.trim() || item.id.trim() !== item.id || item.id.length > 80 ||
       typeof item.name !== "string" || typeof item.fingerprint !== "string" ||
       !ALLOWED_TYPES.has(item.type) || !Number.isFinite(item.size) ||
       item.size <= 0 || item.size > MAX_SCAN_FILE_BYTES ||
@@ -96,7 +96,7 @@ export function normalizeScanBatch(input) {
     });
   }
   return {
-    id: typeof input.id === "string" ? input.id.slice(0, 100) : "scan-restored",
+    id: typeof input.id === "string" && input.id.trim() && input.id.trim() === input.id ? input.id.slice(0, 100) : "scan-restored",
     createdAt: typeof input.createdAt === "string" && Number.isFinite(Date.parse(input.createdAt)) ? input.createdAt : new Date().toISOString(),
     status: "collecting", items
   };
