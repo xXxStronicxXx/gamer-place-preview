@@ -55,7 +55,10 @@ export function buildGamingStats(games = [], history = []) {
   }
   const topPlayedGames = [...playtimeByGame.values()].map(game => ({ ...game, averageMinutes:Math.round(game.minutes / game.sessions) })).sort((a,b) => b.minutes-a.minutes || b.sessions-a.sessions || a.name.localeCompare(b.name,"de")).slice(0,5);
   const now = Date.now();
-  const weekStart = now - 7 * 86400000;
+  const weekStartDate = new Date(now);
+  weekStartDate.setHours(0, 0, 0, 0);
+  weekStartDate.setDate(weekStartDate.getDate() - 6);
+  const weekStart = weekStartDate.getTime();
   const localDateKey = date => {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
