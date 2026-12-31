@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog } from "../src/core/external-catalog.js";
+import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog, mergeExternalCatalogSuggestions } from "../src/core/external-catalog.js";
 
 test("normalizes IGDB metadata without exposing image assets", () => {
   const result = normalizeExternalGame({
@@ -98,4 +98,21 @@ test("external catalog client fails closed for invalid input, errors and malform
   assert.equal((await searchExternalGameCatalog("game", async () => ({ error: new Error("offline") }))).error, "catalog_unavailable");
   assert.equal((await searchExternalGameCatalog("game", async () => ({ data: {}, error: null }))).error, "invalid_response");
   assert.equal((await searchExternalGameCatalog("game", async () => { throw new Error("offline"); })).error, "catalog_unavailable");
+});
+
+test("merges online suggestions without replacing curated matches or duplicating names", () => {
+  const local = [
+    { name: "Grand Theft Auto V", platforms: ["xbox", "pc"] },
+    { name: "Minecraft", platforms: ["xbox", "nintendo"] }
+  ];
+  const remote = [
+    { id: 1, name: "Grand Theft Auto V" },
+    { id: 2, name: "Grand Theft Auto VI" },
+    { id: 3, name: "Cyberpunk 2077" }
+  ];
+  const merged = mergeExternalCatalogSuggestions(local, remote, 3);
+  assert.deepEqual(merged.map(game => game.name), ["Grand Theft Auto V", "Minecraft", "Grand Theft Auto VI"]);
+  assert.deepEqual(merged[0].platforms, ["xbox", "pc"]);
+  assert.equal(merged[2].source, "igdb");
+  assert.deepEqual(merged[2].platforms, []);
 });
