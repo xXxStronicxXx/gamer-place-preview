@@ -911,6 +911,39 @@ test("gaming statistics aggregate game status, objectives, achievements and plat
   assert.deepEqual(stats.platforms.map(item=>[item.name,item.count]),[["Xbox",2],["PC",1]]);
 });
 
+test("gaming statistics ignore malformed sessions and invalid gamerscore values", () => {
+  const games = [{ id: "g1", name: "Halo", achievements: [
+    { gamerscore: 100, unlocked: true }, { gamerscore: "200", unlocked: true },
+    { gamerscore: 2.5, unlocked: true }, { gamerscore: -10, unlocked: true },
+    { gamerscore: 1001, unlocked: true }, { gamerscore: 50, unlocked: false }
+  ] }];
+  const history = [
+    { type: "play-session", gameId: "g1", durationMinutes: 60, occurredAt: new Date().toISOString() },
+    { type: "play-session", gameId: "g1", durationMinutes: 60, occurredAt: 123 },
+    { type: "play-session", gameId: 7, durationMinutes: 60, occurredAt: new Date().toISOString() },
+    { type: "play-session", gameId: "g1", durationMinutes: 1441, occurredAt: new Date().toISOString() }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.equal(stats.totalGamerscore, 150);
+  assert.equal(stats.unlockedGamerscore, 100);
+  assert.equal(stats.unlockedAchievements, 5);
+  assert.equal(stats.playSessions, 1);
+  assert.equal(stats.sessionMinutes, 60);
+  assert.equal(stats.topPlayedGames.length, 1);
+  assert.equal(stats.topPlayedGames[0].sessions, 1);
+});
+
+test("per-game session history rejects non-string identifiers and timestamps", () => {
+  const history = [
+    { id: "valid", type: "play-session", gameId: "g1", title: "Valid", durationMinutes: 30, occurredAt: "2026-01-01T10:00:00.000Z" },
+    { id: "numeric-date", type: "play-session", gameId: "g1", title: "Bad date", durationMinutes: 30, occurredAt: 123 },
+    { id: "numeric-id", type: "play-session", gameId: "g1", title: 7, durationMinutes: 30, occurredAt: "2026-01-01T10:00:00.000Z" },
+    { id: "numeric-game", type: "play-session", gameId: 1, title: "Wrong ID", durationMinutes: 30, occurredAt: "2026-01-01T10:00:00.000Z" }
+  ];
+  assert.deepEqual(getGamePlaySessions(history, "g1").map(event => event.id), ["valid"]);
+  assert.deepEqual(getGamePlaySessions(history, 1), []);
+});
+
 test("most-played games include latest session timestamp and average duration", () => {
   const games = [{ id:"g1", name:"Halo" }, { id:"g2", name:"Forza" }];
   const history = [

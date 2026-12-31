@@ -1,3 +1,11 @@
+## Gamer Place v0.99.7 – Statistikdaten abgesichert
+
+- Die Spielzeit-Auswertung akzeptiert nur echte Text-Zeitstempel und passende Spiel-IDs.
+- Die Sitzungsübersicht blendet fehlerhafte IDs, Titel, Details und Zeitstempel aus.
+- Gamerscore wird nur aus ganzzahligen Werten zwischen 0 und 1.000 addiert; Zeichenketten, Dezimalwerte und Ausreißer verfälschen die Summen nicht.
+- Neue Regressionstests prüfen manipulierte Sitzungsdaten und ungültige Gamerscore-Werte.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.7 angehoben.
+
 ## Gamer Place v0.99.6 – Gaming-History-Validierung
 
 - History-Einträge prüfen jetzt Eingabetypen strikt statt fremde Werte stillschweigend in Text umzuwandeln.
