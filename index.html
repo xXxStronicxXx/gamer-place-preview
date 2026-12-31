@@ -47,7 +47,7 @@
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
         <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Einstellungen</a>
-        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.85.0</span></div>
+        <div class="sidebar-version">GAMER PLACE <span>VERSION 0.85.1</span></div>
       </div>
     </aside>
 
@@ -479,6 +479,18 @@
       <p class="eyebrow">DEIN PERSÖNLICHER SPIELBEREICH</p>
       <h2 id="game-modal-title">Dein Game</h2>
       <p id="game-modal-platform" class="game-modal-platform"></p>
+      <section class="game-hub-overview" aria-label="Spielübersicht">
+        <div><span>STATUS</span><strong id="game-hub-status">Nicht begonnen</strong></div>
+        <div><span>SPIELZEIT</span><strong id="game-hub-playtime">0 Std. 0 Min.</strong></div>
+        <div><span>SPIELZIELE</span><strong id="game-hub-objectives">0 / 0</strong></div>
+        <div><span>ERFOLGE</span><strong id="game-hub-achievements">0 / 0</strong></div>
+      </section>
+      <nav class="game-hub-jump-nav" aria-label="Game-Hub-Bereiche">
+        <button type="button" data-game-hub-target="objectives-panel">Ziele</button>
+        <button type="button" data-game-hub-target="achievements-panel">Erfolge</button>
+        <button type="button" data-game-hub-target="playtime-panel">Spielzeit</button>
+        <button type="button" data-game-hub-target="game-notes">Notizen</button>
+      </nav>
       <form id="game-details-form" class="profile-form">
         <label for="game-progress">Dein Spielstatus</label>
         <select id="game-progress"><option value="Nicht begonnen">Nicht begonnen</option><option value="In Arbeit">In Arbeit</option><option value="Abgeschlossen">Abgeschlossen</option></select>
@@ -491,7 +503,7 @@
             <button class="secondary-button" id="game-cover-remove" type="button">Cover entfernen</button>
           </div>
         </section>
-        <section class="game-objectives" aria-labelledby="game-objectives-title">
+        <section class="game-objectives" id="objectives-panel" aria-labelledby="game-objectives-title">
           <div class="game-objectives-heading"><h3 id="game-objectives-title">Deine Spielziele</h3><span id="objective-progress-label">0 / 0 erledigt</span></div>
           <div class="objective-progress-track"><span id="objective-progress-bar"></span></div>
           <div id="objective-form" class="objective-form">
@@ -502,7 +514,7 @@
           <ul id="objective-list" class="objective-list"></ul>
           <p id="objective-empty" class="objective-empty">Noch keine Ziele angelegt.</p>
         </section>
-        <section class="game-objectives" aria-labelledby="game-achievements-title">
+        <section class="game-objectives" id="achievements-panel" aria-labelledby="game-achievements-title">
           <div class="game-objectives-heading"><h3 id="game-achievements-title">Erfolge</h3><span id="achievement-progress-label">0 / 0 freigeschaltet</span></div>
           <div class="objective-progress-track"><span id="achievement-progress-bar"></span></div>
           <p id="achievement-score-label" class="objective-empty">0 / 0 Gamerscore</p>
@@ -517,7 +529,7 @@
           <p id="achievement-empty" class="objective-empty">Noch keine Erfolge eingetragen.</p>
           <p class="game-modal-hint">Manuell eingetragene Erfolge – keine automatische Xbox-Synchronisierung.</p>
         </section>
-        <section class="game-playtime-editor" aria-labelledby="game-playtime-title">
+        <section class="game-playtime-editor" id="playtime-panel" aria-labelledby="game-playtime-title">
           <div class="game-objectives-heading"><h3 id="game-playtime-title">Spielzeit</h3><strong id="game-playtime-total">0 Std. 0 Min.</strong></div>
           <p class="game-modal-hint">Erfasse deine gespielte Zeit manuell. Die Gesamtzeit wird in deinen Gaming-Statistiken mitgezählt.</p>
           <div class="objective-form">
