@@ -95,3 +95,22 @@ test("every local app-shell resource exists in the repository", async () => {
     );
   }
 });
+
+test("all local JavaScript imports under src are included in the offline app shell", async () => {
+  const cached = new Set(cachedPaths());
+  const sourceFiles = ["src/app.js"];
+  const coreEntries = await (await import("node:fs/promises")).readdir(new URL("../src/core/", import.meta.url), { withFileTypes: true });
+  for (const entry of coreEntries) {
+    if (entry.isFile() && entry.name.endsWith(".js")) sourceFiles.push("src/core/" + entry.name);
+  }
+
+  for (const relativePath of sourceFiles) {
+    const source = await readFile(new URL("../" + relativePath, import.meta.url), "utf8");
+    const imports = [...source.matchAll(/(?:from\\s*|import\\s*)["'](\\.[^"']+)["']/g)];
+    for (const imported of imports) {
+      const resolved = new URL(imported[1], "https://app.example/" + relativePath);
+      const cachedPath = "./" + resolved.pathname.replace(/^\\//, "");
+      assert.ok(cached.has(cachedPath), relativePath + " imports " + cachedPath + ", which must be cached");
+    }
+  }
+});
