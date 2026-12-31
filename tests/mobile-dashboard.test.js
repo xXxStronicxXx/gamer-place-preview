@@ -29,3 +29,13 @@ test('mobile dashboard applies compact layouts at both phone breakpoints', () =>
   assert.match(mobilePatch, /@media\s*\(max-width:\s*390px\)/);
   assert.match(mobilePatch, /\.gaming-stat-card\s*\{[^}]*padding:\s*9px\s*!important/s);
 });
+
+
+test('mobile home uses a compact Xbox-inspired feed instead of the oversized hero', () => {
+  const redesign = css.slice(css.lastIndexOf('/* Gamer Place 0.84.0'));
+  assert.match(redesign, /\.hero-panel\s*\{[^}]*display:\s*none\s*!important/s);
+  assert.match(redesign, /\.welcome-row\s*,\s*\.hero-panel\s*\{[^}]*display:\s*none/s);
+  assert.match(redesign, /\.topbar-search\s*\{[^}]*display:\s*flex\s*!important/s);
+  assert.match(redesign, /\.showcase-grid\s*\{[^}]*overflow-x:\s*auto/s);
+  assert.match(redesign, /\.mobile-nav\s*\{[^}]*position:\s*fixed/s);
+});
