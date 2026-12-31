@@ -11,7 +11,7 @@ import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/aut
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
-  version: "0.39.7",
+  version: "0.39.8",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -389,7 +389,7 @@ function renderDashboardPreview() {
   const gamerscoreBar = document.querySelector("#mobile-gamerscore-bar");
   if (achievementBar) achievementBar.style.width = achievementPercent + "%";
   if (gamerscoreBar) gamerscoreBar.style.width = gamerscorePercent + "%";
-  const games = allGames.slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 3);
+  const games = allGames.slice().sort((a, b) => { const priority = game => game.progress === "In Arbeit" ? 0 : game.progress === "Nicht begonnen" ? 1 : game.progress === "Abgeschlossen" ? 2 : 1; return priority(a) - priority(b) || String(b.addedAt || "").localeCompare(String(a.addedAt || "")); }).slice(0, 3);
   const recent = document.querySelector("#recent-game-list");
   if (recent) {
     recent.replaceChildren();
@@ -418,6 +418,15 @@ function renderDashboardPreview() {
         body.className = "game-info";
         const title = document.createElement("h3");
         title.textContent = game.name;
+        const meta = document.createElement("div");
+        meta.className = "game-tile-meta";
+        const platformNames = { xbox: "Xbox", playstation: "PlayStation", pc: "PC", nintendo: "Nintendo", other: "Andere" };
+        const platform = document.createElement("span");
+        platform.textContent = platformNames[game.platform] || "Plattform offen";
+        const status = document.createElement("span");
+        status.textContent = game.progress || "Nicht begonnen";
+        status.className = "game-tile-status" + (game.progress === "In Arbeit" ? " is-active" : "");
+        meta.append(platform, status);
         const objectiveProgress = getObjectiveProgress(Array.isArray(game.objectives) ? game.objectives : []);
         const achievementProgress = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
         const percent = achievementProgress.total
@@ -435,7 +444,7 @@ function renderDashboardPreview() {
         const progressLabel = document.createElement("small");
         progressLabel.className = "game-progress-label";
         progressLabel.textContent = percent + "%";
-        body.append(title, progress, progressLabel);
+        body.append(title, meta, progress, progressLabel);
         tile.append(cover, body);
         tile.addEventListener("click", () => openGameHub(game.id));
         tile.setAttribute("role", "button");
