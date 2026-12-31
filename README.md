@@ -1,3 +1,10 @@
+## Gamer Place v0.99.0 – Qualitätskorrektur
+
+- Die lokale Cover-Prüfung akzeptiert nur nichtleere, kanonisch codierte Base64-Bilddaten für JPG, PNG und WebP.
+- Leere oder fehlerhaft codierte Bilddaten werden vor dem Speichern abgewiesen.
+- Die maximale Größe ist jetzt konsistent auf 350 KiB begrenzt.
+- Neue automatisierte Tests decken gültige Formate, fehlerhafte Payloads und die Größenbegrenzung ab.
+
 ## Gamer Place v0.99.0
 
 - Gaming-History lässt sich jetzt zusätzlich nach einem einzelnen Spiel filtern.
