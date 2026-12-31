@@ -2765,3 +2765,75 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
  .home-feature-panels{gap:9px}
 }
 @media(prefers-reduced-motion:reduce){.showcase-game{transition:none}}
+
+
+/* Gamer Place 0.64.7 — dashboard-first hierarchy and console-style navigation */
+.welcome-row{display:none!important}
+.topbar{
+ position:sticky;top:0;z-index:12;
+ background:rgba(10,15,17,.94);backdrop-filter:blur(18px);
+ border-bottom:1px solid #293b2d;
+}
+.main-content{min-width:0}
+.hero-panel{
+ margin-top:18px;min-height:270px;
+ border-color:#426331;
+ background:
+  radial-gradient(ellipse at 78% 45%,#72b92b35 0%,transparent 34%),
+  linear-gradient(112deg,#17251a 0%,#15221a 52%,#101a1c 100%);
+}
+.hero-panel:after{background:linear-gradient(90deg,transparent 50%,#08100924),linear-gradient(0deg,#060a0a18,transparent 55%)}
+.hero-content h2{letter-spacing:-.06em}
+.hero-content h2 em{font-family:inherit;font-weight:850;font-style:normal;color:#aaf04b}
+.home-showcase{margin-top:22px}
+.home-showcase-head{padding-bottom:2px}
+.home-showcase-head h2{font-size:clamp(22px,2.1vw,28px)}
+.showcase-grid{
+ display:flex!important;gap:14px;overflow-x:auto;overflow-y:hidden;
+ padding:5px 3px 15px;scroll-snap-type:x mandatory;
+ scroll-padding-inline:3px;overscroll-behavior-inline:contain;
+}
+.showcase-game{flex:0 0 clamp(190px,16vw,220px);scroll-snap-align:start}
+.showcase-art{height:clamp(205px,17vw,235px)}
+.home-feature-panels{margin-top:4px}
+.section-title-row{margin-top:25px}
+@media(min-width:1200px){
+ .main-content{margin-right:218px}
+ .hero-panel{min-height:290px}
+ .showcase-grid{gap:16px}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .main-content{margin-right:0}
+ .hero-panel{min-height:260px}
+}
+@media(max-width:760px){
+ .topbar{margin:0 -14px 0!important;padding:0 14px!important}
+ .hero-panel{
+  margin:0 -14px 18px!important;min-height:220px!important;
+  padding:22px 18px!important;border-radius:0 0 15px 15px!important;
+ }
+ .hero-content{max-width:83%}
+ .hero-content h2{font-size:clamp(30px,8vw,39px)!important}
+ .home-showcase{margin-top:0;gap:11px}
+ .home-showcase-head{align-items:flex-end;gap:8px}
+ .home-showcase-head h2{font-size:21px}
+ .home-showcase-head p:not(.eyebrow){font-size:10px;max-width:260px}
+ .home-showcase-head .text-link{font-size:9px;margin-bottom:3px}
+ .showcase-grid{
+  margin:0 -14px;padding:4px 14px 13px;gap:11px;
+  scroll-padding-inline:14px;
+ }
+ .showcase-game{flex-basis:174px}
+ .showcase-art{height:196px}
+ .showcase-game-info{padding:10px 11px 12px}
+ .home-feature-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .home-feature-card{min-height:126px}
+ .overview-grid,.gaming-stats-panel,.rank-progression{display:none!important}
+ .mobile-library-summary{margin-top:4px}
+}
+@media(max-width:390px){
+ .showcase-game{flex-basis:160px}
+ .showcase-art{height:184px}
+ .home-feature-panels{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.showcase-grid{scroll-behavior:auto}}
