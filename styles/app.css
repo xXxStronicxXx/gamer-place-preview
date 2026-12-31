@@ -2078,3 +2078,22 @@ body{background:radial-gradient(ellipse at 68% -12%,#29303b 0,transparent 38%),v
 @media(min-width:761px){.main-content{padding-left:clamp(28px,3vw,54px);padding-right:clamp(28px,3vw,54px)}.hero-panel{min-height:320px}.recent-games{gap:13px}.library-list{gap:14px}}
 @media(max-width:760px){.hero-panel{background-position:center,58% center}.library-cover-art{height:190px}}
 @media(max-width:420px){.library-cover-art{height:165px}}
+
+
+/* Final override pass: neutralize legacy green declarations, including !important rules. */
+.primary-button{background:linear-gradient(135deg,#e2c58f,#b38b51)!important;border-color:#d0ad73!important;color:#17191e!important;box-shadow:0 5px 16px #0003!important}
+.primary-button:hover{background:#f0d9aa!important;border-color:#e0c58f!important}
+.rail-heading span:last-child,.mobile-progress-card b,.stats-top-game-rank{color:#ead4a6!important}
+.rail-xp span{background:linear-gradient(90deg,#98764a,#e2c58f)!important;box-shadow:0 0 12px #c5a36b44!important}
+.mobile-nav a.active span{color:#ead4a6!important;filter:drop-shadow(0 0 7px #c5a36b44)!important}
+.game-tile-status.is-active{border-color:#8c7046!important;background:#2c251b!important;color:#f0d9aa!important}
+.brand-symbol{background:linear-gradient(145deg,#34302a,#11161e)!important;color:#ead4a6!important;text-shadow:0 0 12px #c5a36b55!important}
+.brand-name span{color:#ead4a6!important}
+.nav-link.active{box-shadow:inset 3px 0 #c5a36b,0 0 18px #c5a36b12!important}
+.topbar-search:focus-within{border-color:#c5a36b!important;box-shadow:0 0 0 3px #c5a36b18!important}
+.secondary-button:hover{border-color:#c5a36b!important;color:#ead4a6!important}
+.hero-kicker{border-color:#c5a36b55!important;background:#1b1b1c!important;color:#ead4a6!important}
+.hero-content h2 em{color:#ead4a6!important}
+.activity-bars i{background:linear-gradient(180deg,#e2c58f,#98764a)!important}
+.game-tile:hover{border-color:#8c7046!important;box-shadow:0 16px 32px #0007,0 0 0 1px #c5a36b22!important}
+.brand-symbol img{filter:drop-shadow(0 0 9px #c5a36b55)!important}
