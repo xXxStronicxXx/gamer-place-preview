@@ -16,3 +16,13 @@ test("profile rejects malformed timestamps without coercion", () => {
     assert.equal("value" in result, false);
   }
 });
+
+
+test("profile rejects oversized avatar data before base64 validation", () => {
+  const result = buildProfile({
+    name: "Player",
+    avatarData: "data:image/png;base64," + "A".repeat(2_000_000)
+  });
+  assert.equal(result.valid, false);
+  assert.match(result.message, /Profilbild/);
+});
