@@ -10,6 +10,11 @@ const ALLOWED_TYPES = new Set([
 ]);
 const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 const textValue = value => typeof value === "string" ? value : "";
+const safeTimestamp = value => {
+  if (typeof value !== "string") return -Infinity;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : -Infinity;
+};
 export const MAX_HISTORY_EVENTS = 10000;
 
 export function createHistoryEvent(input, id = `history-${Date.now()}`) {
@@ -57,7 +62,7 @@ export function addHistoryEvent(events, input, id) {
   );
   if (duplicate) return { added: false, events: current, reason: "duplicate" };
   return { added: true, events: [...current, event].sort((a, b) =>
-    Date.parse(b.occurredAt) - Date.parse(a.occurredAt)
+    safeTimestamp(b?.occurredAt) - safeTimestamp(a?.occurredAt)
   ), reason: null };
 }
 
