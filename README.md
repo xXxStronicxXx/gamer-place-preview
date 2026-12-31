@@ -1,5 +1,10 @@
 # Gamer Place
 
+## Gamer Place v0.82.0
+
+- Die Smart-Sync-Übersicht zeigt offene, zu prüfende und bestätigte Dateien getrennt an.
+- Jede Datei erhält eine Statusbezeichnung statt eines pauschalen „vorgemerkt“.
+
 ## Gamer Place v0.81.0
 
 - Smart-Sync-Backups behalten jetzt auch manuell bestätigte Einträge.
