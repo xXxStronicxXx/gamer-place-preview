@@ -1688,9 +1688,8 @@ function renderSyncBatch() {
   const list = document.querySelector("#sync-file-list");
   const summary = document.querySelector("#sync-summary");
   if (!list || !summary) return;
-  if (!writeJson(scanBatchKey, activeScanBatch)) showAppMessage("Smart-Sync-Liste konnte nicht lokal gespeichert werden.", "error");
   const stats = getScanBatchSummary(activeScanBatch);
-  summary.textContent = stats.total ? `${stats.total} Dateien · ${stats.pending} offen · ${stats.review} zu prüfen · ${stats.confirmed} bestätigt` : "Noch keine Dateien vorgemerkt.";
+  summary.textContent = stats.total ? stats.total + " Dateien · " + stats.pending + " offen · " + stats.review + " zu prüfen · " + stats.confirmed + " bestätigt" : "Noch keine Dateien vorgemerkt."; 
   list.replaceChildren();
   activeScanBatch.items.forEach(item => {
     const row = document.createElement("div");
@@ -1699,16 +1698,26 @@ function renderSyncBatch() {
     name.textContent = item.name;
     const meta = document.createElement("small");
     const statusLabels = { pending: "Wartet auf Analyse", review: "Manuelle Prüfung", confirmed: "Bestätigt" };
-    meta.textContent = `${item.type} · ${(item.size / 1024 / 1024).toFixed(2)} MB · ${statusLabels[item.status] || "Unbekannter Status"}`;
+    meta.textContent = item.type + " · " + (item.size / 1024 / 1024).toFixed(2) + " MB · " + (statusLabels[item.status] || "Unbekannter Status");
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "sync-remove";
     remove.textContent = "Entfernen";
-    remove.setAttribute("aria-label", `${item.name} aus dem Batch entfernen`);
-    remove.addEventListener("click", () => { activeScanBatch = removeScanItem(activeScanBatch, item.id); renderSyncBatch(); });
+    remove.setAttribute("aria-label", item.name + " aus dem Batch entfernen");
+    remove.addEventListener("click", () => saveScanBatch(removeScanItem(activeScanBatch, item.id)));
     row.append(name, meta, remove);
     list.append(row);
   });
+}
+
+function saveScanBatch(nextBatch) {
+  if (!writeJson(scanBatchKey, nextBatch)) {
+    showAppMessage("Smart-Sync-Liste konnte nicht gespeichert werden. Deine bisherige Liste bleibt erhalten.", "error");
+    return false;
+  }
+  activeScanBatch = nextBatch;
+  renderSyncBatch();
+  return true;
 }
 
 function initSmartSync() {
@@ -1717,17 +1726,16 @@ function initSmartSync() {
   if (!picker) return;
   picker.addEventListener("change", () => {
     const result = addScanFiles(activeScanBatch, picker.files);
-    activeScanBatch = result.batch;
-    renderSyncBatch();
-    if (result.rejected.length) showAppMessage(`${result.added} hinzugefügt, ${result.rejected.length} abgewiesen.`, result.added ? "success" : "error");
-    else if (result.added) showAppMessage(`${result.added} Datei(en) für Smart Sync vorgemerkt.`, "success");
+    if (result.added || result.rejected.length) {
+      const saved = saveScanBatch(result.batch);
+      if (saved && result.rejected.length) showAppMessage(result.added + " hinzugefügt, " + result.rejected.length + " abgewiesen.", result.added ? "success" : "error");
+      else if (saved && result.added) showAppMessage(result.added + " Datei(en) für Smart Sync vorgemerkt.", "success");
+    }
     picker.value = "";
   });
   clear?.addEventListener("click", () => {
     if (!activeScanBatch.items.length) return;
-    activeScanBatch = clearScanBatch(activeScanBatch);
-    renderSyncBatch();
-    showAppMessage("Smart-Sync-Batch geleert.", "success");
+    if (saveScanBatch(clearScanBatch(activeScanBatch))) showAppMessage("Smart-Sync-Batch geleert.", "success");
   });
   renderSyncBatch();
 }
