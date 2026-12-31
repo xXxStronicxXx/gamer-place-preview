@@ -58,3 +58,10 @@ test("stable cloud ID mapping rejects non-string generated UUIDs without coercio
   assert.equal(result.valid, false);
   assert.equal(coerced, false);
 });
+
+
+test("stable cloud ID mapping rejects duplicate local game IDs", () => {
+  const result = buildStableGameIdMap([{ id: "local-1" }, { id: "local-1" }], {}, () => uuid(0));
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /doppelte lokale IDs/);
+});
