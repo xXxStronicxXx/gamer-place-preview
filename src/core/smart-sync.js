@@ -1,4 +1,5 @@
 const MAX_ITEMS = 30;
+const MAX_INPUT_FILES_TO_INSPECT = 100;
 export const MAX_SCAN_FILE_BYTES = 20 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime"]);
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -25,8 +26,10 @@ export function addScanFiles(batch, files) {
   const rejected = [];
   const seen = new Set(next.map(item => item.fingerprint));
   const source = files && typeof files[Symbol.iterator] === "function" ? files : [];
+  let inspected = 0;
   for (const file of source) {
-    if (next.length >= MAX_ITEMS) { rejected.push({ name: "Weitere Dateien", reason: "limit" }); break; }
+    inspected += 1;
+    if (inspected > MAX_INPUT_FILES_TO_INSPECT || next.length >= MAX_ITEMS) { rejected.push({ name: "Weitere Dateien", reason: "limit" }); break; }
     const validation = validateScanFile(file);
     if (!validation.valid) { rejected.push({ name: file?.name || "Datei", reason: validation.reason }); continue; }
     if (typeof file.name !== "string" || !file.name.trim()) { rejected.push({ name: "Datei", reason: "name" }); continue; }
