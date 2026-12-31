@@ -2,8 +2,12 @@ const PLATFORMS = new Set(["xbox", "playstation", "pc", "nintendo", "other"]);
 
 export function validateProfile(input = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  const name = typeof input.name === "string" ? input.name.trim() : "";
-  const bio = typeof input.bio === "string" ? input.bio.trim() : "";
+  const rawName = typeof input.name === "string" ? input.name : "";
+  const rawBio = typeof input.bio === "string" ? input.bio : "";
+  if (rawName.length > 40) return { valid: false, message: "Der Spielername muss zwischen 1 und 40 Zeichen lang sein." };
+  if (rawBio.length > 300) return { valid: false, message: "Deine Bio darf höchstens 300 Zeichen enthalten." };
+  const name = rawName.trim();
+  const bio = rawBio.trim();
   if (name.length < 1 || name.length > 40) {
     return { valid: false, message: "Der Spielername muss zwischen 1 und 40 Zeichen lang sein." };
   }
@@ -25,7 +29,9 @@ export function validateProfile(input = {}) {
 
 export function validateGame(input = {}) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  const name = typeof input.name === "string" ? input.name.trim() : "";
+  const rawName = typeof input.name === "string" ? input.name : "";
+  if (rawName.length > 100) return { valid: false, message: "Der Spielname muss zwischen 1 und 100 Zeichen lang sein." };
+  const name = rawName.trim();
   const platform = typeof input.platform === "string" ? input.platform : "";
   if (name.length < 1 || name.length > 100) {
     return { valid: false, message: "Der Spielname muss zwischen 1 und 100 Zeichen lang sein." };
