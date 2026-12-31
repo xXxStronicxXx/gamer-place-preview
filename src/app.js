@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.81.0",
+  version: "0.82.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1690,7 +1690,7 @@ function renderSyncBatch() {
   if (!list || !summary) return;
   if (!writeJson(scanBatchKey, activeScanBatch)) showAppMessage("Smart-Sync-Liste konnte nicht lokal gespeichert werden.", "error");
   const stats = getScanBatchSummary(activeScanBatch);
-  summary.textContent = stats.total ? `${stats.total} Dateien vorgemerkt · ${stats.pending} warten auf Analyse` : "Noch keine Dateien vorgemerkt.";
+  summary.textContent = stats.total ? `${stats.total} Dateien · ${stats.pending} offen · ${stats.review} zu prüfen · ${stats.confirmed} bestätigt` : "Noch keine Dateien vorgemerkt.";
   list.replaceChildren();
   activeScanBatch.items.forEach(item => {
     const row = document.createElement("div");
@@ -1698,7 +1698,7 @@ function renderSyncBatch() {
     const name = document.createElement("strong");
     name.textContent = item.name;
     const meta = document.createElement("small");
-    meta.textContent = `${item.type} · ${(item.size / 1024 / 1024).toFixed(2)} MB · vorgemerkt`;
+    const statusLabels = { pending: "Wartet auf Analyse", review: "Manuelle Prüfung", confirmed: "Bestätigt" };\n    meta.textContent = `${item.type} · ${(item.size / 1024 / 1024).toFixed(2)} MB · ${statusLabels[item.status] || "Unbekannter Status"}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "sync-remove";
