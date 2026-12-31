@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.64.7",
+  version: "0.64.8",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -655,8 +655,44 @@ function renderGameCoverPreview(data = "") {
   if (label) label.hidden = Boolean(cover);
 }
 
+function syncFeaturedGameCovers(games = []) {
+  const normalize = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  document.querySelectorAll("[data-featured-game]").forEach(card => {
+    const featuredName = card.dataset.featuredGame || "";
+    const featuredCatalog = findCatalogGame(featuredName);
+    const match = games.find(game => {
+      const gameCatalog = findCatalogGame(game.name);
+      return (featuredCatalog && gameCatalog && featuredCatalog.name === gameCatalog.name) ||
+        normalize(game.name) === normalize(featuredName);
+    });
+    const art = card.querySelector(".showcase-art");
+    if (!art) return;
+    const cover = validateGameCover(match?.coverData);
+    const existingBadge = art.querySelector(".showcase-user-cover-badge");
+    if (cover.valid && cover.value) {
+      art.style.backgroundImage = `linear-gradient(0deg,#050809d9 0%,#05080918 72%),url("${cover.value}")`;
+      art.style.backgroundSize = "cover";
+      art.style.backgroundPosition = "center";
+      art.classList.add("has-user-cover");
+      if (!existingBadge) {
+        const badge = document.createElement("span");
+        badge.className = "showcase-user-cover-badge";
+        badge.textContent = "DEIN COVER";
+        art.append(badge);
+      }
+    } else {
+      art.style.backgroundImage = "";
+      art.style.backgroundSize = "";
+      art.style.backgroundPosition = "";
+      art.classList.remove("has-user-cover");
+      existingBadge?.remove();
+    }
+  });
+}
+
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
   const allGames = readGames();
+  syncFeaturedGameCovers(allGames);
   const platformFilter = document.querySelector("#library-platform-filter")?.value || "";
   const statusFilter = document.querySelector("#library-status-filter")?.value || "";
   const sortBy = document.querySelector("#library-sort")?.value || "recent";

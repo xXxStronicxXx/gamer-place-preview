@@ -2837,3 +2837,24 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
  .home-feature-panels{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.showcase-grid{scroll-behavior:auto}}
+
+
+/* Gamer Place 0.64.8 — personal covers flow into matching dashboard hubs */
+.showcase-art.has-user-cover{
+ background-color:#101713;
+ background-repeat:no-repeat;
+}
+.showcase-user-cover-badge{
+ position:absolute;z-index:3;top:11px;right:11px;
+ padding:5px 7px;border:1px solid #b8ff6a66;border-radius:4px;
+ background:#0b130dcc;color:#c9ff8d;
+ font-size:7px;font-weight:900;letter-spacing:.13em;
+ box-shadow:0 3px 12px #0008;
+}
+.showcase-art.has-user-cover:before{
+ background:linear-gradient(180deg,#0508090b 0%,#05080908 35%,#050809e8 100%);
+}
+.showcase-art.has-user-cover b,
+.showcase-art.has-user-cover .showcase-franchise{
+ text-shadow:0 2px 10px #000,0 1px 3px #000;
+}
