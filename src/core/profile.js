@@ -7,6 +7,10 @@ import { validateProfile } from "./validation.js";
 export function buildProfile(input = {}, updatedAt = new Date().toISOString()) {
   const validation = validateProfile(input);
   if (!validation.valid) return validation;
+  if (typeof updatedAt !== "string" || !Number.isFinite(Date.parse(updatedAt))) {
+    return { valid: false, message: "Der Profil-Zeitstempel ist ungültig." };
+  }
+  const normalizedUpdatedAt = new Date(updatedAt).toISOString();
   return {
     valid: true,
     value: {
@@ -15,7 +19,7 @@ export function buildProfile(input = {}, updatedAt = new Date().toISOString()) {
       avatarStyle: validation.value.avatarStyle,
       avatarData: validation.value.avatarData,
       background: validation.value.background,
-      updatedAt
+      updatedAt: normalizedUpdatedAt
     }
   };
 }
