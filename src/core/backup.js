@@ -1,5 +1,6 @@
 import { validateGameCover } from "./validation.js";
 import { createHistoryEvent, MAX_HISTORY_EVENTS } from "./history.js";
+import { MAX_GAMES } from "./library.js";
 
 const BACKUP_KEYS = new Set(["gamer-place-demo-games","gamer-place-demo-profile","gamer-place-demo-history","gamer-place-demo-feedback","gamer-place-tutorial-complete","gamer-place-settings","gamer-place-smart-sync-batch","gamer-place-cloud-game-id-map","gamer-place-scan-map-pins","gamer-place-rank-state"]);
 const BACKUP_KEYS_SET = BACKUP_KEYS;
@@ -10,7 +11,7 @@ export function validateBackup(backup) {
   }
   const data = backup.data;
   if (Object.keys(data).some(key => !BACKUP_KEYS.has(key))) return { valid: false, message: "Das Backup enthält unbekannte Datenbereiche." };
-  if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].length > 2000 || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || !game.id.trim() || game.id.length > 120 || typeof game.name !== "string" || !game.name.trim() || game.name.length > 100 || !["xbox", "playstation", "pc", "nintendo", "other"].includes(game.platform)) || new Set(data["gamer-place-demo-games"].map(game => game.id)).size !== data["gamer-place-demo-games"].length)) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
+  if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].length > MAX_GAMES || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || !game.id.trim() || game.id.length > 120 || typeof game.name !== "string" || !game.name.trim() || game.name.length > 100 || !["xbox", "playstation", "pc", "nintendo", "other"].includes(game.platform)) || new Set(data["gamer-place-demo-games"].map(game => game.id)).size !== data["gamer-place-demo-games"].length)) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
   if (Array.isArray(data["gamer-place-demo-games"]) && data["gamer-place-demo-games"].some(game => game.coverData !== undefined && !validateGameCover(game.coverData).valid)) return { valid: false, message: "Ein Spiele-Cover im Backup ist ungültig oder zu groß." };
   if (data["gamer-place-demo-history"] !== undefined && (!Array.isArray(data["gamer-place-demo-history"]) || data["gamer-place-demo-history"].length > MAX_HISTORY_EVENTS || data["gamer-place-demo-history"].some(event => !event || typeof event !== "object" || !createHistoryEvent(event, event.id).valid))) return { valid: false, message: "Die Gaming-History im Backup ist ungültig oder zu umfangreich." };
   if (data["gamer-place-demo-feedback"] !== undefined && data["gamer-place-demo-feedback"].length > 1000) return { valid: false, message: "Der Feedback-Bereich im Backup ist zu umfangreich." };
