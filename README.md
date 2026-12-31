@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.54.0
+
+- Bildrechte-Dokumentation für offizielle Spielcover und Artworks ergänzt.
+- IGDB-Partnerschaft, Attribution, Publisher-Rechte und sichere API-Zugangsdaten getrennt dokumentiert.
+- Bildquellen-Bereich korrigiert und mit der tatsächlich vorhandenen Dokumentation verknüpft.
+- Offizielle Spielbilder bleiben bis zur konkreten Rechtefreigabe bewusst deaktiviert.
+
 ## Gamer Place v0.50.0
 
 - Vier originale Cover-Artworks für Tactical, Open World, Fantasy und Racing als skalierbare SVG-Assets ergänzt.
