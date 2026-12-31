@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile, validateGameCover } from "../src/core/validation.js";
+import { validateBackup } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
 import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
@@ -649,4 +650,26 @@ test("game cover validation rejects unsafe, malformed and oversized image data",
   assert.equal(validateGameCover("data:image/svg+xml;base64,PHN2Zz4=").valid, false);
   assert.equal(validateGameCover("data:image/png;base64,not base64").valid, false);
   assert.equal(validateGameCover("data:image/png;base64," + "A".repeat(500001)).valid, false);
+});
+
+
+test("backup validation accepts a supported minimal backup", () => {
+  assert.equal(validateBackup({ product: "Gamer Place", backupVersion: 1, data: { "gamer-place-demo-games": [] } }).valid, true);
+});
+
+test("backup validation rejects unknown data keys and duplicate or malformed games", () => {
+  const base = { product: "Gamer Place", backupVersion: 1, data: {} };
+  assert.equal(validateBackup({ ...base, data: { unexpected: true } }).valid, false);
+  const duplicate = { "gamer-place-demo-games": [
+    { id: "same", name: "Game One", platform: "xbox" },
+    { id: "same", name: "Game Two", platform: "pc" }
+  ] };
+  assert.equal(validateBackup({ ...base, data: duplicate }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-games": [{ id: "1", name: "Game", platform: "unknown" }] } }).valid, false);
+});
+
+test("backup validation rejects excessive history and feedback collections", () => {
+  const base = { product: "Gamer Place", backupVersion: 1, data: {} };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-history": Array(10001).fill({}) } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": Array(1001).fill({}) } }).valid, false);
 });
