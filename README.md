@@ -1,3 +1,12 @@
+## Gamer Place v0.99.9 – Speicher- und Assistant-Validierung
+
+- Der lokale Speicher akzeptiert nur gültige, begrenzte Schlüssel; fehlerhafte Schlüssel werden ohne Zugriff auf den Gerätespeicher abgewiesen.
+- Textwerte werden nicht mehr automatisch in Strings umgewandelt. Unerwartete Objekte werden nicht versehentlich als Text gespeichert.
+- JSON-Speicherung meldet keinen Erfolg mehr, wenn ein Wert nicht serialisierbar ist (z. B. `undefined`, Funktionen oder zirkuläre Objekte).
+- Der lokale Assistant begrenzt und bereinigt seinen Kontext, ignoriert fehlerhafte Datensätze und übernimmt nur ausgewählte Profil-, Spiel-, Rang- und Verlaufsfelder.
+- Neue Regressionstests decken ungültige Speicher-Schlüssel, nicht serialisierbare Werte und beschädigte Assistant-Eingaben ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.9 angehoben.
+
 ## Gamer Place v0.99.8 – Bibliotheks- und Erfolgsvalidierung
 
 - Spielziele und Erfolgsnamen akzeptieren nur Textwerte; fehlerhafte Objekte werden abgewiesen.

@@ -1228,3 +1228,36 @@ test("gaming statistics safely group malformed and prototype-like platforms as o
   assert.deepEqual(stats.platforms.map(item => [item.id, item.count]), [["other", 3], ["xbox", 1]]);
   assert.equal(stats.platforms.reduce((sum, item) => sum + item.count, 0), 4);
 });
+
+test("storage adapter rejects invalid keys and non-string text without coercion", () => {
+  const values = installStorage();
+  for (const key of ["", " ", " padded ", "x".repeat(121), null, 7, {}]) {
+    assert.equal(readJson(key, "fallback"), "fallback");
+    assert.equal(readText(key, "fallback"), "fallback");
+    assert.equal(writeJson(key, {}), false);
+    assert.equal(writeText(key, "value"), false);
+  }
+  for (const value of [null, 7, {}, ["text"], true]) {
+    assert.equal(writeText("text", value), false);
+  }
+  assert.equal(values.size, 0);
+});
+
+test("storage adapter does not report success for values JSON cannot serialize", () => {
+  const values = installStorage();
+  assert.equal(writeJson("undefined", undefined), false);
+  assert.equal(writeJson("function", () => {}), false);
+  const circular = {};
+  circular.self = circular;
+  assert.equal(writeJson("circular", circular), false);
+  assert.equal(values.size, 0);
+});
+
+test("storage adapter preserves valid keys and string values", () => {
+  const values = installStorage();
+  assert.equal(writeText("gamer-place-tutorial-complete", "seen"), true);
+  assert.equal(readText("gamer-place-tutorial-complete"), "seen");
+  assert.equal(writeJson("gamer-place-rank-state", { xp: 100 }), true);
+  assert.deepEqual(readJson("gamer-place-rank-state"), { xp: 100 });
+  assert.equal(values.size, 2);
+});
