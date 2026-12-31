@@ -45,7 +45,7 @@ export function validateBackup(backup) {
   }
   if (data["gamer-place-scan-map-pins"] !== undefined) {
     const pinGroups = data["gamer-place-scan-map-pins"];
-    if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.keys(pinGroups).length > MAX_GAMES || Object.values(pinGroups).reduce((total, pins) => total + (Array.isArray(pins) ? pins.length : 0), 0) > 10000 || Object.entries(pinGroups).some(([fingerprint, pins]) =>
+    if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.keys(pinGroups).length > MAX_GAMES || new Set(Object.keys(pinGroups).map(fingerprint => fingerprint.toLowerCase())).size !== Object.keys(pinGroups).length || Object.values(pinGroups).reduce((total, pins) => total + (Array.isArray(pins) ? pins.length : 0), 0) > 10000 || Object.entries(pinGroups).some(([fingerprint, pins]) =>
       !fingerprint.trim() || fingerprint.trim() !== fingerprint || fingerprint.length > 500 || !Array.isArray(pins) || pins.length > 500 ||
       pins.some(pin => !isValidScanMapPin(pin))
     )) return { valid: false, message: "Die Karten-Pins im Backup sind ungültig." };
