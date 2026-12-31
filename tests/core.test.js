@@ -1023,3 +1023,12 @@ test("backup validation rejects malformed feedback records", () => {
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [{ ...valid, createdAt: "not-a-date" }] } }).valid, false);
   assert.equal(validateBackup({ ...base, data: { "gamer-place-demo-feedback": [{ message: "x".repeat(2001) }] } }).valid, false);
 });
+
+
+test("backup validation rejects blank and oversized tutorial status values", () => {
+  const base = { product: "Gamer Place", backupVersion: 1 };
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-tutorial-complete": "completed" } }).valid, true);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-tutorial-complete": "   " } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-tutorial-complete": "x".repeat(121) } }).valid, false);
+  assert.equal(validateBackup({ ...base, data: { "gamer-place-tutorial-complete": 42 } }).valid, false);
+});
