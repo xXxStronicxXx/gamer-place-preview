@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.48.0
+
+- Mobile Navigation auf vier gleich breite Tabs mit klarer Icon-/Text-Hierarchie verfeinert.
+- Aktiver Tab stärker hervorgehoben; Fokuszustand und iPhone-Safe-Area berücksichtigt.
+- Unterer Seitenabstand auf Mobilgeräten angepasst, damit Inhalte nicht von der Navigation verdeckt werden.
+- Sichtbare Build-Kennung, App-Version und Service-Worker-Cache synchronisiert.
+
 ## Gamer Place v0.47.0
 
 - Mobile Hauptnavigation auf vier Ziele reduziert und an die Referenz angepasst: Home, Spiele, Community und Profil.
