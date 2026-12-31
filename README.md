@@ -3,6 +3,9 @@
 - Gaming-History lässt sich jetzt zusätzlich nach einem einzelnen Spiel filtern.
 - Die Spieleauswahl wird direkt aus deiner eigenen Bibliothek aufgebaut; Spiele ohne Einträge bleiben auswählbar.
 - Ein Zurücksetzen-Knopf entfernt alle aktiven Chronikfilter mit einem Schritt.
+- Die Cover-Zuordnung unterstützt zusätzliche Spielgenres mit eigens erstellten, franchise-neutralen Gamer-Place-Grafiken.
+- Sport- und Indie-Spiele erhalten passende Originalmotive; offizielle Publisher-Cover werden weiterhin nicht ohne konkrete Freigabe eingebunden.
+- Tests prüfen die Genre-Zuordnung und die neuen SVG-Dateien.
 - Datums-, Aktivitäts-, Quellen- und Textfilter bleiben kombinierbar.
 
 ## Gamer Place v0.98.0
