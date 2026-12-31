@@ -454,3 +454,14 @@ This repository is the isolated public preview of Gamer Place v2. It is separate
 - Keine erfundenen Spieler, Freunde, Mitgliederzahlen, Erfolge oder Fortschrittswerte eingebaut.
 - Mobile und Desktop-Dashboard mit separaten Raster-, Cover- und Bannerlayouts ausgestattet.
 - Service-Worker-Cache und sichtbare App-Version auf 0.52.0 aktualisiert.
+
+
+## Version 0.53.0 — Visual library and community layer
+
+- Erweiterte visuelle Spiele-Entdecken-Karten für Western, Survival-Horror und Sci-Fi; insgesamt acht Titel-/Genre-Einstiege.
+- Zusätzliche eigenständige Cover-Illustrationen für Western, Horror, Sci-Fi, Sandbox und farbenfrohe Abenteuer.
+- Automatische Genre-Zuordnung in Bibliothek und Dashboard-Vorschau erweitert; hochgeladene persönliche Cover bleiben vorrangig.
+- Community-Zone mit vier Club-Kategorien und großem visuellen Banner ergänzt.
+- News-, Release- und Update-Bereiche als gestaltete Vorschau-Karten aufgebaut; keine erfundenen Termine oder Live-Daten.
+- Akzentfarbe an die Xbox-Grün-Referenz angepasst.
+- Offline-App-Shell und App-Version auf 0.53.0 aktualisiert.
