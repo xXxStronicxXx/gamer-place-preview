@@ -277,6 +277,20 @@ test("gaming history rejects invalid event type, source, title and date", () => 
   assert.equal(createHistoryEvent({ title: "x", type: "note", occurredAt: "not-a-date" }).valid, false);
 });
 
+test("gaming history rejects malformed types and inconsistent play-session durations", () => {
+  assert.equal(createHistoryEvent(null).reason, "input");
+  assert.equal(createHistoryEvent([]).reason, "input");
+  assert.equal(createHistoryEvent({ title: {}, type: "note" }).reason, "title");
+  assert.equal(createHistoryEvent({ title: "x", type: 7 }).reason, "type");
+  assert.equal(createHistoryEvent({ title: "x", type: "note", source: 4 }).reason, "source");
+  assert.equal(createHistoryEvent({ title: "x", type: "note", occurredAt: 123 }).reason, "date");
+  assert.equal(createHistoryEvent({ title: "x", type: "note", gameId: "   " }).reason, "game-id");
+  assert.equal(createHistoryEvent({ title: "x", type: "note", details: {} }).reason, "details");
+  assert.equal(createHistoryEvent({ title: "x", type: "note", durationMinutes: 30 }).reason, "duration");
+  assert.equal(createHistoryEvent({ title: "x", type: "play-session" }).reason, "duration");
+  assert.equal(createHistoryEvent({ title: "x", type: "play-session", durationMinutes: 30 }).valid, true);
+});
+
 test("gaming history adds newest first and prevents duplicate keys", () => {
   const first = addHistoryEvent([], {
     title: "Erfolg freigeschaltet", type: "achievement-unlocked",
@@ -306,6 +320,7 @@ test("gaming history filters by type, game, source and text", () => {
   assert.deepEqual(filterHistoryEvents(events, { gameId: "g1", source: "manual" }).map(e => e.id), ["1"]);
   assert.deepEqual(filterHistoryEvents(events, { query: "north" }).map(e => e.id), ["2"]);
   assert.equal(filterHistoryEvents(events, { gameId: "missing" }).length, 0);
+  assert.deepEqual(filterHistoryEvents(events, null), events);
 });
 
 

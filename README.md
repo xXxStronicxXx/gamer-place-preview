@@ -1,3 +1,12 @@
+## Gamer Place v0.99.6 – Gaming-History-Validierung
+
+- History-Einträge prüfen jetzt Eingabetypen strikt statt fremde Werte stillschweigend in Text umzuwandeln.
+- Spiel-IDs, Quelle, Zeitstempel und Details werden typgeprüft; leere Spiel-IDs sind ungültig.
+- Spielzeit-Einträge benötigen eine gültige Dauer; andere Ereignistypen dürfen keine Dauer mitbringen.
+- Filter und Zeitstempel-Updates behandeln fehlerhafte Eingaben sicher.
+- Neue Regressionstests decken ungültige Objekte, falsche Typen und widersprüchliche Sitzungsdaten ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.6 angehoben.
+
 ## Gamer Place v0.99.5 – Statistik- und Plattformvalidierung
 
 - Die Statistik-Auswertung akzeptiert nur bekannte Plattformkennungen.

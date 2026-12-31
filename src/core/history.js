@@ -12,30 +12,34 @@ const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 export const MAX_HISTORY_EVENTS = 10000;
 
 export function createHistoryEvent(input, id = `history-${Date.now()}`) {
-  const title = String(input?.title || "").trim();
+  if (!input || typeof input !== "object" || Array.isArray(input)) return { valid: false, reason: "input" };
+  const title = typeof input.title === "string" ? input.title.trim() : "";
   const eventId = typeof id === "string" ? id.trim() : "";
-  const type = String(input?.type || "");
-  const source = String(input?.source || "manual");
-  const occurredAt = input?.occurredAt || new Date().toISOString();
-  const gameId = input?.gameId == null ? null : String(input.gameId);
-  const dedupeKey = input?.dedupeKey == null ? null : String(input.dedupeKey).trim();
-  if (input?.gameId != null && (typeof input.gameId !== "string" || input.gameId.length > 120)) return { valid: false, reason: "game-id" };
+  const type = typeof input.type === "string" ? input.type : "";
+  const source = input.source === undefined ? "manual" : input.source;
+  const occurredAt = input.occurredAt === undefined ? new Date().toISOString() : input.occurredAt;
+  const gameId = input.gameId === undefined || input.gameId === null ? null : input.gameId;
+  const dedupeKey = input.dedupeKey === undefined || input.dedupeKey === null ? null : input.dedupeKey;
+  const hasDuration = input.durationMinutes !== undefined;
 
   if (!eventId || eventId.length > 180) return { valid: false, reason: "id" };
   if (!title || title.length > 160) return { valid: false, reason: "title" };
   if (!ALLOWED_TYPES.has(type)) return { valid: false, reason: "type" };
-  if (!ALLOWED_SOURCES.has(source)) return { valid: false, reason: "source" };
-  if (!Number.isFinite(Date.parse(occurredAt))) return { valid: false, reason: "date" };
-  if (dedupeKey && dedupeKey.length > 180) return { valid: false, reason: "dedupe-key" };
-  if (input?.durationMinutes !== undefined && (!Number.isSafeInteger(input.durationMinutes) || input.durationMinutes < 1 || input.durationMinutes > 1440)) return { valid: false, reason: "duration" };
+  if (typeof source !== "string" || !ALLOWED_SOURCES.has(source)) return { valid: false, reason: "source" };
+  if (typeof occurredAt !== "string" || !Number.isFinite(Date.parse(occurredAt))) return { valid: false, reason: "date" };
+  if (gameId !== null && (typeof gameId !== "string" || !gameId.trim() || gameId.length > 120)) return { valid: false, reason: "game-id" };
+  if (dedupeKey !== null && (typeof dedupeKey !== "string" || dedupeKey.trim().length > 180)) return { valid: false, reason: "dedupe-key" };
+  if (hasDuration && (!Number.isSafeInteger(input.durationMinutes) || input.durationMinutes < 1 || input.durationMinutes > 1440)) return { valid: false, reason: "duration" };
+  if ((type === "play-session") !== hasDuration) return { valid: false, reason: "duration" };
+  if (input.details !== undefined && typeof input.details !== "string") return { valid: false, reason: "details" };
 
   return {
     valid: true,
     value: {
       id: eventId, title, type, source, occurredAt: new Date(occurredAt).toISOString(),
-      gameId, dedupeKey: dedupeKey || null,
-      ...(input?.durationMinutes === undefined ? {} : { durationMinutes: input.durationMinutes }),
-      details: String(input?.details || "").trim().slice(0, 1000)
+      gameId, dedupeKey: typeof dedupeKey === "string" && dedupeKey.trim() ? dedupeKey.trim() : null,
+      ...(hasDuration ? { durationMinutes: input.durationMinutes } : {}),
+      details: (input.details || "").trim().slice(0, 1000)
     }
   };
 }
@@ -58,6 +62,7 @@ export function addHistoryEvent(events, input, id) {
 
 export function filterHistoryEvents(events, filters = {}) {
   if (!Array.isArray(events)) return [];
+  filters = filters && typeof filters === "object" && !Array.isArray(filters) ? filters : {};
   const type = String(filters.type || "");
   const gameId = String(filters.gameId || "");
   const source = String(filters.source || "");
@@ -93,7 +98,7 @@ export function updateHistoryEventTimestamp(events, eventId, occurredAt) {
   if (!Array.isArray(events) || typeof eventId !== "string" || !eventId.trim()) {
     return { updated: false, events: Array.isArray(events) ? events : [], reason: "input" };
   }
-  const timestamp = Date.parse(occurredAt);
+  const timestamp = typeof occurredAt === "string" ? Date.parse(occurredAt) : NaN;
   if (!Number.isFinite(timestamp)) return { updated: false, events, reason: "date" };
   const index = events.findIndex(event => event?.id === eventId);
   if (index < 0) return { updated: false, events, reason: "missing" };
