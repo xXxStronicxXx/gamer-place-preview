@@ -2007,3 +2007,74 @@ body{background:radial-gradient(ellipse at 68% -12%,#1a3827 0,transparent 34%),#
 .game-art-racing{background-image:url("../assets/cover-racing.svg")!important;background-size:cover!important;background-position:center!important}
 .game-art-openworld{background-image:url("../assets/cover-openworld.svg")!important;background-size:cover!important;background-position:center!important}
 .game-placeholder-one:before,.game-placeholder-two:before,.game-art-urban:before,.game-art-fantasy:before,.game-art-racing:before,.game-art-openworld:before{background:linear-gradient(180deg,#07100b05 0%,#07100b14 35%,#050a07eb 100%)}
+
+
+/* v0.51.0 — complete graphite / champagne visual system; no green tint */
+:root,html[data-theme]{
+  color-scheme:dark;
+  --bg:#090b10;--panel:#12161d;--panel2:#191f28;--panel3:#222a35;
+  --line:#303846;--text:#f3f4f6;--muted:#929ba8;--soft:#c0c6ce;
+  --gold:#c5a36b;--gold2:#ead4a6;--green:#c5a36b;--radius:14px;
+}
+body{background:radial-gradient(ellipse at 68% -12%,#29303b 0,transparent 38%),var(--bg);color:var(--text)}
+.sidebar,.mobile-nav{background:#0d1117;border-color:#29313d}
+.brand-symbol{border-color:var(--gold);color:var(--gold)}
+.brand-name span,.footer span:first-child,.eyebrow,.hero-kicker,.hero-content h2 em,.text-link,.feature-arrow,.tiny-emblem,.card-icon,.nav-link.active .nav-icon{color:var(--gold2)}
+.nav-link:hover,.nav-link.active{background:#202732}
+.nav-link.active{box-shadow:inset 2px 0 var(--gold)}
+.live-dot{background:#c5a36b;box-shadow:0 0 10px #c5a36b66}
+.hero-panel{background:linear-gradient(100deg,#111720ed 0%,#151b24d9 48%,#151923a8 100%),url("../assets/cover-ops.svg") center 42%/cover;border-color:#3a4350;box-shadow:0 20px 50px #0005}
+.hero-panel:after{background:linear-gradient(90deg,#090d14 0%,#090d14b8 48%,transparent 100%),linear-gradient(0deg,#080b10a6,transparent 45%)}
+.hero-glow{background:radial-gradient(circle,#c5a36b22 0,transparent 68%)}
+.hero-emblem{color:#c5a36b}
+.emblem-ring{border-color:#c5a36b66;box-shadow:0 0 0 10px #c5a36b0b,0 0 0 22px #c5a36b08,inset 0 0 30px #c5a36b12}
+.emblem-core{border-color:#c5a36b;background:linear-gradient(145deg,#4a4031,#1c222b)}
+.primary-button{background:linear-gradient(135deg,#e2c58f,#b38b51);border-color:#d0ad73;color:#17191e;box-shadow:0 5px 16px #0003}
+.primary-button:hover{background:#f0d9aa}
+.secondary-button{background:#171d26;border-color:#394454;color:#e0e4e9}
+.secondary-button:hover{border-color:var(--gold);color:var(--gold2)}
+.overview-card,.feature-card,.activity-tile,.gaming-stat-card,.gaming-stats-detail,.settings-card{background:linear-gradient(145deg,#171d26,#11161e);border-color:#303947}
+.rank-badge,.rank-command-emblem{border-color:#746348;background:linear-gradient(145deg,#35312b,#1a2028);color:#ead4a6}
+.xp-track,.rank-command-track,.stats-mini-track{background:#303845}
+.xp-track span,.rank-command-track span,.stats-mini-track i{background:linear-gradient(90deg,#98764a,#e2c58f)}
+.feature-card:hover{border-color:#806a49;background:#1a2029}
+.feature-icon,.feature-arrow,.metric small{color:var(--gold2)}
+.bottom-callout{background:linear-gradient(110deg,#1b222c,#121720);border-color:#303947}
+.games-library{background:linear-gradient(145deg,#171d26,#10151c);border-color:#303947}
+.library-game{background:linear-gradient(155deg,#252c37,#151a22);border-color:#36404d}
+.library-game .game-platform{color:var(--gold2)}
+.library-game .game-hub-button{border-color:#756044;background:#28251f;color:#f0d9aa}
+.library-game .game-hub-button:hover{background:#393124;border-color:#c5a36b}
+.library-game button:hover{color:#efb0a9}
+.library-cover-art{height:220px;border:1px solid #3a4350;border-radius:10px 10px 0 0;background-color:#1b222c;background-size:cover;background-position:center}
+.library-cover-art:before{background:linear-gradient(0deg,#05070be8 0%,#05070b12 72%)}
+.cover-ops .library-cover-art{background-image:url("../assets/cover-ops.svg")}
+.cover-racing .library-cover-art{background-image:url("../assets/cover-racing.svg")}
+.cover-adventure .library-cover-art{background-image:url("../assets/cover-fantasy.svg")}
+.cover-city .library-cover-art{background-image:url("../assets/cover-openworld.svg")}
+.cover-default .library-cover-art{background-image:linear-gradient(145deg,#41434a,#1a2029 55%,#090b10),url("../assets/cover-openworld.svg")}
+.library-cover-art strong{font-size:clamp(17px,1.8vw,23px);letter-spacing:-.045em;text-shadow:0 3px 18px #000}
+.library-cover-art small{color:#d8c49d}
+.game-tile{border-color:#3a4350!important;background-color:#141a23!important;box-shadow:0 14px 32px #0005}
+.game-tile:before{background:linear-gradient(180deg,#080b1020 0%,#080b1040 32%,#080b10ee 100%)}
+.game-art-racing{background-image:url("../assets/cover-racing.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-fantasy{background-image:url("../assets/cover-fantasy.svg")!important;background-size:cover!important;background-position:center!important}
+.game-art-urban,.game-placeholder-one{background-image:url("../assets/cover-ops.svg")!important;background-size:cover!important;background-position:center!important}
+.game-placeholder-two{background-image:url("../assets/cover-openworld.svg")!important;background-size:cover!important;background-position:center!important}
+.game-status,.game-art-label{color:#e8d2a4}
+.game-tile h3{color:#fff;text-shadow:0 2px 12px #000b}
+.game-tile p{color:#d0d4da;text-shadow:0 2px 8px #000}
+.game-tile-meta{color:#c3cad3}
+.game-tile-meta>span:first-child{color:#d5d9df}
+.game-tile-status{border-color:#4a4b4d;background:#20232a;color:#e2d4b9}
+.game-tile-status.is-active{border-color:#8c7046;background:#2c251b;color:#f0d9aa}
+.game-card-progress span,.game-progress span{background:linear-gradient(90deg,#9b784b,#e5c78e)!important}
+.profile-form input:focus,.profile-form textarea:focus,.profile-form select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a36b20}
+.app-message[data-type="success"]{border-color:#8c7046}
+.diagnostic-check>span{color:#e0c58f}
+.splash-mark{filter:drop-shadow(0 0 22px #c5a36b40)}
+.mobile-nav a.active{color:var(--gold2)}
+.footer{border-color:#2d3541}
+@media(min-width:761px){.main-content{padding-left:clamp(28px,3vw,54px);padding-right:clamp(28px,3vw,54px)}.hero-panel{min-height:320px}.recent-games{gap:13px}.library-list{gap:14px}}
+@media(max-width:760px){.hero-panel{background-position:center,58% center}.library-cover-art{height:190px}}
+@media(max-width:420px){.library-cover-art{height:165px}}
