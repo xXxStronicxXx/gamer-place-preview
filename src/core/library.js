@@ -45,13 +45,14 @@ export function updateGameById(games, id, changes) {
  */
 export function searchGames(games, query = "") {
   if (!Array.isArray(games)) return [];
+  const boundedGames = games.slice(0, MAX_GAMES);
   const normalized = textValue(query).trim().toLocaleLowerCase();
-  if (!normalized) return [...games];
-  return games.filter(game => {
+  if (!normalized) return [...boundedGames];
+  return boundedGames.filter(game => {
     const searchableValues = [
       game?.name, game?.platform, game?.progress, game?.notes,
-      ...(Array.isArray(game?.objectives) ? game.objectives.map(objective => objective?.text) : []),
-      ...(Array.isArray(game?.achievements) ? game.achievements.map(achievement => achievement?.name) : [])
+      ...(Array.isArray(game?.objectives) ? game.objectives.slice(0, MAX_OBJECTIVES_PER_GAME).map(objective => objective?.text) : []),
+      ...(Array.isArray(game?.achievements) ? game.achievements.slice(0, MAX_ACHIEVEMENTS_PER_GAME).map(achievement => achievement?.name) : [])
     ];
     return searchableValues.some(value => textValue(value).toLocaleLowerCase().includes(normalized));
   });
