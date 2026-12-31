@@ -178,3 +178,24 @@ test("cloud preview rejects oversized game, history, objective and achievement c
     assert.match(result.errors.join(" "), /Datenlimits/);
   }
 });
+
+
+test("cloud preview enforces a global progress-item limit across games", () => {
+  const games = [
+    ...Array.from({ length: 51 }, (_, index) => ({
+      id: `game-objectives-${index}`, name: `Game ${index}`, platform: "xbox",
+      objectives: Array.from({ length: 500 }, (_, item) => ({ id: `objective-${item}` }))
+    })),
+    ...Array.from({ length: 25 }, (_, index) => ({
+      id: `game-achievements-${index}`, name: `Game A${index}`, platform: "xbox",
+      achievements: Array.from({ length: 1000 }, (_, item) => ({ id: `achievement-${item}` }))
+    }))
+  ];
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games,
+    gameIdMap: {}
+  });
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /Datenlimits/);
+});
