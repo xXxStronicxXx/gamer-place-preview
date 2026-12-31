@@ -26,6 +26,18 @@ export function buildGamingStats(games = [], history = []) {
       }
     }
   }
+  const gameById = new Map(list.filter(game => game?.id != null).map(game => [String(game.id), game]));
+  const playtimeByGame = new Map();
+  for (const event of events) {
+    if (event?.type !== "play-session" || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440) continue;
+    const game = gameById.get(String(event.gameId || ""));
+    if (!game) continue;
+    const current = playtimeByGame.get(String(game.id)) || { id:String(game.id), name:String(game.name || "Unbekanntes Spiel"), sessions:0, minutes:0 };
+    current.sessions++;
+    current.minutes += event.durationMinutes;
+    playtimeByGame.set(String(game.id), current);
+  }
+  const topPlayedGames = [...playtimeByGame.values()].sort((a,b) => b.minutes-a.minutes || b.sessions-a.sessions || a.name.localeCompare(b.name,"de")).slice(0,5);
   const now = Date.now();
   const weekStart = now - 7 * 86400000;
   const weeklyPlayActivity = Array.from({length:7}, (_, index) => {
@@ -50,5 +62,5 @@ export function buildGamingStats(games = [], history = []) {
   }
   const names = { xbox:"Xbox", playstation:"PlayStation", pc:"PC", nintendo:"Nintendo", other:"Andere" };
   const platforms = Object.entries(stats.platforms).map(([id,count]) => ({id,name:names[id] || "Andere",count,percent:stats.totalGames ? Math.round(count/stats.totalGames*100) : 0})).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"de"));
-  return {...stats,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
+  return {...stats,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,topPlayedGames,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
 }
