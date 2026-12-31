@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addScanFiles, createScanBatch, isSupportedScanImage, MAX_SCAN_FILE_BYTES, normalizeScanBatch, setScanDetection, validateScanFile } from "../src/core/smart-sync.js";
+import { addScanFiles, createScanBatch, getScanBatchSummary, isSupportedScanImage, MAX_SCAN_FILE_BYTES, normalizeScanBatch, removeScanItem, setScanDetection, validateScanFile } from "../src/core/smart-sync.js";
 
 const file = (type, size, name = "capture") => ({ type, size, name, lastModified: 1 });
 
@@ -66,3 +66,27 @@ test("Smart Sync rejects malformed file objects and safely normalizes batch IDs"
   assert.equal(addScanFiles(null, [{ type: "image/png", size: 10, name: {} }]).added, 0);
   assert.equal(createScanBatch({ toString: () => "bad" }).id.startsWith("scan-"), true);
 });
+
+
+test("scan batch helpers safely ignore malformed entries", () => {
+  const malformed = {
+    id: "batch",
+    items: [
+      null,
+      "invalid",
+      { id: "valid", fingerprint: "shot", name: "shot.png", type: "image/png", size: 10, status: "pending" }
+    ]
+  };
+  assert.doesNotThrow(() => addScanFiles(malformed, [file("image/png", 20, "next.png")]));
+  const added = addScanFiles(malformed, [file("image/png", 20, "next.png")]);
+  assert.equal(added.added, 2);
+  assert.equal(added.batch.items.some(item => item.id === "valid"), true);
+  assert.equal(added.batch.items.some(item => item.name === "next.png"), true);
+  assert.deepEqual(requireScanSummary(malformed), { total: 1, pending: 1, review: 0, confirmed: 0 });
+  assert.doesNotThrow(() => setScanDetection(malformed, "valid", { gameName: "Halo" }));
+  assert.doesNotThrow(() => removeScanItem(malformed, "valid"));
+});
+
+function requireScanSummary(batch) {
+  return getScanBatchSummary(batch);
+}
