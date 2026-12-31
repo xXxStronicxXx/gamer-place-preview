@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.39.12
+
+- Gaming-History begrenzt neue Einträge auf maximal 10.000 Ereignisse und prüft Ereignis- sowie Spiel-IDs.
+- Backup-Wiederherstellung validiert jeden Chronik-Eintrag, bevor lokale Daten ersetzt werden.
+- Tests decken ungültige Chronik-Einträge und das Erreichen des Limits ab.
+
 ## Gamer Place v0.39.11
 
 - Backup-Prüfung in ein eigenes, testbares Modul ausgelagert.
