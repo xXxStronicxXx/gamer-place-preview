@@ -1,5 +1,12 @@
 # Gamer Place
 
+## Gamer Place v0.39.14
+
+- Pro Spiel sind maximal 500 eigene Ziele und 1.000 manuell erfasste Erfolge erlaubt.
+- Backup-Import prüft Anzahl, IDs, Namen, Gamerscore und Status dieser Einträge vor der Wiederherstellung.
+- Verständliche Meldungen zeigen an, wenn ein Limit erreicht wurde; Tests sichern beide Grenzen.
+- Interne App-Versionskennung an die angezeigte Version angeglichen.
+
 ## Gamer Place v0.39.13
 
 - Spielebibliothek begrenzt das Hinzufügen auf maximal 2.000 Spiele; die Grenze gilt sowohl beim normalen Hinzufügen als auch beim Backup-Import.
