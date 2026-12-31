@@ -38,7 +38,9 @@ export function validateGameCover(input = "") {
   const allowed = ["data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,"]
     .some(prefix => input.startsWith(prefix));
   const payload = input.slice(input.indexOf(",") + 1);
-  if (!allowed || !/^[A-Za-z0-9+/=]+$/.test(payload) || input.length > 500000) {
+  const validBase64 = payload.length > 0 && payload.length % 4 === 0 &&
+    /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(payload);
+  if (!allowed || !validBase64 || input.length > 477868) {
     return { valid: false, message: "Bitte ein gültiges JPG-, PNG- oder WebP-Cover bis 350 KB wählen." };
   }
   return { valid: true, value: input };
