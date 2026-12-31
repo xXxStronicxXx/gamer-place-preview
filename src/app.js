@@ -95,8 +95,12 @@ function initNavigation() {
       "#community": "COMMUNITY", "#calendar": "KALENDER & NEWS", "#support": "SUPPORT",
       "#settings": "EINSTELLUNGEN"
     };
+    // Several desktop labels can currently point to the same preview section.
+    // Highlight only the first matching destination so one location never appears
+    // as multiple simultaneously active navigation items.
+    const activeLink = links.find(link => link.getAttribute("href") === currentHash);
     links.forEach(link => {
-      const active = link.getAttribute("href") === currentHash;
+      const active = link === activeLink;
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
