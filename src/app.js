@@ -13,7 +13,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.52.0",
+  version: "0.53.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -421,7 +421,7 @@ function renderDashboardPreview() {
       games.forEach((game, index) => {
         const tile = document.createElement("article");
         const gameKey = String(game.name || "").toLowerCase();
-        const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "game-art-racing" : /minecraft|elden ring|witcher|red dead|rdr2|cyberpunk/.test(gameKey) ? "game-art-fantasy" : /call of duty|warzone|fortnite|gta|grand theft auto/.test(gameKey) ? "game-art-urban" : index ? "game-placeholder-two" : "game-placeholder-one";
+        const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "game-art-racing" : /minecraft|lego|animal crossing/.test(gameKey) ? "game-art-sandbox" : /pokemon|pokémon|mario|zelda/.test(gameKey) ? "game-art-anime" : /resident evil|outlast|dead space|silent hill/.test(gameKey) ? "game-art-horror" : /red dead|rdr2|far cry/.test(gameKey) ? "game-art-western" : /starfield|halo|mass effect/.test(gameKey) ? "game-art-scifi" : /assassin|elden ring|witcher|god of war|cyberpunk/.test(gameKey) ? "game-art-fantasy" : /call of duty|warzone|battlefield|rainbow six|ghost recon/.test(gameKey) ? "game-art-urban" : /gta|grand theft auto|mafia|watch dogs/.test(gameKey) ? "game-art-urban" : index ? "game-placeholder-two" : "game-placeholder-one";
         tile.className = `game-tile ${artClass}`;
         const cover = document.createElement("div");
         cover.className = "game-cover " + artClass;
@@ -662,7 +662,7 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
   games.forEach(game => {
     const card = document.createElement("article");
     const gameKey = String(game.name || "").toLowerCase();
-    const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "cover-racing" : /minecraft|elden ring|witcher|red dead|rdr2|cyberpunk|assassin/.test(gameKey) ? "cover-adventure" : /call of duty|warzone|battlefield|rainbow six|ghost recon/.test(gameKey) ? "cover-ops" : /gta|grand theft auto|mafia|watch dogs/.test(gameKey) ? "cover-city" : "cover-default";
+    const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "cover-racing" : /minecraft|lego|animal crossing/.test(gameKey) ? "cover-sandbox" : /pokemon|pokémon|mario|zelda/.test(gameKey) ? "cover-anime" : /resident evil|outlast|dead space|silent hill/.test(gameKey) ? "cover-horror" : /red dead|rdr2|far cry/.test(gameKey) ? "cover-western" : /starfield|halo|mass effect/.test(gameKey) ? "cover-scifi" : /elden ring|witcher|assassin|god of war|cyberpunk/.test(gameKey) ? "cover-adventure" : /call of duty|warzone|battlefield|rainbow six|ghost recon/.test(gameKey) ? "cover-ops" : /gta|grand theft auto|mafia|watch dogs/.test(gameKey) ? "cover-city" : "cover-default";
     card.className = "library-game " + artClass;
     const cover = document.createElement("div"); cover.className = "library-cover-art";
     const coverBrand = document.createElement("span"); coverBrand.className = "cover-brand"; coverBrand.textContent = game.platform.toUpperCase();
