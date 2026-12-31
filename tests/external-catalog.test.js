@@ -123,3 +123,19 @@ test("external catalog bounds record and platform scanning", () => {
   const rows = [...Array(500).fill(null), { id: 21, name: "Beyond scan cap" }];
   assert.deepEqual(normalizeExternalGameResults(rows), []);
 });
+
+test("external catalog rejects oversized raw queries before trimming", async () => {
+  let invoked = false;
+  const result = await searchExternalGameCatalog(" ".repeat(1_000_000), async () => {
+    invoked = true;
+    return { data: { games: [] }, error: null };
+  });
+  assert.equal(result.error, "invalid_query");
+  assert.equal(invoked, false);
+});
+
+test("external catalog merge bounds local suggestion scanning", () => {
+  const local = [...Array(500).fill(null), { name: "Beyond local scan cap", platforms: ["xbox"] }];
+  const merged = mergeExternalCatalogSuggestions(local, [], 20);
+  assert.equal(merged.some(game => game.name === "Beyond local scan cap"), false);
+});
