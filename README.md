@@ -1,5 +1,10 @@
 # Gamer Place
 
+## Gamer Place v0.84.0
+
+- Mobile Startseite an die Xbox-App angelehnt: kompakter Kopfbereich mit Suche, reduzierte Startansicht und horizontale Game-Kacheln.
+- Hero-Fläche entfernt, Navigation und Inhaltsflächen auf dem Smartphone vereinfacht.
+
 ## Gamer Place v0.83.4
 
 - Smart-Sync-Änderungen werden erst nach erfolgreichem lokalem Speichern übernommen.
