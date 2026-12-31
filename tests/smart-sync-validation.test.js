@@ -223,7 +223,7 @@ test("Smart Sync caps inspection of invalid file collections as well as accepted
   };
   const result = addScanFiles(createScanBatch("bounded-invalid"), files);
   assert.equal(result.added, 0);
-  assert.equal(result.rejected.length, 1);
-  assert.equal(result.rejected[0].reason, "limit");
+  assert.equal(result.rejected.length, 101);
+  assert.equal(result.rejected[100].reason, "limit");
   assert.equal(visited, 101);
 });
