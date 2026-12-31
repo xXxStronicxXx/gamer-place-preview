@@ -43,3 +43,19 @@ test("deduplicates results and enforces a safe result limit", () => {
   assert.deepEqual(normalizeExternalGameResults(rows).map(game => game.name), ["One", "Two"]);
   assert.deepEqual(normalizeExternalGameResults("not-an-array"), []);
 });
+
+import { readFile } from "node:fs/promises";
+
+test("IGDB Edge Function keeps credentials server-side and image fields excluded", async () => {
+  const source = await readFile(new URL("../supabase/functions/game-catalog/index.ts", import.meta.url), "utf8");
+  const config = await readFile(new URL("../supabase/config.toml", import.meta.url), "utf8");
+  assert.match(config, /\[functions\.game-catalog\]\s*verify_jwt\s*=\s*true/);
+  assert.match(source, /Deno\.env\.get\("TWITCH_CLIENT_SECRET"\)/);
+  assert.match(source, /Deno\.env\.get\("TWITCH_CLIENT_ID"\)/);
+  assert.match(source, /https:\/\/api\.igdb\.com\/v4\/games/);
+  assert.match(source, /readLimitedJson\(request, 2048\)/);
+  assert.match(source, /query\.length > 80/);
+  assert.match(source, /Access-Control-Allow-Origin/);
+  assert.doesNotMatch(source, /fields[^;]*(cover|artworks|screenshots|url)/i);
+  assert.doesNotMatch(source, /TWITCH_CLIENT_SECRET\s*[:=]\s*["'][^"']+["']/);
+});

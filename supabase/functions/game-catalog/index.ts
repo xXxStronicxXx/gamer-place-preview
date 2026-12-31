@@ -40,6 +40,34 @@ async function getAccessToken(): Promise<string> {
   return cachedToken;
 }
 
+async function readLimitedJson(request: Request, maxBytes: number): Promise<unknown> {
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("EMPTY_BODY");
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("REQUEST_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin") ?? "";
   const cors = corsHeaders(origin);
@@ -55,14 +83,14 @@ Deno.serve(async (request) => {
   }
   if (!clientId || !clientSecret) return json({ error: "SERVER_NOT_CONFIGURED" }, 503, cors);
 
-  const contentLength = Number(request.headers.get("content-length") ?? "0");
-  if (contentLength > 2048) return json({ error: "REQUEST_TOO_LARGE" }, 413, cors);
-
   let query: string;
   try {
-    const body = await request.json();
+    const body = await readLimitedJson(request, 2048);
     query = typeof body?.query === "string" ? body.query.trim() : "";
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === "REQUEST_TOO_LARGE") {
+      return json({ error: "REQUEST_TOO_LARGE" }, 413, cors);
+    }
     return json({ error: "INVALID_JSON" }, 400, cors);
   }
   if (!query || query.length > 80) return json({ error: "INVALID_QUERY" }, 400, cors);
