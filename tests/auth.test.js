@@ -119,7 +119,8 @@ test("authentication input validation safely handles null and non-object input",
   for (const input of [null, [], "player@example.com", 42]) {
     assert.equal(validateAuthInput(input).valid, false);
   }
-  assert.equal(validateAuthInput({ email: "player@example.com", password: 42 }).valid, true);
+  assert.equal(validateAuthInput({ email: "player@example.com", password: 42 }).valid, false);
+  assert.equal(validateAuthInput({ email: "player@example.com", confirmPassword: 42 }).valid, false);
 });
 
 test("account helpers reject malformed input without throwing", async () => {
