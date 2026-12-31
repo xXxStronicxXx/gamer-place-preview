@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.93.0",
+  version: "0.94.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -966,7 +966,21 @@ function renderObjectives(game) {
     title.textContent = objective.text;
     if (objective.done) title.className = "is-complete";
     label.append(checkbox, title);
-    item.append(label);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "achievement-remove-button";
+    remove.textContent = "Entfernen";
+    remove.setAttribute("aria-label", `${objective.text} aus den Spielzielen entfernen`);
+    remove.addEventListener("click", () => {
+      if (!window.confirm(`„${objective.text}“ wirklich entfernen?`)) return;
+      const currentGame = readGames().find(entry => entry.id === activeGameId);
+      const next = (currentGame?.objectives || []).filter(entry => entry.id !== objective.id);
+      const games = updateGameById(readGames(), activeGameId, { objectives: next, updatedAt: new Date().toISOString() });
+      if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielziel konnte nicht entfernt werden.", "error"); return; }
+      renderObjectives(games.find(entry => entry.id === activeGameId));
+      renderGames();
+    });
+    item.append(label, remove);
     list.append(item);
   });
   const objectiveEmpty = document.querySelector("#objective-empty");

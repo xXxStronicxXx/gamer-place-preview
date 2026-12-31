@@ -35,8 +35,8 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
 });
 
 test('app and offline cache use release version 0.93.0', () => {
-  assert.match(app, /version:\s*"0\.93\.0"/);
-  assert.match(sw, /gamer-place-shell-v0\.93\.0/);
+  assert.match(app, /version:\s*"0\.94\.0"/);
+  assert.match(sw, /gamer-place-shell-v0\.94\.0/);
 });
 
 
@@ -73,4 +73,13 @@ test("Game Hub filters objectives and achievements without changing full progres
   assert.ok(app.includes("achievement.unlocked === true"));
   assert.ok(app.includes("Für diesen Filter gibt es keine Spielziele."));
   assert.ok(app.includes("Für diesen Filter gibt es keine Erfolge."));
+});
+
+
+test("Game Hub objectives can be removed with confirmation and saved immediately", () => {
+  assert.ok(app.includes("objective.text} aus den Spielzielen entfernen"));
+  assert.ok(app.includes("„${objective.text}“ wirklich entfernen?"));
+  assert.ok(app.includes("(currentGame?.objectives || []).filter(entry => entry.id !== objective.id)"));
+  assert.ok(app.includes("Spielziel konnte nicht entfernt werden."));
+  assert.ok(css.includes(".objective-list .achievement-remove-button"));
 });

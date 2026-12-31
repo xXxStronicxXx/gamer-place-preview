@@ -1,3 +1,9 @@
+## Gamer Place v0.94.0
+
+- Spielziele können jetzt einzeln und nach Sicherheitsabfrage entfernt werden.
+- Das Entfernen speichert den aktualisierten Spielstand direkt und aktualisiert den Game Hub sowie die Bibliothek.
+- Die Entfernen-Aktion ist per Tastatur erreichbar und verwendet die vorhandene Gestaltung der Erfolgsverwaltung.
+
 ## Gamer Place v0.93.0
 
 - Spielziele lassen sich im Game Hub nach allen, offenen und erledigten Zielen filtern.
