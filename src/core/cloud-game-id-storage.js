@@ -16,6 +16,9 @@ export function prepareAndStoreCloudGameIds(games, storage, createUuid) {
   try {
     const raw = storage.getItem(CLOUD_GAME_ID_MAP_KEY);
     if (raw !== null && raw !== undefined) {
+      if (typeof raw !== "string" || raw.length > 500000) {
+        return { valid: false, errors: ["Die gespeicherte Cloud-ID-Zuordnung ist zu groß. Es wurde nichts geändert."] };
+      }
       existing = JSON.parse(raw);
       if (!existing || typeof existing !== "object" || Array.isArray(existing)) {
         return { valid: false, errors: ["Die gespeicherte Cloud-ID-Zuordnung ist beschädigt. Bitte zuerst ein Backup prüfen."] };
