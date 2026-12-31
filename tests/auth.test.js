@@ -1,0 +1,115 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { validateAuthInput, getAuthErrorMessage } from "../src/core/auth.js";
+
+test("normalizes valid email addresses", () => {
+  assert.deepEqual(validateAuthInput({ email: "  PLAYER@Example.com ", password: "securepass" }), {
+    valid: true,
+    email: "player@example.com"
+  });
+});
+
+test("rejects malformed email addresses", () => {
+  assert.equal(validateAuthInput({ email: "not-an-email" }).valid, false);
+});
+
+test("requires a minimum password length", () => {
+  assert.equal(validateAuthInput({ email: "player@example.com", password: "short" }).valid, false);
+});
+
+test("checks password confirmation", () => {
+  assert.equal(validateAuthInput({ email: "player@example.com", password: "securepass", confirmPassword: "different" }).message, "Die Passwörter stimmen nicht überein.");
+});
+
+test("maps common authentication errors to German messages", () => {
+  assert.equal(getAuthErrorMessage({ code: "invalid_credentials" }), "E-Mail-Adresse oder Passwort ist nicht korrekt.");
+  assert.match(getAuthErrorMessage({ code: "email_not_confirmed" }), /E-Mail-Adresse/);
+});
+
+import { searchAuthenticatedGameCatalog } from "../src/core/auth.js";
+
+test("authenticated catalog search requires a valid session and calls the protected function", async () => {
+  let invoked = null;
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async (name, options) => {
+      invoked = { name, body: options.body };
+      return { data: { games: [{ id: 21, name: "Example" }] }, error: null };
+    } }
+  };
+  const result = await searchAuthenticatedGameCatalog(" Example ", client);
+  assert.deepEqual(invoked, { name: "game-catalog", body: { query: "Example" } });
+  assert.equal(result.error, null);
+  assert.equal(result.games[0].name, "Example");
+});
+
+test("authenticated catalog search fails closed without a session or client", async () => {
+  assert.equal((await searchAuthenticatedGameCatalog("Example", null)).error, "not_configured");
+  const client = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", client)).error, "unauthorized");
+});
+
+
+test("authenticated catalog search handles session failures and provider errors safely", async () => {
+  const sessionErrorClient = {
+    auth: { getSession: async () => ({ data: { session: null }, error: new Error("session unavailable") }) },
+    functions: { invoke: async () => { throw new Error("must not invoke"); } }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", sessionErrorClient)).error, "unauthorized");
+
+  const missingTokenClient = {
+    auth: { getSession: async () => ({ data: { session: {} }, error: null }) },
+    functions: { invoke: async () => { throw new Error("must not invoke"); } }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", missingTokenClient)).error, "unauthorized");
+
+  const providerErrorClient = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async () => ({ data: null, error: new Error("function unavailable") }) }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", providerErrorClient)).error, "catalog_unavailable");
+
+  const thrownClient = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async () => { throw new Error("network failure"); } }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", thrownClient)).error, "catalog_unavailable");
+});
+
+test("authenticated catalog search rejects malformed provider payloads", async () => {
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async () => ({ data: { games: "not-an-array" }, error: null }) }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", client)).error, "invalid_response");
+});
+
+
+import { askGamingAssistant } from "../src/core/auth.js";
+
+test("gaming assistant rejects empty prompts and missing sessions safely", async () => {
+  assert.equal((await askGamingAssistant({ message: " " }, null)).error, "unauthorized");
+  const client = { auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) } };
+  assert.equal((await askGamingAssistant({ message: " " }, client)).error, "invalid_message");
+  const noSession = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, noSession)).error, "unauthorized");
+});
+
+test("gaming assistant handles unavailable endpoints and thrown network errors", async () => {
+  const session = { auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) } };
+  const missingEndpoint = { ...session, functions: { invoke: async () => ({ data: null, error: { context: { status: 404 } } }) } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, missingEndpoint)).error, "ai_not_configured");
+  const networkFailure = { ...session, functions: { invoke: async () => { throw new Error("offline"); } } };
+  assert.equal((await askGamingAssistant({ message: "Hallo" }, networkFailure)).error, "ai_unavailable");
+});
+
+test("gaming assistant returns only a valid answer string", async () => {
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test" } }, error: null }) },
+    functions: { invoke: async (_name, options) => {
+      assert.equal(options.body.message, "Hallo");
+      return { data: { answer: "  Willkommen!  " }, error: null };
+    } }
+  };
+  assert.deepEqual(await askGamingAssistant({ message: " Hallo " }, client), { answer: "Willkommen!" });
+});
