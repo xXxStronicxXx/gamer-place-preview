@@ -29,3 +29,17 @@ export function validateGame(input = {}) {
   }
   return { valid: true, value: { name, platform } };
 }
+
+
+/** Validates a compact, locally stored game-cover image data URL. */
+export function validateGameCover(input = "") {
+  if (input === "" || input === null || input === undefined) return { valid: true, value: "" };
+  if (typeof input !== "string") return { valid: false, message: "Das Game-Cover ist ungültig." };
+  const allowed = ["data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,"]
+    .some(prefix => input.startsWith(prefix));
+  const payload = input.slice(input.indexOf(",") + 1);
+  if (!allowed || !/^[A-Za-z0-9+/=]+$/.test(payload) || input.length > 500000) {
+    return { valid: false, message: "Bitte ein gültiges JPG-, PNG- oder WebP-Cover bis 350 KB wählen." };
+  }
+  return { valid: true, value: input };
+}
