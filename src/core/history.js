@@ -111,6 +111,6 @@ export function updateHistoryEventTimestamp(events, eventId, occurredAt) {
   const updated = events.map((event, position) => position === index
     ? { ...event, occurredAt: new Date(timestamp).toISOString() }
     : event
-  ).sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt));
+  ).sort((a, b) => safeTimestamp(b?.occurredAt) - safeTimestamp(a?.occurredAt));
   return { updated: true, events: updated, reason: null };
 }
