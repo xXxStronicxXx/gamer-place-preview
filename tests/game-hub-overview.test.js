@@ -55,10 +55,10 @@ test('Game Hub combines objectives and achievements into a live completion perce
 
 
 test("Game Hub shows separate live progress for objectives and achievements", () => {
-  for (const id of ["game-hub-objective-percent", "game-hub-objective-bar", "game-hub-achievement-percent", "game-hub-achievement-bar"]) assert.match(html, new RegExp('id="' + id + '"'));
-  assert.match(app, /objectivePercent\\.textContent = progress\\.total/);
-  assert.match(app, /achievementPercent\\.textContent = progress\\.total/);
-  assert.match(app, /objectiveBar\\.setAttribute\\("aria-valuenow"/);
-  assert.match(app, /achievementBar\\.setAttribute\\("aria-valuenow"/);
-  assert.match(css, /\\.game-hub-metric-track/);
+  for (const id of ["game-hub-objective-percent", "game-hub-objective-bar", "game-hub-achievement-percent", "game-hub-achievement-bar"]) assert.ok(html.includes('id="' + id + '"'));
+  assert.ok(app.includes('objectivePercent.textContent = progress.total'));
+  assert.ok(app.includes('achievementPercent.textContent = progress.total'));
+  assert.ok(app.includes('objectiveBar.setAttribute("aria-valuenow", String(progress.percent))'));
+  assert.ok(app.includes('achievementBar.setAttribute("aria-valuenow", String(progress.percent))'));
+  assert.ok(css.includes(".game-hub-metric-track"));
 });
