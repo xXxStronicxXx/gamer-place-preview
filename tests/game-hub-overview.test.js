@@ -83,3 +83,12 @@ test("Game Hub objectives can be removed with confirmation and saved immediately
   assert.ok(app.includes("Spielziel konnte nicht entfernt werden."));
   assert.ok(css.includes(".objective-list .achievement-remove-button"));
 });
+
+
+test("Game Hub playtime sessions can be removed and totals are updated", () => {
+  assert.ok(app.includes("function removeGamePlaySession(eventId)"));
+  assert.ok(app.includes("remove.addEventListener(\"click\", () => removeGamePlaySession(session.id))"));
+  assert.ok(app.includes("previousHistory.filter(event => event.id !== eventId)"));
+  assert.ok(app.includes("Die Sitzung bleibt erhalten."));
+  assert.ok(css.includes(".game-play-session-actions"));
+});

@@ -859,6 +859,35 @@ function formatPlaytime(minutes = 0) {
   return `${Math.floor(total / 60).toLocaleString("de-DE")} Std. ${total % 60} Min.`;
 }
 
+function removeGamePlaySession(eventId) {
+  if (!activeGameId || typeof eventId !== "string" || !eventId) return;
+  const previousHistory = readHistory();
+  const session = previousHistory.find(event => event.id === eventId && event.type === "play-session" && event.gameId === activeGameId);
+  if (!session || !Number.isInteger(session.durationMinutes) || session.durationMinutes < 1) return;
+  if (!window.confirm(`Spielzeit-Sitzung über ${session.durationMinutes} Minuten wirklich entfernen?`)) return;
+  const current = readGames().find(item => item.id === activeGameId);
+  if (!current) return;
+  const nextMinutes = Math.max(0, (Number(current.playtimeMinutes) || 0) - session.durationMinutes);
+  const nextGames = updateGameById(readGames(), activeGameId, { playtimeMinutes: nextMinutes, updatedAt: new Date().toISOString() });
+  const nextHistory = previousHistory.filter(event => event.id !== eventId);
+  if (!writeJson(historyKey, nextHistory)) {
+    showAppMessage("Spielzeit-Sitzung konnte nicht entfernt werden.", "error");
+    return;
+  }
+  if (!writeJson("gamer-place-demo-games", nextGames)) {
+    writeJson(historyKey, previousHistory);
+    showAppMessage("Spielzeit konnte nicht aktualisiert werden. Die Sitzung bleibt erhalten.", "error");
+    return;
+  }
+  document.querySelector("#game-playtime-total").textContent = formatPlaytime(nextMinutes);
+  const hubPlaytime = document.querySelector("#game-hub-playtime");
+  if (hubPlaytime) hubPlaytime.textContent = formatPlaytime(nextMinutes);
+  renderGamePlaySessions(activeGameId);
+  renderGames();
+  renderHistory();
+  showAppMessage("Spielzeit-Sitzung wurde entfernt.", "success");
+}
+
 function renderGamePlaySessions(gameId) {
   const list = document.querySelector("#game-play-session-list");
   if (!list) return;
@@ -882,9 +911,18 @@ function renderGamePlaySessions(gameId) {
     const title = document.createElement("small");
     title.textContent = session.title || "Spielzeit-Sitzung";
     details.append(date, title);
+    const actions = document.createElement("div");
+    actions.className = "game-play-session-actions";
     const duration = document.createElement("b");
     duration.textContent = `${session.durationMinutes} Min.`;
-    row.append(details, duration);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "achievement-remove-button";
+    remove.textContent = "Entfernen";
+    remove.setAttribute("aria-label", `Spielzeit-Sitzung vom ${date.textContent} entfernen`);
+    remove.addEventListener("click", () => removeGamePlaySession(session.id));
+    actions.append(duration, remove);
+    row.append(details, actions);
     list.append(row);
   });
 }

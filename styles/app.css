@@ -3174,3 +3174,9 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
 .objective-list li>label{flex:1;min-width:0}
 .objective-list .achievement-remove-button{min-height:30px;padding:6px 10px;font-size:9px}
 .objective-list .achievement-remove-button:focus-visible{outline:2px solid #8ce6a0;outline-offset:2px}
+
+
+/* v0.95.0 — compact session actions */
+.game-play-session-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.game-play-session-actions .achievement-remove-button{min-height:30px;padding:5px 8px}
+@media(max-width:600px){.game-play-session-row{align-items:flex-start}.game-play-session-actions{flex-direction:column;align-items:flex-end;gap:5px}}
