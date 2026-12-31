@@ -409,6 +409,24 @@ test("Smart Sync restores only safe metadata and drops invalid entries", () => {
 });
 
 
+test("Smart Sync restore drops duplicate IDs and file fingerprints", () => {
+  const item = (id, name, fingerprint) => ({
+    id, name, fingerprint, type: "image/png", size: 100, status: "pending"
+  });
+  const restored = normalizeScanBatch({
+    id: "duplicates",
+    items: [
+      item("same-id", "first.png", "first"),
+      item("same-id", "second.png", "second"),
+      item("third", "copy.png", "first"),
+      item("fourth", "valid.png", "valid")
+    ]
+  });
+  assert.deepEqual(restored.items.map(entry => entry.name), ["first.png", "valid.png"]);
+  assert.equal(new Set(restored.items.map(entry => entry.id)).size, 2);
+  assert.equal(new Set(restored.items.map(entry => entry.fingerprint)).size, 2);
+});
+
 test("Smart Sync assigns unique IDs after removing an item", () => {
   const first = addScanFiles(createScanBatch("batch-unique"), [
     { name: "one.png", type: "image/png", size: 100, lastModified: 1 },
