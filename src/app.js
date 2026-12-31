@@ -8,7 +8,8 @@ import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
-import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/auth.js";
+import { initAuthUI, getAuthenticatedUser, askGamingAssistant, searchAuthenticatedGameCatalog } from "./core/auth.js";
+import { mergeExternalCatalogSuggestions } from "./core/external-catalog.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
@@ -1060,6 +1061,9 @@ function initGameHub() {
 }
 
 function initGames() {
+  let remoteSearchTimer = null;
+  let remoteSearchSequence = 0;
+  const remoteSearchCache = new Map();
   renderGames();
   document.querySelector("#library-search").addEventListener("input", event => renderGames(event.target.value));
   document.querySelector("#library-platform-filter").addEventListener("change", () => renderGames());
@@ -1102,33 +1106,101 @@ function initGames() {
     showAppMessage("Spiel wurde deiner lokalen Bibliothek hinzugefügt.", "success");
   });
   document.querySelector("#new-game-name").addEventListener("input", event => {
+    const query = event.target.value.trim();
     event.target.setCustomValidity("");
-    const matches = searchCatalog(event.target.value, 8);
+    const matches = searchCatalog(query, 8);
     const datalist = document.querySelector("#game-catalog-options");
-    if (datalist) {
-      datalist.replaceChildren();
-      matches.forEach(game => { const option = document.createElement("option"); option.value = game.name; option.label = game.platforms.map(platform => ({ xbox: "Xbox", playstation: "PlayStation", pc: "PC", nintendo: "Nintendo" }[platform] || platform)).join(" · "); datalist.append(option); });
-    }
-    const exact = findCatalogGame(event.target.value);
     const platform = document.querySelector("#new-game-platform");
     const hint = document.querySelector("#game-catalog-hint");
+    const exact = findCatalogGame(query);
+    const renderOptions = (remoteGames = []) => {
+      if (!datalist) return;
+      datalist.replaceChildren();
+      mergeExternalCatalogSuggestions(matches, remoteGames, 8).forEach(game => {
+        const option = document.createElement("option");
+        option.value = game.name;
+        option.label = game.source === "igdb"
+          ? "Online-Katalog · IGDB"
+          : game.platforms.map(item => ({ xbox: "Xbox", playstation: "PlayStation", pc: "PC", nintendo: "Nintendo" }[item] || item)).join(" · ");
+        datalist.append(option);
+      });
+    };
+    renderOptions();
     if (exact && exact.platforms.includes(platform.value) === false) platform.value = exact.platforms[0];
-    if (hint) {
-      if (!event.target.value.trim()) {
+    if (!query) {
+      if (hint) {
         hint.textContent = "Spiele aus dem Katalog auswählen oder eigene Titel eintragen.";
         hint.dataset.state = "idle";
-      } else if (exact) {
+      }
+      window.clearTimeout(remoteSearchTimer);
+      remoteSearchSequence += 1;
+      return;
+    }
+    if (hint) {
+      if (exact) {
         const labels = { xbox: "Xbox", playstation: "PlayStation", pc: "PC", nintendo: "Nintendo" };
         hint.textContent = `Katalogtreffer: ${exact.name} · ${exact.platforms.map(item => labels[item] || item).join(" / ")}`;
         hint.dataset.state = "match";
       } else if (matches.length) {
-        hint.textContent = `${matches.length} passende Katalogtreffer – wähle einen Vorschlag oder trage den Titel selbst ein.`;
+        hint.textContent = `${matches.length} passende lokale Katalogtreffer – Online-Suche wird ergänzt.`;
         hint.dataset.state = "results";
       } else {
-        hint.textContent = "Kein Katalogtreffer. Du kannst das Spiel trotzdem manuell hinzufügen.";
-        hint.dataset.state = "manual";
+        hint.textContent = "Lokaler Katalog ohne Treffer – Online-Suche wird geprüft.";
+        hint.dataset.state = "loading";
       }
     }
+    window.clearTimeout(remoteSearchTimer);
+    const requestId = ++remoteSearchSequence;
+    if (query.length < 3 || matches.length >= 8) return;
+    const cacheKey = query.toLocaleLowerCase();
+    remoteSearchTimer = window.setTimeout(async () => {
+      if (remoteSearchCache.has(cacheKey)) {
+        const cached = remoteSearchCache.get(cacheKey);
+        renderOptions(cached);
+        if (hint && requestId === remoteSearchSequence && cached.length) {
+          hint.textContent = `${cached.length} zusätzliche Online-Treffer gefunden.`;
+          hint.dataset.state = "results";
+        }
+        return;
+      }
+      try {
+        const user = await getAuthenticatedUser();
+        if (requestId !== remoteSearchSequence) return;
+        if (!user?.id) {
+          if (hint && !matches.length) {
+            hint.textContent = "Für die erweiterte Online-Suche bitte anmelden. Eigene Spiele kannst du weiterhin manuell eintragen.";
+            hint.dataset.state = "manual";
+          }
+          return;
+        }
+        const result = await searchAuthenticatedGameCatalog(query);
+        if (requestId !== remoteSearchSequence) return;
+        if (result.error) {
+          if (hint && !matches.length) {
+            hint.textContent = "Der Online-Katalog ist momentan nicht verfügbar. Du kannst das Spiel manuell eintragen.";
+            hint.dataset.state = "manual";
+          }
+          return;
+        }
+        const remoteGames = Array.isArray(result.games) ? result.games : [];
+        remoteSearchCache.set(cacheKey, remoteGames);
+        renderOptions(remoteGames);
+        if (hint) {
+          if (remoteGames.length) {
+            hint.textContent = `${remoteGames.length} zusätzliche Online-Treffer gefunden – wähle einen Vorschlag oder trage den Titel manuell ein.`;
+            hint.dataset.state = "results";
+          } else if (!matches.length) {
+            hint.textContent = "Kein Treffer im Online-Katalog. Du kannst den Titel manuell eintragen.";
+            hint.dataset.state = "manual";
+          }
+        }
+      } catch {
+        if (requestId === remoteSearchSequence && hint && !matches.length) {
+          hint.textContent = "Online-Suche derzeit nicht verfügbar. Manuelle Einträge bleiben möglich.";
+          hint.dataset.state = "manual";
+        }
+      }
+    }, 450);
   });
 }
 
