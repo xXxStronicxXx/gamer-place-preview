@@ -24,8 +24,9 @@ export function validateAuthInput(input = {}, { requirePassword = false } = {}) 
 }
 
 export function getAuthErrorMessage(error) {
-  const code = error?.code || error?.message || "";
-  if (error?.code === "auth_validation" && error?.message) return error.message;
+  const safeError = error && typeof error === "object" ? error : {};
+  const code = typeof safeError.code === "string" ? safeError.code : typeof safeError.message === "string" ? safeError.message : "";
+  if (safeError.code === "auth_validation" && typeof safeError.message === "string" && safeError.message) return safeError.message;
   if (/invalid_credentials|invalid login credentials/i.test(code)) return "E-Mail-Adresse oder Passwort ist nicht korrekt.";
   if (/user_already_exists|already registered/i.test(code)) return "Für diese E-Mail-Adresse besteht bereits ein Konto.";
   if (/email_not_confirmed/i.test(code)) return "Bitte bestätige zuerst deine E-Mail-Adresse. Wir können dir die Bestätigung erneut senden.";
