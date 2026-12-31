@@ -1,10 +1,11 @@
-## Gamer Place v0.99.0 – Authentifizierungs- und Cloud-Validierung
+## Gamer Place v0.99.1 – Authentifizierungs- und Cloud-Validierung
 
 - Anmeldung und Registrierung verlangen jetzt ausdrücklich ein gültiges Passwort; leere oder fehlende Passwortfelder werden vor dem Aufruf des Auth-Anbieters abgewiesen.
 - Die Passwort-Reset-Prüfung bleibt davon getrennt und verlangt weiterhin nur eine gültige E-Mail-Adresse.
 - Neue Regressionstests stellen sicher, dass fehlerhafte Login-/Registrierungsdaten keine Auth-Anfragen auslösen.
 - Cloud-Sync-Vorschau und lokale Cloud-Vorbereitung behandeln jetzt auch `null`, Arrays und andere nicht unterstützte Eingaben sicher, ohne auf Eigenschaften eines ungültigen Werts zuzugreifen.
 - Ergänzende Tests decken diese ungültigen Cloud-Eingaben ab. Es wird weiterhin nichts hochgeladen oder überschrieben.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.1 angehoben, damit Browser die aktualisierten Module aus dem neuen App-Shell-Cache laden.
 
 ## Gamer Place v0.99.0 – Qualitätskorrektur
 

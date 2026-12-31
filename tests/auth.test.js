@@ -147,7 +147,15 @@ test("login and registration require a non-empty valid password", async () => {
   assert.ok((await registerAccount(client, { email: "player@example.com" })).error);
   assert.ok((await signInAccount(client, { email: "player@example.com" })).error);
   assert.equal(calls.length, 0);
-  await registerAccount(client, { email: "player@example.com", password: "securepass", confirmPassword: "securepass" });
-  await signInAccount(client, { email: "player@example.com", password: "securepass" });
-  assert.equal(calls.length, 2);
+  const originalWindow = globalThis.window;
+  globalThis.window = { location: { origin: "https://example.test", pathname: "/app/" } };
+  try {
+    await registerAccount(client, { email: "player@example.com", password: "securepass", confirmPassword: "securepass" });
+    await signInAccount(client, { email: "player@example.com", password: "securepass" });
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0][1].options.emailRedirectTo, "https://example.test/app/");
+  } finally {
+    if (originalWindow === undefined) delete globalThis.window;
+    else globalThis.window = originalWindow;
+  }
 });
