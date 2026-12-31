@@ -922,3 +922,16 @@ test("weekly gaming activity uses local calendar dates", () => {
   assert.equal(stats.weeklyPlayActivity[5].minutes, 25);
 });
 
+
+
+test("weekly gaming activity includes the full first local calendar day across daylight-saving boundaries", () => {
+  const now = new Date();
+  const firstDay = new Date(now);
+  firstDay.setHours(0, 0, 0, 0);
+  firstDay.setDate(firstDay.getDate() - 6);
+  const stats = buildGamingStats([], [
+    { type:"play-session", durationMinutes:35, occurredAt:firstDay.toISOString() }
+  ]);
+  assert.equal(stats.weeklyPlayActivity[0].date, [firstDay.getFullYear(), String(firstDay.getMonth() + 1).padStart(2, "0"), String(firstDay.getDate()).padStart(2, "0")].join("-"));
+  assert.equal(stats.weeklyPlayActivity[0].minutes, 35);
+});
