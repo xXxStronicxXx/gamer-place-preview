@@ -86,7 +86,7 @@ export function buildCloudSyncPreview(input = {}) {
 
     for (const objective of Array.isArray(game.objectives) ? game.objectives : []) {
       const key = textValue(objective?.id);
-      if (!key || key.length > 180) { warnings.push(`Ein Ziel in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
+      if (!key || key.trim() !== key || key.length > 180) { warnings.push(`Ein Ziel in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "objective",
         item_key: key, state: objective.done ? "completed" : "unknown",
@@ -95,7 +95,7 @@ export function buildCloudSyncPreview(input = {}) {
     }
     for (const achievement of Array.isArray(game.achievements) ? game.achievements : []) {
       const key = textValue(achievement?.id);
-      if (!key || key.length > 180) { warnings.push(`Ein Erfolg in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
+      if (!key || key.trim() !== key || key.length > 180) { warnings.push(`Ein Erfolg in „${gameName}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "achievement",
         item_key: key, state: achievement.unlocked ? "completed" : "unknown",
@@ -131,7 +131,7 @@ export function buildCloudSyncPreview(input = {}) {
       details: textValue(event.details).slice(0, 1000),
       source,
       occurred_at: occurredAt,
-      dedupe_key: textValue(event.dedupeKey) ? textValue(event.dedupeKey).slice(0, 180) : null
+      dedupe_key: textValue(event.dedupeKey) && textValue(event.dedupeKey).trim() === textValue(event.dedupeKey) ? textValue(event.dedupeKey).slice(0, 180) : null
     });
   }
 
