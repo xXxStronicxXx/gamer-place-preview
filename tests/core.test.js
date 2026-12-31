@@ -729,7 +729,7 @@ test("backup validation rejects malformed gaming history records", () => {
 });
 
 
-import { buildGamingStats } from "../src/core/stats.js";
+import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
 test("gaming history accepts dedicated play-session events and filters them", () => {
   const session = addHistoryEvent([], { type: "play-session", title: "Spielzeit erfasst: Testspiel", details: "90 Minuten hinzugefügt · Gesamt 1 Std. 30 Min.", gameId: "g1", durationMinutes: 90 }, "session-1");
@@ -856,4 +856,18 @@ test("gaming statistics rank the five most-played games by recorded session minu
   assert.deepEqual(stats.topPlayedGames.map(game => ({name:game.name,sessions:game.sessions,minutes:game.minutes})),[
     {name:"Forza",sessions:1,minutes:90},{name:"Halo",sessions:2,minutes:75}
   ]);
+});
+
+
+test("game hub session history returns newest valid sessions for only the selected game", () => {
+  const history = [
+    { id:"old", type:"play-session", gameId:"g1", title:"Old session", occurredAt:"2026-12-01T10:00:00Z", durationMinutes:45 },
+    { id:"other", type:"play-session", gameId:"g2", title:"Other game", occurredAt:"2026-12-30T10:00:00Z", durationMinutes:90 },
+    { id:"new", type:"play-session", gameId:"g1", title:"New session", occurredAt:"2026-12-30T20:00:00Z", durationMinutes:60 },
+    { id:"bad", type:"play-session", gameId:"g1", occurredAt:"invalid", durationMinutes:30 },
+    { id:"note", type:"note", gameId:"g1", occurredAt:"2026-12-31T10:00:00Z", durationMinutes:20 }
+  ];
+  assert.deepEqual(getGamePlaySessions(history,"g1").map(item=>item.id),["new","old"]);
+  assert.deepEqual(getGamePlaySessions(history,"g1",1).map(item=>item.id),["new"]);
+  assert.deepEqual(getGamePlaySessions(history,"missing"),[]);
 });
