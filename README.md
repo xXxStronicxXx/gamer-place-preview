@@ -1,6 +1,6 @@
 # Gamer Place
 
-## Gamer Place v0.70.0
+## Gamer Place v0.71.0
 
 - Wochenaktivität basiert jetzt auf sieben lokalen Kalendertagen statt auf einem rollierenden 168-Stunden-Fenster.
 - Die Tagesgrenzen berücksichtigen lokale Mitternacht und bleiben dadurch auch bei Sommer- und Winterzeit korrekt.
