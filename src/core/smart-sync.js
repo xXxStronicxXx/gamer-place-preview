@@ -76,12 +76,13 @@ export function normalizeScanBatch(input) {
   for (const item of input.items.slice(0, MAX_ITEMS)) {
     if (!item || typeof item.id !== "string" || !item.id.trim() || item.id.length > 80 ||
       typeof item.name !== "string" || typeof item.fingerprint !== "string" ||
+      !item.fingerprint.trim() || item.fingerprint.trim() !== item.fingerprint || item.fingerprint.length > 500 ||
       !ALLOWED_TYPES.has(item.type) || !Number.isFinite(item.size) ||
       item.size <= 0 || item.size > MAX_SCAN_FILE_BYTES ||
       !["pending", "review", "confirmed"].includes(item.status)) continue;
     const id = item.id.trim().slice(0, 80);
     const name = item.name.trim().slice(0, 180);
-    const fingerprint = item.fingerprint.trim().slice(0, 500).toLowerCase();
+    const fingerprint = item.fingerprint.toLowerCase();
     if (!id || !name || !fingerprint || seenIds.has(id) || seenFingerprints.has(fingerprint)) continue;
     seenIds.add(id);
     seenFingerprints.add(fingerprint);
