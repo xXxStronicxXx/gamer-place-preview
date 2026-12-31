@@ -3104,3 +3104,15 @@ body{background:radial-gradient(ellipse at 68% 0%,#1c2a1c 0%,#0b0f12 46%);color:
   .library-overview-item{gap:6px;padding:10px}
   .library-overview-item span{font-size:7px}
 }
+
+
+/* Gamer Place v0.85.1 — focused Game Hub overview and section navigation */
+.game-hub-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.game-hub-overview>div{display:grid;align-content:start;gap:7px;min-width:0;padding:11px 10px;border:1px solid #2d3b35;border-radius:9px;background:linear-gradient(145deg,#19251e,#121a17)}
+.game-hub-overview span{color:#9eaaa2;font-size:7px;font-weight:850;letter-spacing:.1em}
+.game-hub-overview strong{color:#edf5ee;font-size:11px;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.game-hub-jump-nav{position:sticky;top:-1px;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:0 -2px 14px;padding:8px 2px;background:linear-gradient(180deg,#17211d 82%,#17211d00);scrollbar-width:thin}
+.game-hub-jump-nav button{flex:0 0 auto;padding:8px 12px;border:1px solid #34463a;border-radius:7px;background:#18251c;color:#c8dfcc;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.game-hub-jump-nav button:hover,.game-hub-jump-nav button:focus-visible{border-color:#70d783;background:#223329;outline:none}
+#objectives-panel,#achievements-panel,#playtime-panel,#game-notes{scroll-margin-top:58px}
+@media(max-width:600px){.game-hub-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 8px}.game-hub-overview>div{padding:10px}.game-hub-overview strong{font-size:10px}.game-hub-jump-nav{margin-bottom:10px}.game-hub-jump-nav button{padding:8px 11px}}
