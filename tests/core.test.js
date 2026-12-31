@@ -731,7 +731,7 @@ test("backup validation rejects malformed gaming history records", () => {
 
 import { buildGamingStats } from "../src/core/stats.js";
 
-test("gaming history accepts dedicated play-session events and filters them", () => {\n  const session = addHistoryEvent([], { type: "play-session", title: "Spielzeit erfasst: Testspiel", details: "90 Minuten hinzugefügt · Gesamt 1 Std. 30 Min.", gameId: "g1" }, "session-1");\n  assert.equal(session.added, true);\n  assert.equal(filterHistoryEvents(session.events, { type: "play-session" }).length, 1);\n  assert.equal(filterHistoryEvents(session.events, { type: "note" }).length, 0);\n});\n\ntest("gaming statistics aggregate game status, objectives, achievements and platforms", () => {
+test("gaming history accepts dedicated play-session events and filters them", () => {\n  const session = addHistoryEvent([], { type: "play-session", title: "Spielzeit erfasst: Testspiel", details: "90 Minuten hinzugefügt · Gesamt 1 Std. 30 Min.", gameId: "g1", durationMinutes: 90 }, "session-1");\n  assert.equal(session.added, true);\n  assert.equal(filterHistoryEvents(session.events, { type: "play-session" }).length, 1);\n  assert.equal(filterHistoryEvents(session.events, { type: "note" }).length, 0);\n});\n\ntest("gaming statistics aggregate game status, objectives, achievements and platforms", () => {
   const stats = buildGamingStats([
     { id:"a",platform:"xbox",progress:"In Arbeit",playtimeMinutes:95,objectives:[{done:true},{done:false}],achievements:[{gamerscore:50,unlocked:true},{gamerscore:100,unlocked:false}] },
     { id:"b",platform:"pc",progress:"Abgeschlossen",playtimeMinutes:125,objectives:[{done:true}],achievements:[{gamerscore:25,unlocked:true}] },
