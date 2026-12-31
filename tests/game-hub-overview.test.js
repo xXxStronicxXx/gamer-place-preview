@@ -47,6 +47,8 @@ test('Game Hub combines objectives and achievements into a live completion perce
   assert.match(app, /function renderGameHubCompletion\(game\)/);
   assert.match(app, /objectives\.filter\(item => item && item\.done === true\)/);
   assert.match(app, /achievements\.filter\(item => item && item\.unlocked === true\)/);
-  assert.match(app, /bar\.setAttribute\("aria-valuenow", String\(percent\)\)/);
+  assert.match(app, /progress\.setAttribute\("aria-valuenow", String\(percent\)\)/);
+  assert.match(html, /id="game-hub-completion-bar"[^>]*role="progressbar"/);
+  assert.match(app, /progress\.querySelector\("\.game-hub-completion-fill"\)/);
   assert.match(css, /\.game-hub-completion-track/);
 });
