@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.39.18
+
+- Manuell erfasste Spielzeit wird als eigener Aktivitätstyp „Spielzeit-Sitzung“ in der Gaming-History gespeichert.
+- Die Chronik kann gezielt nach Spielzeit-Sitzungen gefiltert werden; bestehende Notizen bleiben davon getrennt.
+- Tests sichern den neuen Ereignistyp und den Filter.
+
 ## Gamer Place v0.39.17
 
 - Backup-Import prüft jetzt auch die pro Spiel erfasste Spielzeit auf gültige, sichere Ganzzahlen und begrenzt sie auf 10.000.000 Minuten.
