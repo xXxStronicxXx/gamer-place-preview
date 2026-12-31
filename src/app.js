@@ -1698,7 +1698,8 @@ function renderSyncBatch() {
     const name = document.createElement("strong");
     name.textContent = item.name;
     const meta = document.createElement("small");
-    const statusLabels = { pending: "Wartet auf Analyse", review: "Manuelle Prüfung", confirmed: "Bestätigt" };\n    meta.textContent = `${item.type} · ${(item.size / 1024 / 1024).toFixed(2)} MB · ${statusLabels[item.status] || "Unbekannter Status"}`;
+    const statusLabels = { pending: "Wartet auf Analyse", review: "Manuelle Prüfung", confirmed: "Bestätigt" };
+    meta.textContent = `${item.type} · ${(item.size / 1024 / 1024).toFixed(2)} MB · ${statusLabels[item.status] || "Unbekannter Status"}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "sync-remove";
