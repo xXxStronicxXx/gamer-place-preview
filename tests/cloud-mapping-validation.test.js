@@ -76,3 +76,29 @@ test("cloud preview emits each history deduplication key at most once", () => {
   ]);
   assert.equal(result.warnings.filter(warning => warning.includes("doppelter Verlaufseintrag")).length, 1);
 });
+
+
+test("cloud preview does not truncate long history dedupe keys into collisions", () => {
+  const prefix = "x".repeat(180);
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    history: [
+      { type: "note", title: "First long key", occurredAt: "2026-12-30T10:00:00Z", dedupeKey: prefix + "A" },
+      { type: "note", title: "Second long key", occurredAt: "2026-12-30T11:00:00Z", dedupeKey: prefix + "B" }
+    ]
+  });
+
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.game_history.length, 2);
+  assert.deepEqual(result.preview.game_history.map(item => item.dedupe_key), [null, null]);
+});
+
+test("cloud preview accepts the Unix epoch as a numeric timestamp", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    history: [{ type: "note", title: "Epoch note", occurredAt: 0 }]
+  });
+
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.game_history[0].occurred_at, "1970-01-01T00:00:00.000Z");
+});
