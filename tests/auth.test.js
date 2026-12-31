@@ -48,3 +48,38 @@ test("authenticated catalog search fails closed without a session or client", as
   const client = { auth: { getSession: async () => ({ data: { session: null }, error: null }) } };
   assert.equal((await searchAuthenticatedGameCatalog("Example", client)).error, "unauthorized");
 });
+
+
+test("authenticated catalog search handles session failures and provider errors safely", async () => {
+  const sessionErrorClient = {
+    auth: { getSession: async () => ({ data: { session: null }, error: new Error("session unavailable") }) },
+    functions: { invoke: async () => { throw new Error("must not invoke"); } }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", sessionErrorClient)).error, "unauthorized");
+
+  const missingTokenClient = {
+    auth: { getSession: async () => ({ data: { session: {} }, error: null }) },
+    functions: { invoke: async () => { throw new Error("must not invoke"); } }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", missingTokenClient)).error, "unauthorized");
+
+  const providerErrorClient = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async () => ({ data: null, error: new Error("function unavailable") }) }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", providerErrorClient)).error, "catalog_unavailable");
+
+  const thrownClient = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async () => { throw new Error("network failure"); } }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", thrownClient)).error, "catalog_unavailable");
+});
+
+test("authenticated catalog search rejects malformed provider payloads", async () => {
+  const client = {
+    auth: { getSession: async () => ({ data: { session: { access_token: "test-token" } }, error: null }) },
+    functions: { invoke: async () => ({ data: { games: "not-an-array" }, error: null }) }
+  };
+  assert.equal((await searchAuthenticatedGameCatalog("Example", client)).error, "invalid_response");
+});
