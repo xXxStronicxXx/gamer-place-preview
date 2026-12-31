@@ -517,6 +517,11 @@
           <div class="objective-form">
             <label class="sr-only" for="game-playtime-input">Zusätzliche Spielzeit in Minuten</label>
             <input id="game-playtime-input" type="number" min="1" max="1440" step="1" inputmode="numeric" placeholder="Minuten (1–1440)">
+            <div class="playtime-quick-actions" aria-label="Spielzeit schnell erfassen">
+              <button type="button" class="secondary-button" data-playtime-minutes="30">+30 Min.</button>
+              <button type="button" class="secondary-button" data-playtime-minutes="60">+1 Std.</button>
+              <button type="button" class="secondary-button" data-playtime-minutes="90">+1,5 Std.</button>
+            </div>
             <button class="primary-button" id="game-playtime-add" type="button">Zeit hinzufügen</button>
           </div>
           <div class="game-play-session-history">

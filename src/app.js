@@ -947,25 +947,31 @@ function closeGameHub() {
   renderGameCoverPreview("");
 }
 
+function addGamePlaytime(minutes) {
+  if (!activeGameId) return;
+  const input = document.querySelector("#game-playtime-input");
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) { showAppMessage("Bitte eine Spielzeit zwischen 1 und 1.440 Minuten eingeben.", "error"); return; }
+  const current = readGames().find(item => item.id === activeGameId);
+  const previous = Number.isInteger(current?.playtimeMinutes) && current.playtimeMinutes > 0 ? current.playtimeMinutes : 0;
+  const next = previous + minutes;
+  if (next > 10000000) { showAppMessage("Die erfasste Gesamtspielzeit ist zu hoch.", "error"); return; }
+  const games = updateGameById(readGames(), activeGameId, { playtimeMinutes: next, updatedAt: new Date().toISOString() });
+  if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielzeit konnte nicht gespeichert werden.", "error"); return; }
+  input.value = "";
+  document.querySelector("#game-playtime-total").textContent = formatPlaytime(next);
+  recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId, durationMinutes: minutes });
+  renderGames();
+  renderHistory();
+  renderGamePlaySessions(activeGameId);
+  showAppMessage("Spielzeit wurde gespeichert.", "success");
+}
+
 function initGameHub() {
   document.querySelector("#game-playtime-add").addEventListener("click", () => {
-    if (!activeGameId) return;
-    const input = document.querySelector("#game-playtime-input");
-    const minutes = Number(input.value);
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) { showAppMessage("Bitte eine Spielzeit zwischen 1 und 1.440 Minuten eingeben.", "error"); return; }
-    const current = readGames().find(item => item.id === activeGameId);
-    const previous = Number.isInteger(current?.playtimeMinutes) && current.playtimeMinutes > 0 ? current.playtimeMinutes : 0;
-    const next = previous + minutes;
-    if (next > 10000000) { showAppMessage("Die erfasste Gesamtspielzeit ist zu hoch.", "error"); return; }
-    const games = updateGameById(readGames(), activeGameId, { playtimeMinutes: next, updatedAt: new Date().toISOString() });
-    if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Spielzeit konnte nicht gespeichert werden.", "error"); return; }
-    input.value = "";
-    document.querySelector("#game-playtime-total").textContent = formatPlaytime(next);
-    recordHistory({ type: "play-session", title: `Spielzeit erfasst: ${current?.name || "Spiel"}`, details: `${minutes} Minuten hinzugefügt · Gesamt ${formatPlaytime(next)}`, gameId: activeGameId, durationMinutes: minutes });
-    renderGames();
-    renderHistory();
-    renderGamePlaySessions(activeGameId);
-    showAppMessage("Spielzeit wurde gespeichert.", "success");
+    addGamePlaytime(Number(document.querySelector("#game-playtime-input").value));
+  });
+  document.querySelectorAll("[data-playtime-minutes]").forEach(button => {
+    button.addEventListener("click", () => addGamePlaytime(Number(button.dataset.playtimeMinutes)));
   });
   document.querySelector("#game-cover-upload").addEventListener("change", event => {
     const file = event.target.files?.[0];
