@@ -12,10 +12,16 @@ export function buildStableGameIdMap(games, existingMap = {}, createUuid = () =>
     : {};
   const next = {};
   const used = new Set();
+  const reservedKeys = new Set(["__proto__", "prototype", "constructor"]);
+
+  if (source.length > 2000 || Object.keys(previous).length > 2000) {
+    return { valid: false, errors: ["Die Cloud-ID-Zuordnung überschreitet die maximale Spielanzahl."] };
+  }
 
   for (const [localId, cloudIdValue] of Object.entries(previous)) {
     const cloudId = String(cloudIdValue || "");
-    if (!localId || !UUID_RE.test(cloudId) || used.has(cloudId.toLowerCase())) {
+    if (!localId.trim() || localId.length > 120 || reservedKeys.has(localId) ||
+      !UUID_RE.test(cloudId) || used.has(cloudId.toLowerCase())) {
       return { valid: false, errors: ["Die gespeicherte Cloud-ID-Zuordnung ist ungültig oder enthält doppelte UUIDs."] };
     }
     next[localId] = cloudId;
@@ -23,8 +29,10 @@ export function buildStableGameIdMap(games, existingMap = {}, createUuid = () =>
   }
 
   for (const game of source) {
-    const localId = String(game?.id ?? "");
-    if (!localId) return { valid: false, errors: ["Ein lokales Spiel besitzt keine gültige ID."] };
+    const localId = typeof game?.id === "string" ? game.id : "";
+    if (!localId.trim() || localId.length > 120 || reservedKeys.has(localId)) {
+      return { valid: false, errors: ["Ein lokales Spiel besitzt keine gültige ID."] };
+    }
     if (next[localId]) continue;
     let cloudId = "";
     try { cloudId = String(createUuid() || ""); } catch { /* handled below */ }
