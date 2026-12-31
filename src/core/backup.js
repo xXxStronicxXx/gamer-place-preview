@@ -1,4 +1,5 @@
 import { validateGameCover, validateProfile } from "./validation.js";
+import { normalizeScanBatch } from "./smart-sync.js";
 import { createHistoryEvent, MAX_HISTORY_EVENTS } from "./history.js";
 import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME } from "./library.js";
 
@@ -20,6 +21,14 @@ export function validateBackup(backup) {
   )) return { valid: false, message: "Spielziele oder Erfolge im Backup sind ungültig oder zu umfangreich." };
   if (data["gamer-place-demo-history"] !== undefined && (!Array.isArray(data["gamer-place-demo-history"]) || data["gamer-place-demo-history"].length > MAX_HISTORY_EVENTS || data["gamer-place-demo-history"].some(event => !event || typeof event !== "object" || !createHistoryEvent(event, event.id).valid))) return { valid: false, message: "Die Gaming-History im Backup ist ungültig oder zu umfangreich." };
   if (data["gamer-place-demo-feedback"] !== undefined && data["gamer-place-demo-feedback"].length > 1000) return { valid: false, message: "Der Feedback-Bereich im Backup ist zu umfangreich." };
+  if (data["gamer-place-smart-sync-batch"] !== undefined) {
+    const batch = data["gamer-place-smart-sync-batch"];
+    if (!batch || typeof batch !== "object" || Array.isArray(batch) ||
+      !Array.isArray(batch.items) || batch.items.length > 30 ||
+      normalizeScanBatch(batch).items.length !== batch.items.length) {
+      return { valid: false, message: "Die Smart-Sync-Dateiliste im Backup ist ungültig oder zu umfangreich." };
+    }
+  }
   if (data["gamer-place-demo-profile"] !== undefined && data["gamer-place-demo-profile"] !== null && (!data["gamer-place-demo-profile"] || typeof data["gamer-place-demo-profile"] !== "object" || !validateProfile(data["gamer-place-demo-profile"]).valid)) return { valid: false, message: "Das Profil im Backup ist ungültig." };
   if (data["gamer-place-rank-state"] !== undefined) {
     const rank = data["gamer-place-rank-state"];
