@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const [html, app] = await Promise.all([
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../src/app.js", import.meta.url), "utf8")
+]);
 
 test("page markup uses unique non-empty element IDs", () => {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -10,4 +13,9 @@ test("page markup uses unique non-empty element IDs", () => {
   assert.ok(ids.every(id => id.trim().length > 0), "element IDs must not be empty");
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
   assert.deepEqual([...new Set(duplicates)], [], "duplicate IDs make navigation and controls ambiguous");
+});
+
+test("mobile profile navigation opens the profile dialog instead of navigating to a missing section", () => {
+  assert.match(html, /<a[^>]+href="#profile"[^>]*>[^<]*<span>♙<\\/span>Profil<\\/a>/);
+  assert.match(app, /document\\.querySelector\\("\\.mobile-nav a\\[href='#profile'\\]"\\)\\?\\.addEventListener\\("click", event => \\{[\\s\\S]*?event\\.preventDefault\\(\\);[\\s\\S]*?openProfile\\(\\);/);
 });
