@@ -122,3 +122,16 @@ test("adding scan files drops malformed stored objects before duplicate and limi
   assert.deepEqual(result.batch.items.map(item => item.id), ["valid", "scan-item-2"]);
   assert.equal(getScanBatchSummary(result.batch).total, 2);
 });
+
+
+test("restored scan batches reject padded and oversized identifiers", () => {
+  const baseItem = { id: "item-1", name: "shot.png", fingerprint: "shot", type: "image/png", size: 10, status: "pending" };
+  const padded = normalizeScanBatch({ id: " batch-1 ", items: [{ ...baseItem, id: " item-1 " }] });
+  assert.equal(padded.id, "scan-restored");
+  assert.equal(padded.items.length, 0);
+  const oversized = normalizeScanBatch({ id: "batch-1", items: [{ ...baseItem, id: "i".repeat(81) }] });
+  assert.equal(oversized.items.length, 0);
+  const valid = normalizeScanBatch({ id: "batch-1", items: [baseItem] });
+  assert.equal(valid.id, "batch-1");
+  assert.equal(valid.items.length, 1);
+});
