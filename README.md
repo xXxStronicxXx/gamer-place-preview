@@ -1,5 +1,11 @@
 # Gamer Place
 
+## Gamer Place v0.88.0
+
+- Die Game-Hub-Navigation markiert beim Scrollen automatisch den gerade sichtbaren Bereich.
+- Aktive Navigation ist visuell hervorgehoben und für Screenreader mit aria-current ausgezeichnet.
+- Die Bereichsmarkierung berücksichtigt den scrollbaren Game-Hub-Dialog und bleibt mobil bedienbar.
+
 ## Gamer Place v0.87.0
 
 - Individueller Game Hub erhält einen großen, dynamischen Cover-Kopfbereich.

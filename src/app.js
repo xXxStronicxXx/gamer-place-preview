@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.87.0",
+  version: "0.88.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1042,7 +1042,27 @@ function addGamePlaytime(minutes) {
 }
 
 function initGameHub() {
-  document.querySelectorAll("[data-game-hub-target]").forEach(button => {
+  const jumpButtons = [...document.querySelectorAll("[data-game-hub-target]")];
+  const jumpTargets = jumpButtons
+    .map(button => document.getElementById(button.dataset.gameHubTarget))
+    .filter(Boolean);
+  const gameHubModal = document.querySelector("#game-modal .game-modal");
+  if ("IntersectionObserver" in window && gameHubModal && jumpTargets.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+      if (!visible) return;
+      jumpButtons.forEach(button => {
+        const active = button.dataset.gameHubTarget === visible.target.id;
+        button.classList.toggle("is-active", active);
+        if (active) button.setAttribute("aria-current", "location");
+        else button.removeAttribute("aria-current");
+      });
+    }, { root: gameHubModal, rootMargin: "-72px 0px -58% 0px", threshold: [0, 0.15, 0.4, 0.7] });
+    jumpTargets.forEach(target => sectionObserver.observe(target));
+  }
+  jumpButtons.forEach(button => {
     button.addEventListener("click", () => {
       const target = document.getElementById(button.dataset.gameHubTarget);
       if (!target) return;
