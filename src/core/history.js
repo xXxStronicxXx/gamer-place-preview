@@ -113,7 +113,7 @@ export function updateHistoryEventTimestamp(events, eventId, occurredAt) {
     return { updated: false, events: Array.isArray(events) ? events : [], reason: "input" };
   }
   if (events.length > MAX_HISTORY_EVENTS) return { updated: false, events, reason: "limit" };
-  const timestamp = typeof occurredAt === "string" ? Date.parse(occurredAt) : NaN;
+  const timestamp = typeof occurredAt === "string" && occurredAt.length <= 64 ? Date.parse(occurredAt) : NaN;
   if (!Number.isFinite(timestamp)) return { updated: false, events, reason: "date" };
   const index = events.findIndex(event => event?.id === eventId);
   if (index < 0) return { updated: false, events, reason: "missing" };
