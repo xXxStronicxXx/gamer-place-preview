@@ -29,7 +29,8 @@ test('Game Hub hero has responsive cinematic styling and state-aware status', ()
   assert.match(css, /@media\(max-width:600px\)/);
 });
 
-test('app and offline cache use release version 0.99.21', () => {
-  assert.match(app, /version:.*0\.99\.21/);
-  assert.match(sw, /gamer-place-shell-v0\.99\.21/);
+test('app and offline cache use the same release version', () => {
+  const version = app.match(/version:\\s*"([0-9.]+)"/)?.[1];
+  assert.ok(version, 'app must declare a release version');
+  assert.match(sw, new RegExp('gamer-place-shell-v' + version.replace(/\\./g, '\\\\.') ));
 });
