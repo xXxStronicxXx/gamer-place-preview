@@ -27,8 +27,13 @@ export function normalizeScanMapPinGroups(groups) {
   const normalized = Object.create(null);
   const seen = new Set();
   let totalPins = 0;
-  for (const [fingerprint, pins] of Object.entries(groups).slice(0, 2000)) {
-    if (typeof fingerprint !== "string" || !fingerprint.trim() || fingerprint.trim() !== fingerprint ||
+  let inspectedGroups = 0;
+  for (const fingerprint in groups) {
+    if (!Object.prototype.hasOwnProperty.call(groups, fingerprint)) continue;
+    inspectedGroups += 1;
+    if (inspectedGroups > 2000) break;
+    const pins = groups[fingerprint];
+    if (!fingerprint.trim() || fingerprint.trim() !== fingerprint ||
       fingerprint.length > 500 || seen.has(fingerprint.toLowerCase()) || !Array.isArray(pins)) continue;
     if (totalPins + Math.min(pins.length, 500) > 10000) break;
     seen.add(fingerprint.toLowerCase());
