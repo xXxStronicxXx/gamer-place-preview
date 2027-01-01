@@ -70,3 +70,12 @@ test("assistant bounds history scanning before filtering malformed entries", () 
   const context = buildAssistantContext({ history });
   assert.deepEqual(context.history, []);
 });
+
+
+test("assistant limits message matching to the first 1000 characters", () => {
+  const context = buildAssistantContext({ rank: { level: 70, title: "Veteran", prestige: 1 } });
+  const oversized = "x".repeat(1000) + " level";
+  const reply = getLocalAssistantReply(oversized, context);
+  assert.match(reply, /lokalen Vorschau-Modus/);
+  assert.doesNotMatch(reply, /Dein aktueller Rang/);
+});
