@@ -1,7 +1,7 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame, validateGameCover } from "./core/validation.js";
 import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "./core/backup.js";
-import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
+import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, normalizeStoredGames } from "./core/library.js";
 import { buildProfile, normalizeStoredProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
@@ -314,7 +314,7 @@ function initRank() {
 }
 function readGames() {
   const games = readJson("gamer-place-demo-games", []);
-  return Array.isArray(games) ? games : [];
+  return normalizeStoredGames(games);
 }
 
 const historyKey = "gamer-place-demo-history";
