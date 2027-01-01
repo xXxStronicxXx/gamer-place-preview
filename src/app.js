@@ -5,6 +5,7 @@ import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObj
 import { buildProfile, normalizeStoredProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp, normalizeStoredHistory } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank, normalizeStoredRankState } from "./core/ranks.js";
+import { normalizeStoredSettings, normalizeStoredFeedback } from "./core/local-state.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
@@ -14,7 +15,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.99.15",
+  version: "0.99.16",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1599,7 +1600,7 @@ async function importLocalBackup(file) {
 
 function readFeedback() {
   const reports = readJson("gamer-place-demo-feedback", []);
-  return Array.isArray(reports) ? reports : [];
+  return normalizeStoredFeedback(reports);
 }
 
 function renderSupportTickets() {
@@ -1880,7 +1881,7 @@ const defaultSettings = { theme: "graphite", reducedMotion: false, sounds: false
 
 function readSettings() {
   const saved = readJson(settingsKey, {});
-  return { ...defaultSettings, ...(saved && typeof saved === "object" ? saved : {}) };
+  return normalizeStoredSettings(saved);
 }
 
 function applySettings(settings) {
