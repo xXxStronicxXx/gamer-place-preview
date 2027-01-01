@@ -22,6 +22,10 @@ export function createRankState(input = {}) {
   return { xp, totalXp, prestige, awardedKeys: awardedKeys.slice(-2000) };
 }
 
+export function normalizeStoredRankState(input) {
+  return createRankState(input);
+}
+
 export function getRankProgress(input = {}) {
   const state = createRankState(input);
   const level = Math.min(MAX_LEVEL, Math.floor(state.xp / XP_PER_LEVEL) + 1);
