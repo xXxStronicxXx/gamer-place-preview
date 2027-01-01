@@ -1,10 +1,17 @@
-## Gamer Place v0.99.20 – Längste Gaming-Serie anzeigen
+## Gamer Place v0.99.21 – Strengere Datumsprüfung in der Gaming-History
+
+- Gaming-History-Ereignisse weisen unmögliche ISO-Kalenderdaten jetzt zurück, statt sie stillschweigend auf einen anderen Tag zu verschieben.
+- Dieselbe Prüfung gilt beim Filtern gespeicherter Ereignisse und beim Ändern eines Ereigniszeitpunkts.
+- Gültige Schaltjahrestage bleiben akzeptiert; Regressionstests decken ungültige Monats- und Tageswerte ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.21 aktualisiert.
+
+## Gamer Place v0.99.21 – Längste Gaming-Serie anzeigen
 
 - Zusätzlich zur aktuellen Serie wird jetzt auch die längste zusammenhängende Spielserie aus dem gesamten gültigen Session-Verlauf berechnet.
 - Historische Serien bleiben sichtbar, auch wenn sie nicht mehr aktuell sind.
 - Die Statistik-Karte zeigt aktuelle und längste Serie gemeinsam.
 - Regressionstests prüfen historische Serien mit Unterbrechungen sowie die Anzeige im UI.
-- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.20 aktualisiert.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.21 aktualisiert.
 
 ## Gamer Place v0.99.19 – Gaming-Serien ohne Sieben-Tage-Grenze
 
