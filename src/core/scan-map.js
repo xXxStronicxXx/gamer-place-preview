@@ -1,12 +1,11 @@
 import { isSupportedScanImage } from "./smart-sync.js";
-import { normalizeScanMapPins, removeScanMapPin } from "./scan-map-data.js";
+import { normalizeScanMapPinGroups, normalizeScanMapPins, removeScanMapPin } from "./scan-map-data.js";
 import { readJson, writeJson } from "./storage.js";
 
 const PINS_KEY = "gamer-place-scan-map-pins";
 
 export function readScanMapPins() {
-  const value = readJson(PINS_KEY, {});
-  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return normalizeScanMapPinGroups(readJson(PINS_KEY, {}));
 }
 
 export function initScanMap(picker) {
