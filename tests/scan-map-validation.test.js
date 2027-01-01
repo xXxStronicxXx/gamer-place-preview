@@ -83,3 +83,13 @@ test("scan-map group normalization bounds fingerprints, pin totals, and case col
   const tooManyPins = Object.fromEntries(Array.from({ length: 21 }, (_, index) => ["image:" + index, Array(500).fill(valid)]));
   assert.equal(Object.keys(normalizeScanMapPinGroups(tooManyPins)).length, 20);
 });
+
+
+test("scan-map group normalization applies one global raw-pin inspection budget", () => {
+  const groups = {
+    "image:large": Array(10000).fill(null),
+    "image:later": [{ x: 0.5, y: 0.5, label: "Must not be inspected" }]
+  };
+  const normalized = normalizeScanMapPinGroups(groups);
+  assert.deepEqual({ ...normalized }, { "image:large": [] });
+});
