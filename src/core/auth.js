@@ -287,9 +287,14 @@ export function initAuthUI({ openOnStart = false } = {}) {
   resend.addEventListener("click", async () => {
     if (!client || !email.value.trim()) { showStatus("Gib zuerst deine E-Mail-Adresse ein.", "warning"); return; }
     resend.disabled = true;
-    const { error } = await client.auth.resend({ type: "signup", email: email.value.trim().toLowerCase(), options: { emailRedirectTo: redirectUrl() } });
-    resend.disabled = false;
-    showStatus(error ? getAuthErrorMessage(error) : "Wenn die Adresse noch bestätigt werden muss, wurde eine neue Bestätigungs-E-Mail versendet.", error ? "error" : "success");
+    try {
+      const { error } = await client.auth.resend({ type: "signup", email: email.value.trim().toLowerCase(), options: { emailRedirectTo: redirectUrl() } });
+      showStatus(error ? getAuthErrorMessage(error) : "Wenn die Adresse noch bestätigt werden muss, wurde eine neue Bestätigungs-E-Mail versendet.", error ? "error" : "success");
+    } catch (error) {
+      showStatus(getAuthErrorMessage(error), "error");
+    } finally {
+      resend.disabled = false;
+    }
   });
 
   deleteAccount.addEventListener("click", async () => {
@@ -314,10 +319,15 @@ export function initAuthUI({ openOnStart = false } = {}) {
   signOut.addEventListener("click", async () => {
     if (!client) return;
     signOut.disabled = true;
-    const { error } = await signOutAccount(client);
-    signOut.disabled = false;
-    if (error) showStatus(getAuthErrorMessage(error), "error");
-    else { updateAccountUI(null); showStatus("Du wurdest abgemeldet.", "success"); }
+    try {
+      const { error } = await signOutAccount(client);
+      if (error) showStatus(getAuthErrorMessage(error), "error");
+      else { updateAccountUI(null); showStatus("Du wurdest abgemeldet.", "success"); }
+    } catch (error) {
+      showStatus(getAuthErrorMessage(error), "error");
+    } finally {
+      signOut.disabled = false;
+    }
   });
 
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });
