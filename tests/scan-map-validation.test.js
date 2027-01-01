@@ -75,7 +75,7 @@ test("scan-map group normalization bounds fingerprints, pin totals, and case col
     " image:two": [valid],
     "image:three": [null, valid]
   };
-  assert.deepEqual(normalizeScanMapPinGroups(groups), {
+  assert.deepEqual({ ...normalizeScanMapPinGroups(groups) }, {
     "image:one": [valid],
     "image:three": [valid]
   });
