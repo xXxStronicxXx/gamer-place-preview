@@ -153,3 +153,19 @@ test("cloud preview ignores oversized deduplication keys before trimming", () =>
   assert.equal(result.preview.game_history.length, 1);
   assert.equal(result.preview.game_history[0].dedupe_key, null);
 });
+
+
+test("cloud preview rejects impossible ISO calendar dates instead of shifting them", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    history: [
+      { type: "note", title: "Impossible date", occurredAt: "2027-02-31T12:00:00.000Z" },
+      { type: "note", title: "Valid leap day", occurredAt: "2028-02-29T12:00:00.000Z" }
+    ]
+  });
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.preview.game_history.map(item => item.title), ["Valid leap day"]);
+  assert.equal(result.preview.game_history[0].occurred_at, "2028-02-29T12:00:00.000Z");
+  assert.equal(result.warnings.filter(warning => warning.includes("ungültiger Verlaufseintrag")).length, 1);
+});
