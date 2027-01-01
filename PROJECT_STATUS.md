@@ -10,7 +10,7 @@ Stand: 2027-01-01
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.26
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.27
 - Letzter bearbeiteter Commit: `954e09680402fda4564935d18671f60b4ea69fe2`
 
 ## Letzter bestätigter Qualitätsstand
@@ -21,6 +21,14 @@ Stand: 2027-01-01
 - Der Lauf Nr. 1037 (Run-ID `53089060511`) für v0.99.23 wurde ausgeführt: 378 Tests, davon 374 bestanden und 4 fehlgeschlagen. Die vier Fehler waren ausschließlich veraltete, fest auf v0.99.21 codierte Versionsassertionen in vier Game-Hub-/Bibliotheks-Testdateien; die übrigen 374 Tests einschließlich der neuen Kalender-Regressionstests bestanden.
 - Die vier Versionsassertionen wurden anschließend so umgebaut, dass sie die App-Version dynamisch auslesen und den Service-Worker-Cache dagegen prüfen. Alle vier Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
+
+## Zuletzt umgesetzt: v0.99.27 – UTF-8-Backup-Größenprüfung
+
+- Backup-Text wird anhand seiner tatsächlichen UTF-8-Byte-Größe begrenzt, nicht nur anhand der UTF-16-Zeichenlänge.
+- Die Byte-Prüfung bricht beim Überschreiten des Limits frühzeitig ab, ohne eine zusätzliche Byte-Kopie zu erzeugen.
+- Regressionstest ergänzt, der mehrbyteige Zeichen über dem Limit abweist.
+- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.27 aktualisiert.
+- Alle geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und inhaltlich geprüft.
 
 ## Zuletzt umgesetzt: v0.99.26 – Begrenzte Assistant-Antworten
 
@@ -75,7 +83,7 @@ Stand: 2027-01-01
 
 ### Direkt als Nächstes
 
-1. GitHub-Actions-Lauf für den aktuellen v0.99.26-Stand abrufen und das Ergebnis festhalten.
+1. GitHub-Actions-Lauf für den aktuellen v0.99.27-Stand abrufen und das Ergebnis festhalten.
 2. Falls der Lauf fehlschlägt, Ursache aus den Job-Logs ermitteln und nur auf dem Arbeitszweig korrigieren.
 3. Den offenen Draft-PR #1 und seine umfangreichen Änderungen weiter prüfen. `main` bleibt unangetastet.
 
