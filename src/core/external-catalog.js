@@ -89,3 +89,18 @@ export function mergeExternalCatalogSuggestions(localMatches, externalGames, lim
   }
   return merged;
 }
+
+
+/** Store normalized online catalog results in a small insertion-ordered cache. */
+export function storeExternalCatalogCache(cache, key, games, maxEntries = 50) {
+  if (!(cache instanceof Map) || typeof key !== "string" || !key || key.length > 100 || !Array.isArray(games)) return false;
+  const limit = Number.isSafeInteger(maxEntries) ? Math.min(100, Math.max(1, maxEntries)) : 50;
+  if (cache.has(key)) cache.delete(key);
+  while (cache.size >= limit) {
+    const oldest = cache.keys().next().value;
+    if (oldest === undefined) break;
+    cache.delete(oldest);
+  }
+  cache.set(key, normalizeExternalGameResults(games, 10));
+  return true;
+}
