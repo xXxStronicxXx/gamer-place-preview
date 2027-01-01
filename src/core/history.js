@@ -53,6 +53,30 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   };
 }
 
+
+/**
+ * Validate stored history records before the UI consumes them.
+ * Invalid records are ignored in memory; the original local backup is untouched.
+ */
+export function normalizeStoredHistory(input) {
+  if (!Array.isArray(input)) return [];
+  const normalized = [];
+  const seenIds = new Set();
+  const seenDedupeKeys = new Set();
+  for (const event of input.slice(0, MAX_HISTORY_EVENTS)) {
+    if (!event || typeof event !== "object" || Array.isArray(event)) continue;
+    const id = typeof event.id === "string" && event.id.length <= 180 ? event.id : "";
+    const dedupeKey = typeof event.dedupeKey === "string" && event.dedupeKey.length <= 180 ? event.dedupeKey : "";
+    if (!id || seenIds.has(id) || (dedupeKey && seenDedupeKeys.has(dedupeKey))) continue;
+    const result = createHistoryEvent(event, id);
+    if (!result.valid) continue;
+    seenIds.add(id);
+    if (result.value.dedupeKey) seenDedupeKeys.add(result.value.dedupeKey);
+    normalized.push(result.value);
+  }
+  return normalized.sort((a, b) => safeTimestamp(b.occurredAt) - safeTimestamp(a.occurredAt));
+}
+
 export function addHistoryEvent(events, input, id) {
   const current = Array.isArray(events) ? events : [];
   if (current.length >= MAX_HISTORY_EVENTS) return { added: false, events: current, reason: "limit" };
