@@ -1350,3 +1350,20 @@ test("library mutators stop before scanning oversized objective and achievement 
   assert.equal(updateGameById(games, "id", { name: "changed" }), games);
   assert.equal(scanned, false);
 });
+
+
+test("library duplicate and sorting helpers ignore oversized and non-string metadata", () => {
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  assert.equal(isDuplicateGame([{ name: "Halo", platform: "xbox" }], {
+    name: "Halo", platform: "x".repeat(100000)
+  }), false);
+  assert.doesNotThrow(() => sortGames([
+    { id: "bad", name: "Game", progress: hostile },
+    { id: "long", name: "N".repeat(100000), progress: "In Arbeit" },
+    { id: "valid", name: "Halo", progress: "Abgeschlossen" }
+  ], "status"));
+  assert.deepEqual(sortGames([
+    { id: "bad", name: "Game", progress: hostile },
+    { id: "valid", name: "Halo", progress: "Abgeschlossen" }
+  ], "status").map(game => game.id), ["valid", "bad"]);
+});
