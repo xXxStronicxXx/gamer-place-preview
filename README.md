@@ -1,3 +1,11 @@
+## Gamer Place v0.99.19 – Gaming-Serien ohne Sieben-Tage-Grenze
+
+- Die aktuelle Spielserie wird jetzt aus allen gültigen Spieltagen berechnet und nicht mehr auf die sieben Tage der Aktivitätsgrafik begrenzt.
+- Wenn heute noch keine Session erfasst wurde, beginnt die Serie rückwirkend bei gestern.
+- Ein spielfreier Tag beendet die Serie zuverlässig; zukünftige Zeitstempel verlängern sie nicht.
+- Regressionstests decken Serien über zwölf Tage, den Rückgriff auf gestern und Unterbrechungen ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.19 aktualisiert.
+
 ## Gamer Place v0.99.18 – Gaming-History-Filter strenger validieren
 
 - Der History-Filter akzeptiert Details nur noch als begrenzten Text.
