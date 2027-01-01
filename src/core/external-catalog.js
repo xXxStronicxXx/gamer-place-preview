@@ -1,7 +1,6 @@
 const cleanText = (value, limit) => typeof value === "string" ? value.slice(0, limit + 1).trim().slice(0, limit) : "";
 const normalizeNameKey = value => cleanText(value, 160)
   .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const safeInteger = value => Number.isSafeInteger(value) && value > 0 ? value : null;
 
