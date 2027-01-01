@@ -1497,7 +1497,7 @@ test("history filters reject malformed details, padded identifiers and invalid s
   const valid = { id: "session-1", title: "Session", type: "play-session", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", durationMinutes: 45 };
   const invalid = [
     { ...valid, id: " session-2" },
-    { ...valid, details: 42 },
+    { ...valid, details: "D".repeat(1001) },
     { ...valid, dedupeKey: " padded " },
     { ...valid, durationMinutes: 0 },
     { ...valid, durationMinutes: 1441 },
