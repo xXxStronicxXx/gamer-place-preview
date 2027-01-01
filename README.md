@@ -1,3 +1,12 @@
+## Gamer Place v0.99.12 – Katalog-, Bibliotheks- und Profilstabilität
+
+- Die Online-Spielesuche verwendet jetzt einen begrenzten LRU-Zwischenspeicher mit maximal 50 Suchanfragen pro Sitzung.
+- Externe Spielnamen und Beschreibungen werden vor der Normalisierung begrenzt; doppelte Katalogeinträge werden mit begrenzten Vergleichsschlüsseln erkannt.
+- Bibliothekssuche lehnt überlange Suchanfragen ab, bevor sie gespeicherte Spiele kopiert oder durchsucht.
+- Spielziele, Erfolge und Bibliotheksmutationen brechen bei übergroßen Sammlungen frühzeitig ab; Sortierung und Duplikatprüfung vergleichen nur begrenzte Textwerte.
+- Gespeicherte Spielerprofile werden vor der Darstellung validiert und normalisiert; beschädigte Profile führen nicht mehr zu fehlerhaften UI-Zugriffen.
+- Regressionstests decken Cache-Limits, überlange Eingaben, übergroße Sammlungen und beschädigte Profilwerte ab.
+
 ## Gamer Place v0.99.11 – Backup-Importgrenze
 
 - Der Backup-Import akzeptiert jetzt Dateien bis 60 MiB statt der bisherigen 5 MiB. Damit können größere lokale Exporte mit mehreren Datenbereichen wiederhergestellt werden.
