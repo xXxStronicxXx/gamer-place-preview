@@ -50,8 +50,8 @@ export function setScanDetection(batch, itemId, detection) {
   const confidence = allowed.confidence;
   return { ...batch, items: batch.items.map(item => item && item.id === itemId ? {
     ...item, status: "review", detected: {
-      gameName: typeof allowed.gameName === "string" ? allowed.gameName.slice(0, 101).trim() : "",
-      summary: typeof allowed.summary === "string" ? allowed.summary.slice(0, 301).trim() : "",
+      gameName: typeof allowed.gameName === "string" ? allowed.gameName.slice(0, 101).trim().slice(0, 100) : "",
+      summary: typeof allowed.summary === "string" ? allowed.summary.slice(0, 301).trim().slice(0, 300) : "",
       confidence: typeof confidence === "number" && Number.isFinite(confidence) ? Math.min(1, Math.max(0, confidence)) : 0
     }
   } : item) };
@@ -94,14 +94,14 @@ export function normalizeScanBatch(input) {
       id, name, fingerprint,
       type: item.type, size: item.size, status: item.status,
       detected: ["review", "confirmed"].includes(item.status) && item.detected && typeof item.detected === "object" && !Array.isArray(item.detected) ? {
-        gameName: typeof item.detected.gameName === "string" ? item.detected.gameName.slice(0, 101).trim() : "",
-        summary: typeof item.detected.summary === "string" ? item.detected.summary.slice(0, 301).trim() : "",
+        gameName: typeof item.detected.gameName === "string" ? item.detected.gameName.slice(0, 101).trim().slice(0, 100) : "",
+        summary: typeof item.detected.summary === "string" ? item.detected.summary.slice(0, 301).trim().slice(0, 300) : "",
         confidence: typeof item.detected.confidence === "number" && Number.isFinite(item.detected.confidence) ? Math.min(1, Math.max(0, item.detected.confidence)) : 0
       } : null
     });
   }
   return {
-    id: typeof input.id === "string" && input.id.trim() && input.id.trim() === input.id ? input.id.slice(0, 100) : "scan-restored",
+    id: typeof input.id === "string" && input.id.length <= 100 && input.id.trim() && input.id.trim() === input.id ? input.id : "scan-restored",
     createdAt: typeof input.createdAt === "string" && input.createdAt.length <= 64 && Number.isFinite(Date.parse(input.createdAt)) ? input.createdAt : new Date().toISOString(),
     status: "collecting", items
   };
