@@ -10,7 +10,7 @@ Stand: 2027-01-01
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.25
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.26
 - Letzter bearbeiteter Commit: `954e09680402fda4564935d18671f60b4ea69fe2`
 
 ## Letzter bestätigter Qualitätsstand
@@ -22,11 +22,12 @@ Stand: 2027-01-01
 - Die vier Versionsassertionen wurden anschließend so umgebaut, dass sie die App-Version dynamisch auslesen und den Service-Worker-Cache dagegen prüfen. Alle vier Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
 
-## Zuletzt umgesetzt: v0.99.25 – Begrenzte Assistant-Anfragen
+## Zuletzt umgesetzt: v0.99.26 – Begrenzte Assistant-Antworten
 
-- Gaming-Assistant-Prompts werden vor Trimmen auf maximal 2.000 Rohzeichen begrenzt; akzeptierte Eingaben werden auf 500 Zeichen gekürzt.
-- Regressionstests prüfen frühe Ablehnung übergroßer Prompts ohne Session-Aufruf sowie die exakte Begrenzung gültiger Anfragen.
-- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.25 aktualisiert.
+- Assistant-Antworten mit mehr als 12.000 Rohzeichen werden abgewiesen.
+- Akzeptierte Antworttexte werden vor dem Trimmen auf 4.000 Zeichen begrenzt.
+- Regressionstest deckt zu große Antworten und die Begrenzung gültiger Antworten ab.
+- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.26 aktualisiert.
 - Alle geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 
 ## Zuletzt umgesetzt: v0.99.25 – Begrenzte Assistant-Anfragen
@@ -74,7 +75,7 @@ Stand: 2027-01-01
 
 ### Direkt als Nächstes
 
-1. GitHub-Actions-Lauf für den aktuellen v0.99.23-Stand abrufen und das Ergebnis festhalten.
+1. GitHub-Actions-Lauf für den aktuellen v0.99.26-Stand abrufen und das Ergebnis festhalten.
 2. Falls der Lauf fehlschlägt, Ursache aus den Job-Logs ermitteln und nur auf dem Arbeitszweig korrigieren.
 3. Den offenen Draft-PR #1 und seine umfangreichen Änderungen weiter prüfen. `main` bleibt unangetastet.
 
