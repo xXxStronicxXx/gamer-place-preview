@@ -82,3 +82,19 @@ test("game session detail view ignores oversized raw text fields", () => {
   ];
   assert.deepEqual(getGamePlaySessions(events, "game-1").map(event => event.id), ["valid"]);
 });
+
+
+test("statistics ignore oversized game IDs and names before normalization", () => {
+  const games = [
+    { id: "g".repeat(121), name: "Oversized ID" },
+    { id: "game-1", name: "N".repeat(100000) }
+  ];
+  const history = [
+    { type: "play-session", gameId: "g".repeat(121), durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z" },
+    { type: "play-session", gameId: "game-1", durationMinutes: 30, occurredAt: "2026-12-30T11:00:00.000Z" }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.equal(stats.topPlayedGames.length, 1);
+  assert.equal(stats.topPlayedGames[0].name, "Unbekanntes Spiel");
+  assert.equal(stats.topPlayedGames[0].minutes, 30);
+});
