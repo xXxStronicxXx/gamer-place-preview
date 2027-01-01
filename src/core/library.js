@@ -61,7 +61,7 @@ export function searchGames(games, query = "") {
 /** Add a user-defined objective to a game without mutating existing data. */
 function uniqueEntryId(items, prefix, requestedId) {
   const used = new Set(items.map(item => item?.id).filter(value => typeof value === "string"));
-  const normalizedId = typeof requestedId === "string" ? requestedId.trim() : "";
+  const normalizedId = typeof requestedId === "string" && requestedId.length <= 180 ? requestedId.trim() : "";
   const base = normalizedId && normalizedId.length <= 180 ? normalizedId : `${prefix}-${Date.now()}`;
   if (!used.has(base)) return base;
   let suffix = 2;
@@ -75,7 +75,7 @@ function uniqueEntryId(items, prefix, requestedId) {
 
 export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
   const current = Array.isArray(objectives) ? objectives : [];
-  const title = typeof text === "string" ? text.trim() : "";
+  const title = typeof text === "string" && text.length <= 120 ? text.trim() : "";
   if (!title || title.length > 120) return { added: false, objectives: current, reason: "invalid" };
   if (current.length >= MAX_OBJECTIVES_PER_GAME) return { added: false, objectives: current, reason: "limit" };
   if (current.some(item => textValue(item?.text).toLocaleLowerCase() === title.toLocaleLowerCase())) {
@@ -99,7 +99,7 @@ export function getObjectiveProgress(objectives) {
 /** Add a manually tracked achievement to a game. */
 export function addAchievement(achievements, name, gamerscore = 0, id = `achievement-${Date.now()}`) {
   const current = Array.isArray(achievements) ? achievements : [];
-  const title = typeof name === "string" ? name.trim() : "";
+  const title = typeof name === "string" && name.length <= 120 ? name.trim() : "";
   const score = gamerscore;
   if (!title || title.length > 120 || !Number.isInteger(score) || score < 0 || score > 1000) {
     return { added: false, achievements: current, reason: "invalid" };
@@ -158,8 +158,8 @@ export function sortGames(games, sortBy = "recent") {
       if (statusDifference) return statusDifference;
       return collator.compare(textValue(a?.name), textValue(b?.name));
     }
-    const aTime = typeof a?.addedAt === "string" ? Date.parse(a.addedAt) || 0 : 0;
-    const bTime = typeof b?.addedAt === "string" ? Date.parse(b.addedAt) || 0 : 0;
+    const aTime = typeof a?.addedAt === "string" && a.addedAt.length <= 64 ? Date.parse(a.addedAt) || 0 : 0;
+    const bTime = typeof b?.addedAt === "string" && b.addedAt.length <= 64 ? Date.parse(b.addedAt) || 0 : 0;
     return bTime - aTime || collator.compare(textValue(a?.name), textValue(b?.name));
   });
 }
