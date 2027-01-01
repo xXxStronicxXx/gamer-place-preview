@@ -3,7 +3,7 @@ import { validateGame, validateGameCover } from "./core/validation.js";
 import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "./core/backup.js";
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, normalizeStoredGames } from "./core/library.js";
 import { buildProfile, normalizeStoredProfile } from "./core/profile.js";
-import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp } from "./core/history.js";
+import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp, normalizeStoredHistory } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.99.13",
+  version: "0.99.14",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -321,7 +321,7 @@ const historyKey = "gamer-place-demo-history";
 
 function readHistory() {
   const events = readJson(historyKey, []);
-  return Array.isArray(events) ? events : [];
+  return normalizeStoredHistory(events);
 }
 
 function recordHistory(input) {
