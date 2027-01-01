@@ -59,3 +59,18 @@ test("statistics bound game, history, objective and achievement scans", () => {
   assert.equal(stats.playSessions, 10000);
   assert.equal(stats.sessionMinutes, 10000);
 });
+
+
+test("statistics ignore oversized session timestamps and text fields", () => {
+  const games = [{ id: "game-1", name: "Halo" }];
+  const history = [
+    { type: "play-session", gameId: "game-1", durationMinutes: 45, occurredAt: "2".repeat(100000), title: "Long date" },
+    { type: "play-session", gameId: "game-1", durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z", title: "T".repeat(161) },
+    { type: "play-session", gameId: "game-1", durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z", title: "Valid", details: "D".repeat(1001) },
+    { type: "play-session", gameId: "game-1", durationMinutes: 30, occurredAt: "2026-12-30T11:00:00.000Z", title: "Valid" }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.equal(stats.playSessions, 1);
+  assert.equal(stats.sessionMinutes, 30);
+  assert.equal(stats.topPlayedGames[0].minutes, 30);
+});
