@@ -4,7 +4,7 @@ import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FI
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, normalizeStoredGames } from "./core/library.js";
 import { buildProfile, normalizeStoredProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp, normalizeStoredHistory } from "./core/history.js";
-import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
+import { getRankProgress, awardRankXp, prestigeRank, normalizeStoredRankState } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
@@ -14,7 +14,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.99.14",
+  version: "0.99.15",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -223,7 +223,7 @@ const rankKey = "gamer-place-rank-state";
 
 function readRankState() {
   const saved = readJson(rankKey, {});
-  return saved && typeof saved === "object" ? saved : {};
+  return normalizeStoredRankState(saved);
 }
 
 function renderRank() {
