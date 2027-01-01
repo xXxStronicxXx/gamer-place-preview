@@ -11,7 +11,7 @@ const ALLOWED_TYPES = new Set([
 const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 const textValue = value => typeof value === "string" ? value : "";
 const isValidCalendarDate = value => {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})(?:T|$)/.exec(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(value);
   if (!match) return true;
   const year = Number(match[1]);
   const month = Number(match[2]);
