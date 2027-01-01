@@ -29,6 +29,13 @@ Stand: 2027-01-01
 - App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.25 aktualisiert.
 - Alle geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 
+## Zuletzt umgesetzt: v0.99.25 – Begrenzte Assistant-Anfragen
+
+- Gaming-Assistant-Prompts werden vor Trimmen auf maximal 2.000 Rohzeichen begrenzt; akzeptierte Eingaben werden auf 500 Zeichen gekürzt.
+- Regressionstests prüfen frühe Ablehnung übergroßer Prompts ohne Session-Aufruf sowie die exakte Begrenzung gültiger Anfragen.
+- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.25 aktualisiert.
+- Alle geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
+
 ## Zuletzt umgesetzt: v0.99.24 – Assistant-Kontext
 
 - Der Gaming Assistant wählt jetzt selbst die fünf neuesten gültigen History-Einträge aus den ersten 500 geprüften Einträgen aus.
