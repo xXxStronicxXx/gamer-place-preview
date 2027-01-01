@@ -1313,7 +1313,7 @@ test("library search rejects oversized raw queries before scanning saved games",
   let scanned = false;
   const games = new Proxy([{ name: "Halo", platform: "xbox" }], {
     get(target, property, receiver) {
-      if (property === "filter") scanned = true;
+      if (property === "slice" || property === "filter") scanned = true;
       return Reflect.get(target, property, receiver);
     }
   });
