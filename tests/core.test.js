@@ -1596,3 +1596,25 @@ test("gaming statistics preserve the longest historical play streak", () => {
   assert.equal(stats.currentStreakDays, 2);
   assert.equal(stats.longestStreakDays, 4);
 });
+
+
+test("gaming history rejects impossible ISO calendar dates without shifting them", () => {
+  for (const occurredAt of [
+    "2026-02-29T12:00:00.000Z",
+    "2026-02-31T12:00:00.000Z",
+    "2026-04-31T12:00:00.000Z",
+    "2026-13-01T12:00:00.000Z"
+  ]) {
+    assert.equal(createHistoryEvent({ title: "Bad date", type: "note", occurredAt }).valid, false, occurredAt);
+    assert.equal(filterHistoryEvents([{
+      id: "bad-date", title: "Bad date", type: "note", source: "manual", occurredAt
+    }]).length, 0, occurredAt);
+    assert.equal(updateHistoryEventTimestamp([{
+      id: "event-1", title: "Existing", type: "note", source: "manual",
+      occurredAt: "2026-01-01T12:00:00.000Z"
+    }], "event-1", occurredAt).updated, false, occurredAt);
+  }
+  assert.equal(createHistoryEvent({
+    title: "Leap day", type: "note", occurredAt: "2028-02-29T12:00:00.000Z"
+  }).valid, true);
+});
