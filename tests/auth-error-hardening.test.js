@@ -53,3 +53,16 @@ test("gaming assistant trims and bounds accepted prompts before sending", async 
   assert.equal(sent.body.message.length, 500);
   assert.equal(sent.body.message, "a".repeat(500));
 });
+
+
+test("gaming assistant rejects oversized responses and bounds accepted answer text", async () => {
+  const clientFor = answer => ({
+    auth: { async getSession() { return { data: { session: { access_token: "token" } } }; } },
+    functions: { async invoke() { return { data: { answer }, error: null }; } }
+  });
+  const oversized = await askGamingAssistant({ message: "Hallo" }, clientFor("x".repeat(12001)));
+  assert.deepEqual(oversized, { error: "ai_unavailable" });
+  const bounded = await askGamingAssistant({ message: "Hallo" }, clientFor("  " + "a".repeat(5000) + "  "));
+  assert.equal(bounded.answer.length, 4000);
+  assert.equal(bounded.answer, "a".repeat(4000));
+});
