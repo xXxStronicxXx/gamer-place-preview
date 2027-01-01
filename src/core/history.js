@@ -91,7 +91,7 @@ export function filterHistoryEvents(events, filters = {}) {
   return events.slice(0, MAX_HISTORY_EVENTS).filter(event =>
     event && typeof event === "object" &&
     typeof event.title === "string" && event.title.length <= 160 && event.title.trim().length > 0 &&
-    (event.details === undefined || (typeof event.details === "string" && event.details.length <= 1000)) &&
+    (event.details === undefined || typeof event.details !== "string" || event.details.length <= 1000) &&
     (event.gameId === undefined || event.gameId === null || (typeof event.gameId === "string" && event.gameId.length <= 120 && event.gameId.trim() === event.gameId)) &&
     (event.id === undefined || (typeof event.id === "string" && event.id.length > 0 && event.id.length <= 180)) &&
     ALLOWED_TYPES.has(event.type) && ALLOWED_SOURCES.has(event.source) &&
