@@ -19,7 +19,7 @@ export const MAX_HISTORY_EVENTS = 10000;
 
 export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return { valid: false, reason: "input" };
-  const title = typeof input.title === "string" ? input.title.trim() : "";
+  const rawTitle = typeof input.title === "string" ? input.title : "";
   const eventId = typeof id === "string" ? id : "";
   const type = typeof input.type === "string" ? input.type : "";
   const source = input.source === undefined ? "manual" : input.source;
@@ -28,16 +28,18 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
   const dedupeKey = input.dedupeKey === undefined || input.dedupeKey === null ? null : input.dedupeKey;
   const hasDuration = input.durationMinutes !== undefined;
 
-  if (!eventId.trim() || eventId.trim() !== eventId || eventId.length > 180) return { valid: false, reason: "id" };
-  if (!title || title.length > 160) return { valid: false, reason: "title" };
+  if (!eventId || eventId.length > 180 || !eventId.trim() || eventId.trim() !== eventId) return { valid: false, reason: "id" };
+  if (rawTitle.length > 160) return { valid: false, reason: "title" };
+  const title = rawTitle.trim();
+  if (!title) return { valid: false, reason: "title" };
   if (!ALLOWED_TYPES.has(type)) return { valid: false, reason: "type" };
   if (typeof source !== "string" || !ALLOWED_SOURCES.has(source)) return { valid: false, reason: "source" };
-  if (typeof occurredAt !== "string" || !Number.isFinite(Date.parse(occurredAt))) return { valid: false, reason: "date" };
-  if (gameId !== null && (typeof gameId !== "string" || !gameId.trim() || gameId.trim() !== gameId || gameId.length > 120)) return { valid: false, reason: "game-id" };
-  if (dedupeKey !== null && (typeof dedupeKey !== "string" || dedupeKey.trim() !== dedupeKey || !dedupeKey.trim() || dedupeKey.length > 180)) return { valid: false, reason: "dedupe-key" };
+  if (typeof occurredAt !== "string" || occurredAt.length > 64 || !Number.isFinite(Date.parse(occurredAt))) return { valid: false, reason: "date" };
+  if (gameId !== null && (typeof gameId !== "string" || gameId.length > 120 || !gameId.trim() || gameId.trim() !== gameId)) return { valid: false, reason: "game-id" };
+  if (dedupeKey !== null && (typeof dedupeKey !== "string" || dedupeKey.length > 180 || dedupeKey.trim() !== dedupeKey || !dedupeKey.trim())) return { valid: false, reason: "dedupe-key" };
   if (hasDuration && (!Number.isSafeInteger(input.durationMinutes) || input.durationMinutes < 1 || input.durationMinutes > 1440)) return { valid: false, reason: "duration" };
   if ((type === "play-session") !== hasDuration) return { valid: false, reason: "duration" };
-  if (input.details !== undefined && typeof input.details !== "string") return { valid: false, reason: "details" };
+  if (input.details !== undefined && (typeof input.details !== "string" || input.details.length > 1000)) return { valid: false, reason: "details" };
 
   return {
     valid: true,
@@ -45,7 +47,7 @@ export function createHistoryEvent(input, id = `history-${Date.now()}`) {
       id: eventId, title, type, source, occurredAt: new Date(occurredAt).toISOString(),
       gameId, dedupeKey: typeof dedupeKey === "string" && dedupeKey.trim() ? dedupeKey.trim() : null,
       ...(hasDuration ? { durationMinutes: input.durationMinutes } : {}),
-      details: (input.details || "").trim().slice(0, 1000)
+      details: (input.details || "").trim()
     }
   };
 }
