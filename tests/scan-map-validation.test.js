@@ -59,13 +59,12 @@ test("scan-map storage reads use the bounded storage adapter", () => {
     });
     assert.equal(readScanMapPins()["image:1"][0].label, "Camp");
     stored = "x".repeat(5 * 1024 * 1024 + 1);
-    assert.deepEqual(readScanMapPins(), {});
+    assert.deepEqual({ ...readScanMapPins() }, {});
   } finally {
     if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
     else delete globalThis.localStorage;
   }
 });
-
 
 test("scan-map group normalization bounds fingerprints, pin totals, and case collisions", () => {
   const valid = { x: 0.5, y: 0.5, label: "Camp" };
