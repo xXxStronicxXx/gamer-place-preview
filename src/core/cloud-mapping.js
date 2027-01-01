@@ -7,6 +7,8 @@
  * preview must not be used to upload or overwrite cloud data.
  */
 
+import { isValidHistoryTimestamp } from "./history.js";
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const HISTORY_TYPES = new Set([
   "game-added", "game-status", "objective-completed", "achievement-unlocked",
@@ -20,6 +22,12 @@ function safeDate(value, fallback = null) {
     (typeof value === "number" && !Number.isFinite(value))) return fallback;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
+}
+
+function safeHistoryDate(value, fallback = null) {
+  if (typeof value === "number") return safeDate(value, fallback);
+  if (!isValidHistoryTimestamp(value)) return fallback;
+  return safeDate(value, fallback);
 }
 
 const textValue = value => typeof value === "string" ? value : "";
@@ -151,7 +159,7 @@ export function buildCloudSyncPreview(input = {}) {
     if (localGameId && !UUID_RE.test(cloudGameId)) {
       warnings.push(`Ein Verlaufseintrag zu „${localGameId}“ bleibt ohne Spielverknüpfung.`);
     }
-    const occurredAt = safeDate(event?.occurredAt);
+    const occurredAt = safeHistoryDate(event?.occurredAt);
     const title = boundedTrimmedText(event?.title, 160);
     if (!occurredAt || !title) {
       warnings.push("Ein ungültiger Verlaufseintrag wurde ausgelassen.");
