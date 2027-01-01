@@ -7,12 +7,13 @@ export const MAX_OBJECTIVES_PER_GAME = 500;
 export const MAX_ACHIEVEMENTS_PER_GAME = 1000;
 
 const textValue = value => typeof value === "string" ? value : "";
+const boundedText = (value, limit) => typeof value === "string" && value.length <= limit ? value : "";
 export function isDuplicateGame(games, candidate) {
-  const name = textValue(candidate?.name).trim().toLocaleLowerCase();
+  const name = boundedText(candidate?.name, 100).trim().toLocaleLowerCase();
   const platform = textValue(candidate?.platform);
   if (!name || !platform) return false;
   return Array.isArray(games) && games.slice(0, MAX_GAMES).some(game =>
-    textValue(game?.name).trim().toLocaleLowerCase() === name &&
+    boundedText(game?.name, 100).trim().toLocaleLowerCase() === name &&
     textValue(game?.platform) === platform
   );
 }
@@ -51,9 +52,9 @@ export function searchGames(games, query = "") {
   if (!normalized) return [...boundedGames];
   return boundedGames.filter(game => {
     const searchableValues = [
-      game?.name, game?.platform, game?.progress, game?.notes,
-      ...(Array.isArray(game?.objectives) ? game.objectives.slice(0, MAX_OBJECTIVES_PER_GAME).map(objective => objective?.text) : []),
-      ...(Array.isArray(game?.achievements) ? game.achievements.slice(0, MAX_ACHIEVEMENTS_PER_GAME).map(achievement => achievement?.name) : [])
+      boundedText(game?.name, 100), boundedText(game?.platform, 40), boundedText(game?.progress, 40), boundedText(game?.notes, 2000),
+      ...(Array.isArray(game?.objectives) ? game.objectives.slice(0, MAX_OBJECTIVES_PER_GAME).map(objective => boundedText(objective?.text, 120)) : []),
+      ...(Array.isArray(game?.achievements) ? game.achievements.slice(0, MAX_ACHIEVEMENTS_PER_GAME).map(achievement => boundedText(achievement?.name, 120)) : [])
     ];
     return searchableValues.some(value => textValue(value).toLocaleLowerCase().includes(normalized));
   });
@@ -155,12 +156,12 @@ export function sortGames(games, sortBy = "recent") {
   const statusOrder = { "In Arbeit": 0, "Nicht begonnen": 1, "Abgeschlossen": 2 };
   const collator = new Intl.Collator("de", { sensitivity: "base", numeric: true });
   return [...boundedGames].sort((a, b) => {
-    if (sortBy === "name") return collator.compare(textValue(a?.name), textValue(b?.name));
+    if (sortBy === "name") return collator.compare(boundedText(a?.name, 100), boundedText(b?.name, 100));
     if (sortBy === "status") {
       const statusDifference = (statusOrder[a?.progress || "Nicht begonnen"] ?? 3) -
         (statusOrder[b?.progress || "Nicht begonnen"] ?? 3);
       if (statusDifference) return statusDifference;
-      return collator.compare(textValue(a?.name), textValue(b?.name));
+      return collator.compare(boundedText(a?.name, 100), boundedText(b?.name, 100));
     }
     const aTime = typeof a?.addedAt === "string" && a.addedAt.length <= 64 ? Date.parse(a.addedAt) || 0 : 0;
     const bTime = typeof b?.addedAt === "string" && b.addedAt.length <= 64 ? Date.parse(b.addedAt) || 0 : 0;
