@@ -21,8 +21,9 @@ const isValidCalendarDate = value => {
   const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   return day <= daysInMonth[month - 1];
 };
-const validTimestamp = value => typeof value === "string" && value.length <= 64 &&
+export const isValidHistoryTimestamp = value => typeof value === "string" && value.length <= 64 &&
   isValidCalendarDate(value) && Number.isFinite(Date.parse(value));
+const validTimestamp = isValidHistoryTimestamp;
 const safeTimestamp = value => validTimestamp(value) ? Date.parse(value) : -Infinity;
 export const MAX_HISTORY_EVENTS = 10000;
 
