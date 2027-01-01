@@ -202,3 +202,38 @@ test("backup rejects oversized raw game and objective labels", () => {
   });
   assert.equal(result.valid, false);
 });
+
+test("backup validation accepts the current feedback format exported by the app", () => {
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-demo-feedback": [{
+      id: "feedback-2027-01",
+      type: "bug",
+      title: "Darstellung fehlerhaft",
+      description: "Die Kartenansicht lädt nicht.",
+      appVersion: "0.99.16",
+      device: "iPhone",
+      createdAt: "2027-01-01T10:00:00.000Z",
+      status: "Lokal gespeichert"
+    }] }
+  });
+  assert.equal(result.valid, true);
+});
+
+test("backup validation rejects malformed current-format feedback records", () => {
+  const valid = {
+    id: "feedback-1", type: "idea", title: "Idee",
+    description: "Eine Beschreibung", createdAt: "2027-01-01T10:00:00.000Z"
+  };
+  for (const item of [
+    { ...valid, title: " ".repeat(1) },
+    { ...valid, description: "D".repeat(2001) },
+    { ...valid, id: "feedback-1 " },
+    { ...valid, device: "D".repeat(301) }
+  ]) {
+    assert.equal(validateBackup({
+      ...base,
+      data: { "gamer-place-demo-feedback": [item] }
+    }).valid, false);
+  }
+});
