@@ -33,8 +33,8 @@ export function normalizeScanMapPinGroups(groups) {
     inspectedGroups += 1;
     if (inspectedGroups > 2000) break;
     const pins = groups[fingerprint];
-    if (!fingerprint.trim() || fingerprint.trim() !== fingerprint ||
-      fingerprint.length > 500 || seen.has(fingerprint.toLowerCase()) || !Array.isArray(pins)) continue;
+    if (fingerprint.length > 500 || !fingerprint.trim() || fingerprint.trim() !== fingerprint ||
+      seen.has(fingerprint.toLowerCase()) || !Array.isArray(pins)) continue;
     const remainingPinBudget = 10000 - totalPins;
     if (remainingPinBudget <= 0) break;
     const inspectedPins = Math.min(pins.length, remainingPinBudget);
