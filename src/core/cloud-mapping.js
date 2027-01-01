@@ -15,12 +15,15 @@ const HISTORY_TYPES = new Set([
 const HISTORY_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 
 function safeDate(value, fallback = null) {
-  if ((typeof value !== "string" && typeof value !== "number") || value === "") return fallback;
+  if ((typeof value !== "string" && typeof value !== "number") || value === "" ||
+    (typeof value === "string" && value.length > 64) ||
+    (typeof value === "number" && !Number.isFinite(value))) return fallback;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date.toISOString() : fallback;
 }
 
 const textValue = value => typeof value === "string" ? value : "";
+const boundedTrimmedText = (value, maxLength) => textValue(value).slice(0, maxLength + 1).trim();
 const MAX_GAMES = 2000;
 const MAX_HISTORY_EVENTS = 10000;
 const MAX_OBJECTIVES_PER_GAME = 500;
@@ -79,8 +82,8 @@ export function buildCloudSyncPreview(input = {}) {
       errors.push(`Für das lokale Spiel „${textValue(game?.name) || "Unbenannt"}“ fehlt eine stabile Cloud-UUID.`);
       continue;
     }
-    const gameName = textValue(game?.name).trim();
-    const platform = textValue(game?.platform).trim();
+    const gameName = boundedTrimmedText(game?.name, 120);
+    const platform = boundedTrimmedText(game?.platform, 40);
     if (!gameName || gameName.length > 120 || !platform || platform.length > 40) {
       errors.push(`Das Spiel „${gameName || "Unbenannt"}“ hat keinen gültigen Namen oder keine gültige Plattform.`);
       continue;
@@ -149,7 +152,7 @@ export function buildCloudSyncPreview(input = {}) {
       warnings.push(`Ein Verlaufseintrag zu „${localGameId}“ bleibt ohne Spielverknüpfung.`);
     }
     const occurredAt = safeDate(event?.occurredAt);
-    const title = textValue(event?.title).trim();
+    const title = boundedTrimmedText(event?.title, 160);
     if (!occurredAt || !title) {
       warnings.push("Ein ungültiger Verlaufseintrag wurde ausgelassen.");
       continue;
@@ -177,7 +180,7 @@ export function buildCloudSyncPreview(input = {}) {
   const profileUpdatedAt = safeDate(profile.updatedAt);
   const profileRow = {
     user_id: userId,
-    display_name: textValue(profile.name || "Player").trim().slice(0, 40) || "Player",
+    display_name: boundedTrimmedText(profile.name || "Player", 40).slice(0, 40) || "Player",
     bio: textValue(profile.bio).slice(0, 300),
     profile_data: {
       avatarStyle: textValue(profile.avatarStyle) || "initials",
