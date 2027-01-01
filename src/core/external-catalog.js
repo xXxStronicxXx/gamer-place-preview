@@ -101,6 +101,13 @@ export function storeExternalCatalogCache(cache, key, games, maxEntries = 50) {
     if (oldest === undefined) break;
     cache.delete(oldest);
   }
-  cache.set(key, normalizeExternalGameResults(games, 10));
+  const records = games.slice(0, 50).map(game => ({
+    id: game?.externalId ?? game?.id,
+    name: game?.name,
+    summary: game?.summary,
+    first_release_date: game?.firstReleaseDate ?? game?.first_release_date,
+    platforms: game?.platforms
+  }));
+  cache.set(key, normalizeExternalGameResults(records, 10));
   return true;
 }
