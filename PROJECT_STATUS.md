@@ -10,7 +10,7 @@ Stand: 2027-01-01
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.24
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.25
 - Letzter bearbeiteter Commit: `954e09680402fda4564935d18671f60b4ea69fe2`
 
 ## Letzter bestätigter Qualitätsstand
@@ -21,6 +21,13 @@ Stand: 2027-01-01
 - Der Lauf Nr. 1037 (Run-ID `53089060511`) für v0.99.23 wurde ausgeführt: 378 Tests, davon 374 bestanden und 4 fehlgeschlagen. Die vier Fehler waren ausschließlich veraltete, fest auf v0.99.21 codierte Versionsassertionen in vier Game-Hub-/Bibliotheks-Testdateien; die übrigen 374 Tests einschließlich der neuen Kalender-Regressionstests bestanden.
 - Die vier Versionsassertionen wurden anschließend so umgebaut, dass sie die App-Version dynamisch auslesen und den Service-Worker-Cache dagegen prüfen. Alle vier Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
+
+## Zuletzt umgesetzt: v0.99.25 – Begrenzte Assistant-Anfragen
+
+- Gaming-Assistant-Prompts werden vor Trimmen auf maximal 2.000 Rohzeichen begrenzt; akzeptierte Eingaben werden auf 500 Zeichen gekürzt.
+- Regressionstests prüfen frühe Ablehnung übergroßer Prompts ohne Session-Aufruf sowie die exakte Begrenzung gültiger Anfragen.
+- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.25 aktualisiert.
+- Alle geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 
 ## Zuletzt umgesetzt: v0.99.24 – Assistant-Kontext
 
