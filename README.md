@@ -1,3 +1,9 @@
+## Gamer Place v0.99.13 – Validierung gespeicherter Spiele
+
+- Die lokale Spielebibliothek wird jetzt vor dem Rendern normalisiert: ungültige Datensätze, doppelte IDs und überlange Felder werden sicher ausgefiltert.
+- Status, Notizen sowie Ziele und Erfolge erhalten begrenzte, kompatible Standardwerte; gültige zusätzliche Spieldaten bleiben erhalten.
+- Die Normalisierung verändert oder löscht den gespeicherten Roh-Backup-Inhalt nicht und ist mit Regressionstests abgesichert.
+
 ## Gamer Place v0.99.12 – Katalog-, Bibliotheks- und Profilstabilität
 
 - Die Online-Spielesuche verwendet jetzt einen begrenzten LRU-Zwischenspeicher mit maximal 50 Suchanfragen pro Sitzung.
