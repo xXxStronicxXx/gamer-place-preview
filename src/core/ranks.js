@@ -10,10 +10,11 @@ export function createRankState(input = {}) {
   const awardedKeys = [];
   const seen = new Set();
   if (Array.isArray(input.awardedKeys)) {
-    for (const candidate of input.awardedKeys) {
-      if (typeof candidate !== "string") continue;
+    // Only the most recent bounded window can survive the 2,000-key cap.
+    for (const candidate of input.awardedKeys.slice(-10000)) {
+      if (typeof candidate !== "string" || candidate.length > 180) continue;
       const key = candidate.trim();
-      if (!key || key.length > 180 || seen.has(key)) continue;
+      if (!key || seen.has(key)) continue;
       seen.add(key);
       awardedKeys.push(key);
     }
@@ -35,7 +36,7 @@ export function getRankProgress(input = {}) {
 
 export function awardRankXp(input, amount, key) {
   const state = createRankState(input);
-  const normalizedKey = typeof key === "string" ? key.trim() : "";
+  const normalizedKey = typeof key === "string" && key.length <= 180 ? key.trim() : "";
   if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 10000 || !normalizedKey || normalizedKey.length > 180) return { awarded: false, reason: "invalid", state };
   if (state.awardedKeys.includes(normalizedKey)) return { awarded: false, reason: "duplicate", state };
   if (!Number.isSafeInteger(state.xp + amount) || !Number.isSafeInteger(state.totalXp + amount)) return { awarded: false, reason: "limit", state };
