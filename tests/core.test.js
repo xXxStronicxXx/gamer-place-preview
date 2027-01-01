@@ -1517,3 +1517,31 @@ test("history filters accept valid optional details and valid non-session events
   ];
   assert.deepEqual(filterHistoryEvents(events).map(event => event.id), ["note-1", "session-1"]);
 });
+
+
+test("gaming statistics calculate the active play-session streak through today or yesterday", () => {
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const twoDaysAgo = new Date(today);
+  twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+  const stats = buildGamingStats([], [
+    { type: "play-session", durationMinutes: 45, occurredAt: today.toISOString() },
+    { type: "play-session", durationMinutes: 30, occurredAt: yesterday.toISOString() },
+    { type: "play-session", durationMinutes: 20, occurredAt: twoDaysAgo.toISOString() }
+  ]);
+  assert.equal(stats.currentStreakDays, 3);
+});
+
+test("gaming statistics reset the active streak after a day without a session", () => {
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const threeDaysAgo = new Date(today);
+  threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+  const stats = buildGamingStats([], [
+    { type: "play-session", durationMinutes: 45, occurredAt: today.toISOString() },
+    { type: "play-session", durationMinutes: 30, occurredAt: threeDaysAgo.toISOString() }
+  ]);
+  assert.equal(stats.currentStreakDays, 1);
+});
