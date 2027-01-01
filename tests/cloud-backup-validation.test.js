@@ -163,3 +163,42 @@ test("backup validation rejects scan-map fingerprints that differ only by letter
   });
   assert.equal(result.valid, false);
 });
+
+
+test("backup feedback rejects oversized timestamps before date parsing", () => {
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-demo-feedback": [{
+      message: "A valid note",
+      createdAt: "2".repeat(100000)
+    }] }
+  });
+  assert.equal(result.valid, false);
+});
+
+test("backup rank state rejects oversized awarded keys before trimming", () => {
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-rank-state": {
+      xp: 0,
+      totalXp: 0,
+      prestige: 0,
+      awardedKeys: ["k".repeat(100000)]
+    } }
+  });
+  assert.equal(result.valid, false);
+});
+
+test("backup rejects oversized raw game and objective labels", () => {
+  const game = {
+    id: "game-1",
+    name: "Halo",
+    platform: "xbox",
+    objectives: [{ id: "objective-1", text: "O".repeat(100000) }]
+  };
+  const result = validateBackup({
+    ...base,
+    data: { "gamer-place-demo-games": [game] }
+  });
+  assert.equal(result.valid, false);
+});
