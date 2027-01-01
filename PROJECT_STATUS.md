@@ -61,6 +61,7 @@ Stand: 2027-01-01
 - Die bestehende Cloud-Vorschau und stabile Cloud-Spiel-ID-Zuordnung arbeiten lokal; die Vorschau lädt keine Daten hoch.
 - Als späterer Ausbau vorgemerkt: sichere Supabase-Datenbank mit benutzerspezifischen Spielständen und Row Level Security (RLS).
 - Vor jeder Änderung am gehosteten Supabase-Projekt erst den konkreten Plan erklären und ausdrückliche Zustimmung des Projektinhabers abwarten.
+- Hinweis: Ein älterer Abschnitt im README behauptet, Datenbank und RLS seien bereits eingerichtet. Das widerspricht dem später festgehaltenen Plan; den tatsächlichen Supabase-Stand vor jeder Änderung erst read-only verifizieren.
 - Keine Tabellen, Policies, Migrationen oder produktiven Daten ohne diese Freigabe verändern.
 
 ### Gaming Assistant
