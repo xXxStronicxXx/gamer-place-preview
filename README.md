@@ -1,3 +1,10 @@
+## Gamer Place v0.99.17 – Doppelte Spielsessions zuverlässig herausfiltern
+
+- Wiederholte Spielsession-IDs werden in den Gaming-Statistiken nur einmal gezählt.
+- Sitzungsdauer, meistgespielte Spiele und die 7-Tage-Aktivität bleiben dadurch konsistent.
+- Die Game-Hub-Sitzungsliste entfernt doppelte IDs nach Sortierung und behält jeweils den neuesten gültigen Eintrag.
+- Regressionstests decken doppelte IDs in Gesamtstatistik, Rangliste, Wochenübersicht und Game-Hub-Liste ab.
+
 ## Gamer Place v0.99.16 – Lokale Einstellungen und Feedback absichern
 
 - Gespeicherte Einstellungen werden auf bekannte Themes und echte Boolean-Werte begrenzt; beschädigte Werte fallen auf sichere Standardwerte zurück.
