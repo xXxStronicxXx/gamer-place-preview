@@ -22,6 +22,15 @@ Stand: 2027-01-01
 - Die vier Versionsassertionen wurden anschließend so umgebaut, dass sie die App-Version dynamisch auslesen und den Service-Worker-Cache dagegen prüfen. Alle vier Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
 
+## Zuletzt umgesetzt: v0.99.24 – Assistant-Kontext
+
+- Der Gaming Assistant wählt jetzt selbst die fünf neuesten gültigen History-Einträge aus den ersten 500 geprüften Einträgen aus.
+- Unmögliche Kalenderdaten werden vor Übergabe an den Assistant verworfen.
+- Gemeinsame strenge Zeitstempelprüfung aus `src/core/history.js` wird wiederverwendet.
+- Regressionstest ergänzt: neueste fünf Aktivitäten werden unabhängig von der Eingabereihenfolge gewählt; 31. Februar wird ausgeschlossen.
+- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.24 aktualisiert.
+- Die geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
+
 ## Zuletzt umgesetzt: v0.99.23 + CI-Korrektur
 
 - Vier ältere Game-Hub-/Bibliotheks-Tests hatten noch die Versionsnummer v0.99.21 fest einprogrammiert. Diese Tests wurden auf dynamischen Abgleich zwischen App-Version und Service-Worker-Cache umgestellt, damit zukünftige Versionssprünge nicht erneut vier veraltete Testfehler auslösen.
