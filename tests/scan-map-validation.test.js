@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidScanMapPin, normalizeScanMapPins, removeScanMapPin } from "../src/core/scan-map-data.js";
+import { isValidScanMapPin, normalizeScanMapPinGroups, normalizeScanMapPins, removeScanMapPin } from "../src/core/scan-map-data.js";
 import { readScanMapPins } from "../src/core/scan-map.js";
 
 test("scan-map pin validation accepts bounded coordinates and optional metadata", () => {
@@ -64,4 +64,23 @@ test("scan-map storage reads use the bounded storage adapter", () => {
     if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
     else delete globalThis.localStorage;
   }
+});
+
+
+test("scan-map group normalization bounds fingerprints, pin totals, and case collisions", () => {
+  const valid = { x: 0.5, y: 0.5, label: "Camp" };
+  const groups = {
+    "image:one": [valid],
+    "IMAGE:ONE": [{ ...valid, label: "Duplicate key" }],
+    " image:two": [valid],
+    "image:three": [null, valid]
+  };
+  assert.deepEqual(normalizeScanMapPinGroups(groups), {
+    "image:one": [valid],
+    "image:three": [valid]
+  });
+  const oversized = Object.fromEntries(Array.from({ length: 2001 }, (_, index) => ["image:" + index, [valid]]));
+  assert.equal(Object.keys(normalizeScanMapPinGroups(oversized)).length, 2000);
+  const tooManyPins = Object.fromEntries(Array.from({ length: 21 }, (_, index) => ["image:" + index, Array(500).fill(valid)]));
+  assert.equal(Object.keys(normalizeScanMapPinGroups(tooManyPins)).length, 20);
 });
