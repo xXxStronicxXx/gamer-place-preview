@@ -1307,3 +1307,38 @@ test("backup file size validation accepts positive files up to the supported lim
   assert.equal(isValidBackupText({}), false);
   assert.equal(isValidBackupText("x".repeat(MAX_BACKUP_FILE_BYTES + 1)), false);
 });
+
+
+test("library search rejects oversized raw queries before scanning saved games", () => {
+  let scanned = false;
+  const games = new Proxy([{ name: "Halo", platform: "xbox" }], {
+    get(target, property, receiver) {
+      if (property === "filter") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  assert.deepEqual(searchGames(games, "x".repeat(161)), []);
+  assert.equal(scanned, false);
+});
+
+test("library mutators stop before scanning oversized objective and achievement arrays", () => {
+  let scanned = false;
+  const objectives = new Proxy(Array.from({ length: MAX_OBJECTIVES_PER_GAME + 1 }, () => ({ text: "existing" })), {
+    get(target, property, receiver) {
+      if (property === "some" || property === "map") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  const achievements = new Proxy(Array.from({ length: MAX_ACHIEVEMENTS_PER_GAME + 1 }, () => ({ name: "existing" })), {
+    get(target, property, receiver) {
+      if (property === "some" || property === "map" || property === "filter") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  assert.equal(addObjective(objectives, "New goal").reason, "limit");
+  assert.equal(addAchievement(achievements, "New achievement").reason, "limit");
+  assert.equal(toggleObjective(objectives, "id", true), objectives);
+  assert.equal(toggleAchievement(achievements, "id", true), achievements);
+  assert.equal(removeAchievementById(achievements, "id"), achievements);
+  assert.equal(scanned, false);
+});
