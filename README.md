@@ -1,3 +1,10 @@
+## Gamer Place v0.99.14 – Gaming-History vor Anzeige validieren
+
+- Gespeicherte History-Ereignisse werden vor der Anzeige geprüft; ungültige Datensätze, doppelte IDs und doppelte Dedupe-Schlüssel werden ausgelassen.
+- Ereignistyp, Quelle, Zeitstempel, Titel und optionale Details werden mit den bestehenden History-Regeln validiert.
+- Die Normalisierung erfolgt nur im Speicher; der ursprüngliche Backup-Inhalt wird nicht überschrieben.
+- Neue Regressionstests decken beschädigte und übergroße History-Daten ab.
+
 ## Gamer Place v0.99.13 – Validierung gespeicherter Spiele
 
 - Die lokale Spielebibliothek wird jetzt vor dem Rendern normalisiert: ungültige Datensätze, doppelte IDs und überlange Felder werden sicher ausgefiltert.
