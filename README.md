@@ -1,3 +1,9 @@
+## Gamer Place v0.99.25 – Begrenzte Assistant-Anfragen
+
+- Rohtexte für Gaming-Assistant-Anfragen werden vor Trim- und Übergabe auf maximal 2.000 Zeichen begrenzt.
+- Akzeptierte Prompts werden weiterhin auf 500 Zeichen begrenzt.
+- Regressionstests prüfen, dass übergroße Anfragen vor dem Session-Aufruf abgewiesen werden und gültige Prompts korrekt begrenzt beim Endpoint ankommen.
+
 ## Gamer Place v0.99.24 – Verlässlicher Kontext für den Gaming Assistant
 
 - Der Assistant-Kontext sortiert die letzten Aktivitäten selbst nach Zeitstempel und übermittelt höchstens die fünf neuesten gültigen Einträge.
