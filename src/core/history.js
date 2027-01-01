@@ -101,9 +101,10 @@ export function filterHistoryEvents(events, filters = {}) {
 
 /** Update one event timestamp and keep the history newest-first. */
 export function updateHistoryEventTimestamp(events, eventId, occurredAt) {
-  if (!Array.isArray(events) || typeof eventId !== "string" || !eventId.trim() || eventId.trim() !== eventId) {
+  if (!Array.isArray(events) || typeof eventId !== "string" || !eventId.trim() || eventId.trim() !== eventId || eventId.length > 180) {
     return { updated: false, events: Array.isArray(events) ? events : [], reason: "input" };
   }
+  if (events.length > MAX_HISTORY_EVENTS) return { updated: false, events, reason: "limit" };
   const timestamp = typeof occurredAt === "string" ? Date.parse(occurredAt) : NaN;
   if (!Number.isFinite(timestamp)) return { updated: false, events, reason: "date" };
   const index = events.findIndex(event => event?.id === eventId);
