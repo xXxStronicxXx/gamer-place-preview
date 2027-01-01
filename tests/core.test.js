@@ -1491,3 +1491,29 @@ test("per-game session history sorts newest first and removes duplicate IDs", ()
   assert.deepEqual(getGamePlaySessions(history, "g1").map(event => event.id), ["new", "same"]);
   assert.equal(getGamePlaySessions(history, "g1")[1].title, "Newer duplicate");
 });
+
+
+test("history filters reject malformed details, padded identifiers and invalid session durations", () => {
+  const valid = { id: "session-1", title: "Session", type: "play-session", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", durationMinutes: 45 };
+  const invalid = [
+    { ...valid, id: " session-2" },
+    { ...valid, details: 42 },
+    { ...valid, dedupeKey: " padded " },
+    { ...valid, durationMinutes: 0 },
+    { ...valid, durationMinutes: 1441 },
+    { ...valid, durationMinutes: "45" },
+    { ...valid, type: "note", durationMinutes: 45 }
+  ];
+  for (const event of invalid) {
+    assert.equal(filterHistoryEvents([event]).length, 0);
+  }
+  assert.equal(filterHistoryEvents([valid]).length, 1);
+});
+
+test("history filters accept valid optional details and valid non-session events", () => {
+  const events = [
+    { id: "note-1", title: "Note", type: "note", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", details: "Safe details" },
+    { id: "session-1", title: "Session", type: "play-session", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", durationMinutes: 60 }
+  ];
+  assert.deepEqual(filterHistoryEvents(events).map(event => event.id), ["note-1", "session-1"]);
+});
