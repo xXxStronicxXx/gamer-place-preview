@@ -1,3 +1,11 @@
+## Gamer Place v0.99.23 – Kalenderdaten auch in der Cloud-Vorschau absichern
+
+- Die Cloud-Vorschau verwendet für Gaming-History-Einträge jetzt dieselbe strenge ISO-Kalenderdatenprüfung wie History und Statistiken.
+- Unmögliche Datumswerte wie der 31. Februar werden ausgelassen statt auf einen anderen Tag verschoben.
+- Gültige Schaltjahrestage bleiben erlaubt; numerische Unix-Zeitstempel bleiben kompatibel.
+- Regressionstest deckt ungültige und gültige Schaltjahresdaten ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.23 aktualisiert.
+
 ## Gamer Place v0.99.22 – Strenge Kalenderdaten auch in Statistiken
 
 - Gaming-Statistiken und Spielsession-Listen verwenden jetzt dieselbe strenge Kalenderdatenprüfung wie die Gaming-History.
