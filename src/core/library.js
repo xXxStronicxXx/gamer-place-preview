@@ -48,8 +48,8 @@ export function updateGameById(games, id, changes) {
  */
 export function searchGames(games, query = "") {
   if (!Array.isArray(games)) return [];
-  const boundedGames = games.slice(0, MAX_GAMES);
   if (typeof query === "string" && query.length > 160) return [];
+  const boundedGames = games.slice(0, MAX_GAMES);
   const normalized = textValue(query).trim().toLocaleLowerCase();
   if (!normalized) return [...boundedGames];
   return boundedGames.filter(game => {
