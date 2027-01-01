@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { validateGame, validateProfile, validateGameCover } from "../src/core/validation.js";
 import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
+import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, normalizeStoredGames, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
@@ -1366,4 +1366,54 @@ test("library duplicate and sorting helpers ignore oversized and non-string meta
     { id: "bad", name: "Game", progress: hostile },
     { id: "valid", name: "Halo", progress: "Abgeschlossen" }
   ], "status").map(game => game.id), ["bad", "valid"]);
+});
+
+
+test("stored game normalization filters malformed records and keeps valid legacy data", () => {
+  const games = normalizeStoredGames([
+    null,
+    [],
+    { id: "missing-name", platform: "xbox" },
+    { id: "bad-platform", name: "Game", platform: "cloud" },
+    { id: "bad-name", name: "x".repeat(101), platform: "xbox" },
+    { id: "valid-1", name: "  Halo  ", platform: "xbox", addedAt: "2026-12-30T10:00:00Z", customField: "kept" },
+    { id: "valid-1", name: "Duplicate ID", platform: "pc" },
+    { id: "valid-2", name: "Forza", platform: "pc", progress: "unknown", notes: "x".repeat(2001) }
+  ]);
+  assert.equal(games.length, 2);
+  assert.deepEqual(games[0], {
+    id: "valid-1", name: "Halo", platform: "xbox", addedAt: "2026-12-30T10:00:00Z",
+    customField: "kept", progress: "Nicht begonnen", notes: "", objectives: [], achievements: []
+  });
+  assert.equal(games[1].progress, "Nicht begonnen");
+  assert.equal(games[1].notes, "");
+});
+
+test("stored game normalization bounds nested objective and achievement collections", () => {
+  const games = normalizeStoredGames([{
+    id: "game-1", name: "Game", platform: "pc",
+    objectives: [
+      { id: "goal-1", text: "Valid", done: 1 },
+      { id: "bad-goal", text: "x".repeat(121) },
+      null
+    ],
+    achievements: [
+      { id: "achievement-1", name: "Valid", gamerscore: 9999, unlocked: 1 },
+      { id: "bad-achievement", name: "x".repeat(121) }
+    ]
+  }]);
+  assert.equal(games[0].objectives.length, 1);
+  assert.equal(games[0].objectives[0].done, false);
+  assert.equal(games[0].achievements.length, 1);
+  assert.equal(games[0].achievements[0].gamerscore, 0);
+  assert.equal(games[0].achievements[0].unlocked, false);
+});
+
+test("stored game normalization safely rejects non-arrays and caps the library", () => {
+  assert.deepEqual(normalizeStoredGames(null), []);
+  assert.deepEqual(normalizeStoredGames({}), []);
+  const many = Array.from({ length: MAX_GAMES + 1 }, (_, index) => ({
+    id: "game-" + index, name: "Game " + index, platform: "pc"
+  }));
+  assert.equal(normalizeStoredGames(many).length, MAX_GAMES);
 });
