@@ -9,7 +9,7 @@ async function getOcrWorker(onProgress) {
   return workerPromise;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => {
   const button = document.querySelector("#sync-ocr-start");
   const image = document.querySelector("#sync-map-image");
   const output = document.querySelector("#sync-ocr-output");
