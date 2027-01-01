@@ -21,7 +21,7 @@ export function buildStableGameIdMap(games, existingMap = {}, createUuid = () =>
   for (const [localId, cloudIdValue] of Object.entries(previous)) {
     // Stored values are untrusted JSON data. Never coerce objects into strings.
     const cloudId = typeof cloudIdValue === "string" ? cloudIdValue : "";
-    if (!localId.trim() || localId.trim() !== localId || localId.length > 120 || reservedKeys.has(localId) ||
+    if (localId.length > 120 || !localId.trim() || localId.trim() !== localId || reservedKeys.has(localId) ||
       !UUID_RE.test(cloudId) || used.has(cloudId.toLowerCase())) {
       return { valid: false, errors: ["Die gespeicherte Cloud-ID-Zuordnung ist ungültig oder enthält doppelte UUIDs."] };
     }
@@ -32,7 +32,7 @@ export function buildStableGameIdMap(games, existingMap = {}, createUuid = () =>
   const seenLocalIds = new Set();
   for (const game of source) {
     const localId = typeof game?.id === "string" ? game.id : "";
-    if (!localId.trim() || localId.trim() !== localId || localId.length > 120 || reservedKeys.has(localId)) {
+    if (localId.length > 120 || !localId.trim() || localId.trim() !== localId || reservedKeys.has(localId)) {
       return { valid: false, errors: ["Ein lokales Spiel besitzt keine gültige ID."] };
     }
     if (seenLocalIds.has(localId)) {
