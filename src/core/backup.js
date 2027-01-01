@@ -11,7 +11,20 @@ export function isValidBackupFileSize(size) {
 }
 
 export function isValidBackupText(text) {
-  return typeof text === "string" && text.length > 0 && text.length <= MAX_BACKUP_FILE_BYTES;
+  if (typeof text !== "string" || text.length === 0 || text.length > MAX_BACKUP_FILE_BYTES) return false;
+  let byteLength = 0;
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index);
+    if (code <= 0x7f) byteLength += 1;
+    else if (code <= 0x7ff) byteLength += 2;
+    else if (code >= 0xd800 && code <= 0xdbff && index + 1 < text.length &&
+      text.charCodeAt(index + 1) >= 0xdc00 && text.charCodeAt(index + 1) <= 0xdfff) {
+      byteLength += 4;
+      index++;
+    } else byteLength += 3;
+    if (byteLength > MAX_BACKUP_FILE_BYTES) return false;
+  }
+  return true;
 }
 
 const BACKUP_KEYS = new Set(["gamer-place-demo-games","gamer-place-demo-profile","gamer-place-demo-history","gamer-place-demo-feedback","gamer-place-tutorial-complete","gamer-place-settings","gamer-place-smart-sync-batch","gamer-place-cloud-game-id-map","gamer-place-scan-map-pins","gamer-place-rank-state"]);
