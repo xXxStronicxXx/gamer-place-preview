@@ -139,3 +139,24 @@ test("external catalog merge bounds local suggestion scanning", () => {
   const merged = mergeExternalCatalogSuggestions(local, [], 20);
   assert.equal(merged.some(game => game.name === "Beyond local scan cap"), false);
 });
+
+
+test("external catalog bounds raw provider and local names before normalization", () => {
+  const huge = " ".repeat(1_000_000) + "Game";
+  assert.equal(normalizeExternalGame({ id: 30, name: huge }), null);
+  const local = [{ name: "G".repeat(1_000_000), platforms: ["xbox"] }];
+  assert.doesNotThrow(() => mergeExternalCatalogSuggestions(local, [
+    { id: 31, name: "G".repeat(1_000_000) },
+    { id: 32, name: "Safe Game" }
+  ], 5));
+  const merged = mergeExternalCatalogSuggestions(local, [
+    { id: 31, name: "G".repeat(1_000_000) },
+    { id: 32, name: "Safe Game" }
+  ], 5);
+  assert.equal(merged.some(game => game.name === "Safe Game"), true);
+});
+
+test("external catalog summary text is bounded before trimming", () => {
+  const result = normalizeExternalGame({ id: 33, name: "Game", summary: " ".repeat(1_000_000) });
+  assert.equal(result.summary, "");
+});
