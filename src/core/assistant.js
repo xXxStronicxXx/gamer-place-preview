@@ -1,3 +1,5 @@
+import { isValidHistoryTimestamp } from "./history.js";
+
 const textValue = (value, fallback, maxLength) => typeof value === "string" ? value.slice(0, maxLength).trim() : fallback;
 const boundedInteger = (value, fallback, min, max) => Number.isSafeInteger(value) && value >= min && value <= max ? value : fallback;
 
@@ -14,7 +16,10 @@ export function buildAssistantContext(input = {}) {
       progress: textValue(game.progress, "Nicht begonnen", 40)
     })) : [];
   const history = Array.isArray(input.history) ? input.history.slice(0, 500)
-    .filter(event => event && typeof event === "object" && !Array.isArray(event)).slice(0, 5)
+    .filter(event => event && typeof event === "object" && !Array.isArray(event) &&
+      isValidHistoryTimestamp(event.occurredAt))
+    .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+    .slice(0, 5)
     .map(event => ({
       title: textValue(event.title, "Aktivität", 100),
       occurredAt: textValue(event.occurredAt, "", 40)
