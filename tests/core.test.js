@@ -5,6 +5,7 @@ import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FI
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
 import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, normalizeStoredGames, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
+import { normalizeStoredHistory } from "../src/core/history.js";
 import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
 
@@ -1416,4 +1417,31 @@ test("stored game normalization safely rejects non-arrays and caps the library",
     id: "game-" + index, name: "Game " + index, platform: "pc"
   }));
   assert.equal(normalizeStoredGames(many).length, MAX_GAMES);
+});
+
+
+test("stored history normalization rejects malformed and duplicate events safely", () => {
+  const events = normalizeStoredHistory([
+    null,
+    [],
+    { id: "missing-type", title: "No type", occurredAt: "2026-12-30T10:00:00Z", source: "manual" },
+    { id: "bad-date", title: "Bad date", type: "note", source: "manual", occurredAt: "x".repeat(65) },
+    { id: "valid-1", title: "  Found item  ", type: "collectible-found", source: "manual", occurredAt: "2026-12-30T10:00:00Z", dedupeKey: "collectible-1" },
+    { id: "valid-1", title: "Duplicate ID", type: "note", source: "manual", occurredAt: "2026-12-30T11:00:00Z" },
+    { id: "valid-2", title: "Duplicate key", type: "note", source: "manual", occurredAt: "2026-12-30T12:00:00Z", dedupeKey: "collectible-1" },
+    { id: "valid-3", title: "Later note", type: "note", source: "manual", occurredAt: "2026-12-31T10:00:00Z" }
+  ]);
+  assert.deepEqual(events.map(event => event.id), ["valid-3", "valid-1"]);
+  assert.equal(events[1].title, "Found item");
+  assert.equal(events[1].dedupeKey, "collectible-1");
+});
+
+test("stored history normalization safely handles invalid and oversized collections", () => {
+  assert.deepEqual(normalizeStoredHistory(null), []);
+  assert.deepEqual(normalizeStoredHistory({}), []);
+  const events = Array.from({ length: 10002 }, (_, index) => ({
+    id: "event-" + index, title: "Event " + index, type: "note",
+    source: "manual", occurredAt: "2026-12-31T10:00:00Z"
+  }));
+  assert.equal(normalizeStoredHistory(events).length, 10000);
 });
