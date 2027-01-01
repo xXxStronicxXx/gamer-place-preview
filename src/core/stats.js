@@ -93,12 +93,14 @@ export function buildGamingStats(games = [], history = []) {
     return { date: localDateKey(date), label: new Intl.DateTimeFormat("de-DE", { weekday:"short" }).format(date).replace(".", ""), sessions:0, minutes:0 };
   });
   const activityByDate = new Map(weeklyPlayActivity.map(day => [day.date, day]));
+  const sessionDays = new Set();
   for (const event of uniqueEvents) {
     if (event?.type === "play-session" && (event.gameId == null || (typeof event.gameId === "string" && event.gameId.length <= 120 && event.gameId.trim() && event.gameId.trim() === event.gameId)) && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440) {
       const sessionTime = typeof event.occurredAt === "string" && event.occurredAt.length <= 64 ? Date.parse(event.occurredAt) : NaN;
       if (Number.isFinite(sessionTime)) {
         stats.playSessions++;
         stats.sessionMinutes += event.durationMinutes;
+        if (sessionTime <= now) sessionDays.add(localDateKey(new Date(sessionTime)));
       }
       if (Number.isFinite(sessionTime) && sessionTime >= weekStart && sessionTime <= now) {
         const day = activityByDate.get(localDateKey(new Date(sessionTime)));
@@ -110,10 +112,15 @@ export function buildGamingStats(games = [], history = []) {
     stats.activeDays.add(localDateKey(new Date(time)));
     stats.recentEvents++;
   }
-  // Count a current streak through today, or through yesterday if today is not over yet.
-  const streakEnd = weeklyPlayActivity[6].sessions > 0 ? 6 : weeklyPlayActivity[5].sessions > 0 ? 5 : -1;
+  // Count consecutive local calendar days without limiting the streak to the seven-day chart.
+  const streakDate = new Date(now);
+  streakDate.setHours(0, 0, 0, 0);
+  if (!sessionDays.has(localDateKey(streakDate))) streakDate.setDate(streakDate.getDate() - 1);
   let currentStreakDays = 0;
-  for (let index = streakEnd; index >= 0 && weeklyPlayActivity[index].sessions > 0; index -= 1) currentStreakDays += 1;
+  while (currentStreakDays < 10000 && sessionDays.has(localDateKey(streakDate))) {
+    currentStreakDays++;
+    streakDate.setDate(streakDate.getDate() - 1);
+  }
   const names = { xbox:"Xbox", playstation:"PlayStation", pc:"PC", nintendo:"Nintendo", other:"Andere" };
   const platforms = Object.entries(stats.platforms).map(([id,count]) => ({id,name:names[id] || "Andere",count,percent:stats.totalGames ? Math.round(count/stats.totalGames*100) : 0})).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"de"));
   return {...stats,currentStreakDays,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,topPlayedGames,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
