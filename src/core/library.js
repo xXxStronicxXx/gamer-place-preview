@@ -10,11 +10,11 @@ const textValue = value => typeof value === "string" ? value : "";
 const boundedText = (value, limit) => typeof value === "string" && value.length <= limit ? value : "";
 export function isDuplicateGame(games, candidate) {
   const name = boundedText(candidate?.name, 100).trim().toLocaleLowerCase();
-  const platform = textValue(candidate?.platform);
+  const platform = boundedText(candidate?.platform, 40);
   if (!name || !platform) return false;
   return Array.isArray(games) && games.slice(0, MAX_GAMES).some(game =>
     boundedText(game?.name, 100).trim().toLocaleLowerCase() === name &&
-    textValue(game?.platform) === platform
+    boundedText(game?.platform, 40) === platform
   );
 }
 
@@ -160,8 +160,8 @@ export function sortGames(games, sortBy = "recent") {
   return [...boundedGames].sort((a, b) => {
     if (sortBy === "name") return collator.compare(boundedText(a?.name, 100), boundedText(b?.name, 100));
     if (sortBy === "status") {
-      const statusDifference = (statusOrder[a?.progress || "Nicht begonnen"] ?? 3) -
-        (statusOrder[b?.progress || "Nicht begonnen"] ?? 3);
+      const statusDifference = (statusOrder[boundedText(a?.progress, 40) || "Nicht begonnen"] ?? 3) -
+        (statusOrder[boundedText(b?.progress, 40) || "Nicht begonnen"] ?? 3);
       if (statusDifference) return statusDifference;
       return collator.compare(boundedText(a?.name, 100), boundedText(b?.name, 100));
     }
