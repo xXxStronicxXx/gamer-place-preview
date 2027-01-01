@@ -1,3 +1,9 @@
+## Gamer Place v0.99.24 – Verlässlicher Kontext für den Gaming Assistant
+
+- Der Assistant-Kontext sortiert die letzten Aktivitäten selbst nach Zeitstempel und übermittelt höchstens die fünf neuesten gültigen Einträge.
+- Unmögliche Kalenderdaten werden nicht mehr in den Assistant-Kontext übernommen.
+- Die gemeinsame strenge History-Datumsprüfung wird wiederverwendet; gültige Einträge bleiben unverändert.
+
 ## Gamer Place v0.99.23 – Kalenderdaten auch in der Cloud-Vorschau absichern
 
 - Die Cloud-Vorschau verwendet für Gaming-History-Einträge jetzt dieselbe strenge ISO-Kalenderdatenprüfung wie History und Statistiken.
