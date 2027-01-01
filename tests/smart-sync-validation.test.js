@@ -245,3 +245,16 @@ test("Smart Sync detection text is sliced before trimming", () => {
   assert.equal(result.items[0].detected.gameName, "");
   assert.equal(result.items[0].detected.summary, "");
 });
+
+
+test("Smart Sync detection fields stay within normalized character limits", () => {
+  const batch = { id: "batch", items: [{ id: "item-1", name: "shot.png", fingerprint: "capture", type: "image/png", size: 10, status: "pending" }] };
+  const result = setScanDetection(batch, "item-1", {
+    gameName: " ".repeat(1) + "G".repeat(100),
+    summary: " ".repeat(1) + "S".repeat(300),
+    confidence: 0.5
+  });
+  assert.equal(result.items[0].detected.gameName.length, 100);
+  assert.equal(result.items[0].detected.summary.length, 300);
+  assert.equal(normalizeScanBatch({ id: "i".repeat(101), items: [] }).id, "scan-restored");
+});
