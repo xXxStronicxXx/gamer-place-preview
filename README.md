@@ -4,6 +4,7 @@
 - Feedback-Einträge werden vor Anzeige und Sortierung auf gültige IDs, Titel, Beschreibungen und Zeitstempel geprüft.
 - Doppelte IDs und übergroße Feedback-Sammlungen werden begrenzt; nur die jüngsten maximal 1.000 Einträge werden geprüft.
 - Die Normalisierung überschreibt gespeicherte Rohdaten nicht und ist mit Regressionstests abgesichert.
+- Backup-Import akzeptiert jetzt sowohl das aktuelle Feedback-Format der App als auch ältere `message`-Einträge; beide Formate werden streng auf Typen und Feldlängen geprüft.
 
 ## Gamer Place v0.99.15 – Gespeicherten Rang- und XP-Stand normalisieren
 
