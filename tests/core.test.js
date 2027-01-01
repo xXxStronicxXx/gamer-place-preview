@@ -1335,10 +1335,18 @@ test("library mutators stop before scanning oversized objective and achievement 
       return Reflect.get(target, property, receiver);
     }
   });
+  const games = new Proxy(Array.from({ length: MAX_GAMES + 1 }, () => ({ id: "existing" })), {
+    get(target, property, receiver) {
+      if (property === "map" || property === "filter") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
   assert.equal(addObjective(objectives, "New goal").reason, "limit");
   assert.equal(addAchievement(achievements, "New achievement").reason, "limit");
   assert.equal(toggleObjective(objectives, "id", true), objectives);
   assert.equal(toggleAchievement(achievements, "id", true), achievements);
   assert.equal(removeAchievementById(achievements, "id"), achievements);
+  assert.equal(removeGameById(games, "id"), games);
+  assert.equal(updateGameById(games, "id", { name: "changed" }), games);
   assert.equal(scanned, false);
 });
