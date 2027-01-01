@@ -258,3 +258,10 @@ test("Smart Sync detection fields stay within normalized character limits", () =
   assert.equal(result.items[0].detected.summary.length, 300);
   assert.equal(normalizeScanBatch({ id: "i".repeat(101), items: [] }).id, "scan-restored");
 });
+
+
+test("new Smart Sync batches reject oversized raw IDs before trimming", () => {
+  const batch = createScanBatch(" ".repeat(1) + "b".repeat(100000));
+  assert.ok(batch.id.startsWith("scan-"));
+  assert.ok(batch.id.length <= 100);
+});
