@@ -1326,6 +1326,7 @@ test("backup file size validation accepts positive files up to the supported lim
   assert.equal(isValidBackupText(""), false);
   assert.equal(isValidBackupText({}), false);
   assert.equal(isValidBackupText("x".repeat(MAX_BACKUP_FILE_BYTES + 1)), false);
+  assert.equal(isValidBackupText("€".repeat(Math.floor(MAX_BACKUP_FILE_BYTES / 3) + 1)), false);
 });
 
 
