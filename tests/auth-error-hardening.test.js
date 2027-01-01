@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getAuthErrorMessage, validateAuthInput } from "../src/core/auth.js";
+import { askGamingAssistant, getAuthErrorMessage, validateAuthInput } from "../src/core/auth.js";
 
 test("authentication error mapping never coerces malformed values", () => {
   let coerced = false;
@@ -31,4 +31,25 @@ test("resend and sign-out handlers recover from rejected network requests", asyn
     assert.match(handler, /finally\s*\{/);
     assert.match(handler, /disabled\s*=\s*false/);
   }
+});
+
+test("gaming assistant rejects oversized raw prompts before requesting a session", async () => {
+  let sessionRequested = false;
+  const client = { auth: { async getSession() { sessionRequested = true; return { data: { session: { access_token: "token" } } }; } } };
+  const result = await askGamingAssistant({ message: "x".repeat(2001) }, client);
+  assert.deepEqual(result, { error: "invalid_message" });
+  assert.equal(sessionRequested, false);
+});
+
+test("gaming assistant trims and bounds accepted prompts before sending", async () => {
+  let sent = null;
+  const client = {
+    auth: { async getSession() { return { data: { session: { access_token: "token" } } }; } },
+    functions: { async invoke(name, options) { sent = { name, body: options.body }; return { data: { answer: "OK" }, error: null }; } }
+  };
+  const result = await askGamingAssistant({ message: "  " + "a".repeat(600) + "  ", context: {} }, client);
+  assert.deepEqual(result, { answer: "OK" });
+  assert.equal(sent.name, "gamer-assistant");
+  assert.equal(sent.body.message.length, 500);
+  assert.equal(sent.body.message, "a".repeat(500));
 });
