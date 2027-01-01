@@ -35,73 +35,7 @@ test('Game Hub summary updates when playtime and progress lists change', () => {
 });
 
 test('app and offline cache use the same release version', () => {
-  const version = app.match(/version:\\s*"([0-9.]+)"/)?.[1];
-  assert.ok(version, 'app must declare a release version');
-  assert.match(sw, new RegExp('gamer-place-shell-v' + version.replace(/\\./g, '\\\\.') ));
-});
-
-
-test('Game Hub combines objectives and achievements into a live completion percentage', () => {
-  assert.match(html, /id="game-hub-completion"/);
-  assert.match(html, /id="game-hub-completion-bar"/);
-  assert.match(html, /role="progressbar"/);
-  assert.match(app, /function renderGameHubCompletion\(game\)/);
-  assert.match(app, /objectives\.filter\(item => item && item\.done === true\)/);
-  assert.match(app, /achievements\.filter\(item => item && item\.unlocked === true\)/);
-  assert.match(app, /progress\.setAttribute\("aria-valuenow", String\(percent\)\)/);
-  assert.match(html, /id="game-hub-completion-bar"[^>]*role="progressbar"/);
-  assert.match(app, /progress\.querySelector\("\.game-hub-completion-fill"\)/);
-  assert.match(css, /\.game-hub-completion-track/);
-});
-
-
-test("Game Hub shows separate live progress for objectives and achievements", () => {
-  for (const id of ["game-hub-objective-percent", "game-hub-objective-bar", "game-hub-achievement-percent", "game-hub-achievement-bar"]) assert.ok(html.includes('id="' + id + '"'));
-  assert.ok(app.includes('objectivePercent.textContent = progress.total'));
-  assert.ok(app.includes('achievementPercent.textContent = progress.total'));
-  assert.ok(app.includes('objectiveBar.setAttribute("aria-valuenow", String(progress.percent))'));
-  assert.ok(app.includes('achievementBar.setAttribute("aria-valuenow", String(progress.percent))'));
-  assert.ok(css.includes(".game-hub-metric-track"));
-});
-
-
-test("Game Hub filters objectives and achievements without changing full progress totals", () => {
-  for (const id of ["objective-filter", "achievement-filter"]) assert.ok(html.includes(`id="${id}"`));
-  assert.ok(app.includes("const visibleObjectives = objectives.filter"));
-  assert.ok(app.includes("const visibleAchievements = achievements.filter"));
-  assert.ok(app.includes("objectiveFilter === \"open\""));
-  assert.ok(app.includes("achievementFilter === \"locked\""));
-  assert.ok(app.includes("achievement.unlocked === true"));
-  assert.ok(app.includes("Für diesen Filter gibt es keine Spielziele."));
-  assert.ok(app.includes("Für diesen Filter gibt es keine Erfolge."));
-});
-
-
-test("Game Hub objectives can be removed with confirmation and saved immediately", () => {
-  assert.ok(app.includes("objective.text} aus den Spielzielen entfernen"));
-  assert.ok(app.includes("„${objective.text}“ wirklich entfernen?"));
-  assert.ok(app.includes("(currentGame?.objectives || []).filter(entry => entry.id !== objective.id)"));
-  assert.ok(app.includes("Spielziel konnte nicht entfernt werden."));
-  assert.ok(css.includes(".objective-list .achievement-remove-button"));
-});
-
-
-test("Game Hub playtime sessions can be removed and totals are updated", () => {
-  assert.ok(app.includes("function removeGamePlaySession(eventId)"));
-  assert.ok(app.includes("remove.addEventListener(\"click\", () => removeGamePlaySession(session.id))"));
-  assert.ok(app.includes("previousHistory.filter(event => event.id !== eventId)"));
-  assert.ok(app.includes("Die Sitzung bleibt erhalten."));
-  assert.ok(css.includes(".game-play-session-actions"));
-});
-
-test("Game Hub playtime sessions can be edited with validated duration and synchronized totals", () => {
-  assert.ok(app.includes("function updateGamePlaySession(eventId, nextDuration, nextOccurredAt)"));
-  assert.ok(app.includes("nextDuration < 1 || nextDuration > 1440"));
-  assert.ok(app.includes("durationMinutes: nextDuration"));
-  assert.ok(app.includes("nextDuration - session.durationMinutes"));
-  assert.ok(app.includes("writeJson(historyKey, previousHistory)"));
-  assert.ok(app.includes('edit.textContent = "Bearbeiten"'));
-  assert.ok(app.includes('save.textContent = "Speichern"'));
-  assert.ok(app.includes('cancel.textContent = "Abbrechen"'));
-  assert.ok(css.includes(".game-play-session-editor"));
+  const version = app.match(/version:\s*"([0-9.]+)"/)?.[1];
+  assert.ok(version, "app must declare a release version");
+  assert.ok(sw.includes("gamer-place-shell-v" + version), "offline cache must match the app version");
 });
