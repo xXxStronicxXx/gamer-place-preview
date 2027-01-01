@@ -1,3 +1,10 @@
+## Gamer Place v0.99.16 – Lokale Einstellungen und Feedback absichern
+
+- Gespeicherte Einstellungen werden auf bekannte Themes und echte Boolean-Werte begrenzt; beschädigte Werte fallen auf sichere Standardwerte zurück.
+- Feedback-Einträge werden vor Anzeige und Sortierung auf gültige IDs, Titel, Beschreibungen und Zeitstempel geprüft.
+- Doppelte IDs und übergroße Feedback-Sammlungen werden begrenzt; nur die jüngsten maximal 1.000 Einträge werden geprüft.
+- Die Normalisierung überschreibt gespeicherte Rohdaten nicht und ist mit Regressionstests abgesichert.
+
 ## Gamer Place v0.99.15 – Gespeicherten Rang- und XP-Stand normalisieren
 
 - Der lokal gespeicherte Rang wird vor der Anzeige durch dieselbe zentrale Normalisierung geführt wie XP-Vergaben und Prestige-Aktionen.
