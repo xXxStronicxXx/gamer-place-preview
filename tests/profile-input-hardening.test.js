@@ -33,3 +33,10 @@ test("profile and game text limits reject oversized strings before trimming", ()
   assert.equal(validateProfile({ name: "Player", bio: "B".repeat(301) }).valid, false);
   assert.equal(validateGame({ name: "G".repeat(101), platform: "xbox" }).valid, false);
 });
+
+
+test("profile rejects oversized raw timestamp strings before date parsing", () => {
+  const result = buildProfile({ name: "Player" }, "2".repeat(100000));
+  assert.equal(result.valid, false);
+  assert.match(result.message, /Zeitstempel/);
+});
