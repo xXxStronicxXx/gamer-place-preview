@@ -10,17 +10,27 @@ Stand: 2027-01-01
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.22
-- Letzter bearbeiteter Commit: `c30f04d8078a65436cf6473c1b2387f254bcdd6b`
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.23
+- Letzter bearbeiteter Commit: `954e09680402fda4564935d18671f60b4ea69fe2`
 
 ## Letzter bestätigter Qualitätsstand
 
 - v0.99.21: 376 Tests bestanden, 0 Fehler.
-- v0.99.22: GitHub-Push-Workflow Nr. 1023 (Run-ID `53088556453`) war beim letzten Abruf noch ausstehend.
-- Für v0.99.22 darf daher noch keine bestandene Testzahl behauptet werden.
-- Nach dem Workflow-Ergebnis die vollständigen Testergebnisse und die App-Dateiprüfung dokumentieren.
+- v0.99.22: GitHub-Push-Workflow Nr. 1023 (Run-ID `53088556453`) wurde durch einen neueren Push abgebrochen.
+- Der nachfolgende Lauf Nr. 1025 (Run-ID `53088970370`) wurde ebenfalls durch den nächsten Entwicklungsblock abgebrochen.
+- Für v0.99.22/v0.99.23 liegt deshalb noch kein bestätigtes neues Testergebnis vor.
+- Nach Abschluss des aktuellen Workflows die vollständigen Testergebnisse und die App-Dateiprüfung dokumentieren.
 
-## Zuletzt umgesetzt: v0.99.22
+## Zuletzt umgesetzt: v0.99.23
+
+- Die Cloud-Vorschau verwendet für Gaming-History-Einträge jetzt dieselbe strenge ISO-Kalenderdatenprüfung wie History und Statistiken.
+- Unmögliche Datumswerte wie der 31. Februar werden ausgelassen statt auf einen anderen Tag verschoben.
+- Gültige Schaltjahrestage bleiben erlaubt; numerische Unix-Zeitstempel bleiben kompatibel.
+- Regressionstest in `tests/cloud-mapping-validation.test.js` ergänzt.
+- App-Version, sichtbare Versionsanzeige, Offline-Cache und README auf v0.99.23 aktualisiert.
+- Alle sechs geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und inhaltlich verifiziert.
+
+## Zuvor umgesetzt: v0.99.22
 
 - Strenge Kalenderdatenprüfung aus der Gaming-History als gemeinsame Funktion exportiert.
 - Gaming-Statistiken und Spielsession-Listen verwenden dieselbe Prüfung.
@@ -34,7 +44,7 @@ Stand: 2027-01-01
 
 ### Direkt als Nächstes
 
-1. GitHub-Actions-Run 1023 für v0.99.22 erneut abrufen und das Ergebnis festhalten.
+1. GitHub-Actions-Lauf für den aktuellen v0.99.23-Stand abrufen und das Ergebnis festhalten.
 2. Falls der Lauf fehlschlägt, Ursache aus den Job-Logs ermitteln und nur auf dem Arbeitszweig korrigieren.
 3. Den offenen Draft-PR #1 und seine umfangreichen Änderungen weiter prüfen. `main` bleibt unangetastet.
 
