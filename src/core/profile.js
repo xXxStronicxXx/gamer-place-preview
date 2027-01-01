@@ -23,3 +23,11 @@ export function buildProfile(input = {}, updatedAt = new Date().toISOString()) {
     }
   };
 }
+
+
+/** Normalize a profile read from local storage before rendering it. */
+export function normalizeStoredProfile(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return null;
+  const result = buildProfile(input, input.updatedAt);
+  return result.valid ? result.value : null;
+}
