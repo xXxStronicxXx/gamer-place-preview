@@ -1,3 +1,11 @@
+## Gamer Place v0.99.20 – Längste Gaming-Serie anzeigen
+
+- Zusätzlich zur aktuellen Serie wird jetzt auch die längste zusammenhängende Spielserie aus dem gesamten gültigen Session-Verlauf berechnet.
+- Historische Serien bleiben sichtbar, auch wenn sie nicht mehr aktuell sind.
+- Die Statistik-Karte zeigt aktuelle und längste Serie gemeinsam.
+- Regressionstests prüfen historische Serien mit Unterbrechungen sowie die Anzeige im UI.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.20 aktualisiert.
+
 ## Gamer Place v0.99.19 – Gaming-Serien ohne Sieben-Tage-Grenze
 
 - Die aktuelle Spielserie wird jetzt aus allen gültigen Spieltagen berechnet und nicht mehr auf die sieben Tage der Aktivitätsgrafik begrenzt.
