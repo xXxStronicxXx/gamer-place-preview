@@ -1520,8 +1520,7 @@ test("history filters accept valid optional details and valid non-session events
 
 
 test("gaming statistics calculate the active play-session streak through today or yesterday", () => {
-  const today = new Date();
-  today.setHours(12, 0, 0, 0);
+  const today = new Date(Date.now() - 1000);
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
   const twoDaysAgo = new Date(today);
@@ -1535,8 +1534,7 @@ test("gaming statistics calculate the active play-session streak through today o
 });
 
 test("gaming statistics reset the active streak after a day without a session", () => {
-  const today = new Date();
-  today.setHours(12, 0, 0, 0);
+  const today = new Date(Date.now() - 1000);
   const threeDaysAgo = new Date(today);
   threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
   const stats = buildGamingStats([], [
