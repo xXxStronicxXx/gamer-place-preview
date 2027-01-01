@@ -35,11 +35,13 @@ export function normalizeScanMapPinGroups(groups) {
     const pins = groups[fingerprint];
     if (!fingerprint.trim() || fingerprint.trim() !== fingerprint ||
       fingerprint.length > 500 || seen.has(fingerprint.toLowerCase()) || !Array.isArray(pins)) continue;
-    if (totalPins + Math.min(pins.length, 500) > 10000) break;
+    const remainingPinBudget = 10000 - totalPins;
+    if (remainingPinBudget <= 0) break;
+    const inspectedPins = Math.min(pins.length, remainingPinBudget);
     seen.add(fingerprint.toLowerCase());
-    const validPins = normalizeScanMapPins(pins);
+    const validPins = pins.slice(0, inspectedPins).filter(isValidScanMapPin).slice(0, 500);
     normalized[fingerprint] = validPins;
-    totalPins += Math.min(pins.length, 500);
+    totalPins += inspectedPins;
   }
   return normalized;
 }
