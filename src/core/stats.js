@@ -121,7 +121,23 @@ export function buildGamingStats(games = [], history = []) {
     currentStreakDays++;
     streakDate.setDate(streakDate.getDate() - 1);
   }
+  const sortedSessionDays = [...sessionDays].sort();
+  let longestStreakDays = 0;
+  let consecutiveDays = 0;
+  let previousSessionDate = null;
+  for (const dateKey of sortedSessionDays) {
+    const sessionDate = new Date(dateKey + "T12:00:00");
+    if (previousSessionDate) {
+      const expectedDate = new Date(previousSessionDate);
+      expectedDate.setDate(expectedDate.getDate() + 1);
+      consecutiveDays = localDateKey(expectedDate) === dateKey ? consecutiveDays + 1 : 1;
+    } else {
+      consecutiveDays = 1;
+    }
+    longestStreakDays = Math.max(longestStreakDays, consecutiveDays);
+    previousSessionDate = sessionDate;
+  }
   const names = { xbox:"Xbox", playstation:"PlayStation", pc:"PC", nintendo:"Nintendo", other:"Andere" };
   const platforms = Object.entries(stats.platforms).map(([id,count]) => ({id,name:names[id] || "Andere",count,percent:stats.totalGames ? Math.round(count/stats.totalGames*100) : 0})).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"de"));
-  return {...stats,currentStreakDays,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,topPlayedGames,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
+  return {...stats,currentStreakDays,longestStreakDays,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,topPlayedGames,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
 }
