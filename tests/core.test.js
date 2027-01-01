@@ -1543,3 +1543,37 @@ test("gaming statistics reset the active streak after a day without a session", 
   ]);
   assert.equal(stats.currentStreakDays, 1);
 });
+
+
+test("gaming statistics count streaks beyond the seven-day activity chart", () => {
+  const sessions = [];
+  const today = new Date(Date.now() - 1000);
+  for (let offset = 0; offset < 12; offset++) {
+    const day = new Date(today);
+    day.setDate(day.getDate() - offset);
+    sessions.push({
+      id: "streak-" + offset,
+      type: "play-session",
+      durationMinutes: 25,
+      occurredAt: day.toISOString()
+    });
+  }
+  const stats = buildGamingStats([], sessions);
+  assert.equal(stats.currentStreakDays, 12);
+  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.sessions, 0), 7);
+});
+
+test("gaming streak falls back to yesterday and stops at the first missing day", () => {
+  const yesterday = new Date(Date.now() - 1000);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const twoDaysAgo = new Date(yesterday);
+  twoDaysAgo.setDate(twoDaysAgo.getDate() - 1);
+  const fourDaysAgo = new Date(yesterday);
+  fourDaysAgo.setDate(fourDaysAgo.getDate() - 3);
+  const stats = buildGamingStats([], [
+    { id: "yesterday", type: "play-session", durationMinutes: 20, occurredAt: yesterday.toISOString() },
+    { id: "two-days", type: "play-session", durationMinutes: 20, occurredAt: twoDaysAgo.toISOString() },
+    { id: "gap", type: "play-session", durationMinutes: 20, occurredAt: fourDaysAgo.toISOString() }
+  ]);
+  assert.equal(stats.currentStreakDays, 2);
+});
