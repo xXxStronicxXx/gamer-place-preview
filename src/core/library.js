@@ -8,6 +8,54 @@ export const MAX_ACHIEVEMENTS_PER_GAME = 1000;
 
 const textValue = value => typeof value === "string" ? value : "";
 const boundedText = (value, limit) => typeof value === "string" && value.length <= limit ? value : "";
+
+const STORED_PLATFORMS = new Set(["xbox", "playstation", "pc", "nintendo", "other"]);
+
+/**
+ * Normalize locally stored game records before they reach rendering code.
+ * Invalid records are skipped without rewriting or deleting the stored backup.
+ */
+export function normalizeStoredGames(input) {
+  if (!Array.isArray(input)) return [];
+  const normalized = [];
+  const usedIds = new Set();
+  for (const game of input.slice(0, MAX_GAMES)) {
+    if (!game || typeof game !== "object" || Array.isArray(game)) continue;
+    const id = boundedText(game.id, 180).trim();
+    const name = boundedText(game.name, 100).trim();
+    const platform = boundedText(game.platform, 40);
+    if (!id || usedIds.has(id) || !name || !STORED_PLATFORMS.has(platform)) continue;
+    usedIds.add(id);
+    const progress = ["In Arbeit", "Nicht begonnen", "Abgeschlossen"].includes(game.progress)
+      ? game.progress
+      : "Nicht begonnen";
+    const notes = boundedText(game.notes, 2000);
+    const addedAt = typeof game.addedAt === "string" && game.addedAt.length <= 64 && Number.isFinite(Date.parse(game.addedAt))
+      ? game.addedAt
+      : "";
+    const objectives = Array.isArray(game.objectives)
+      ? game.objectives.slice(0, MAX_OBJECTIVES_PER_GAME).filter(item =>
+          item && typeof item === "object" && !Array.isArray(item) &&
+          typeof item.id === "string" && item.id.length <= 180 &&
+          typeof item.text === "string" && item.text.length <= 120)
+        .map(item => ({ ...item, done: item.done === true }))
+      : [];
+    const achievements = Array.isArray(game.achievements)
+      ? game.achievements.slice(0, MAX_ACHIEVEMENTS_PER_GAME).filter(item =>
+          item && typeof item === "object" && !Array.isArray(item) &&
+          typeof item.id === "string" && item.id.length <= 180 &&
+          typeof item.name === "string" && item.name.length <= 120)
+        .map(item => ({
+          ...item,
+          gamerscore: Number.isSafeInteger(item.gamerscore) && item.gamerscore >= 0 && item.gamerscore <= 1000 ? item.gamerscore : 0,
+          unlocked: item.unlocked === true
+        }))
+      : [];
+    normalized.push({ ...game, id, name, platform, progress, notes, addedAt, objectives, achievements });
+  }
+  return normalized;
+}
+
 export function isDuplicateGame(games, candidate) {
   const name = boundedText(candidate?.name, 100).trim().toLocaleLowerCase();
   const platform = boundedText(candidate?.platform, 40);
