@@ -79,3 +79,19 @@ test("assistant limits message matching to the first 1000 characters", () => {
   assert.match(reply, /lokalen Vorschau-Modus/);
   assert.doesNotMatch(reply, /Dein aktueller Rang/);
 });
+
+
+test("assistant context selects the five newest valid history events and rejects impossible dates", () => {
+  const history = [
+    { title: "Alt", occurredAt: "2026-01-01T10:00:00.000Z" },
+    { title: "Unmöglich", occurredAt: "2027-02-31T10:00:00.000Z" },
+    { title: "Neu 3", occurredAt: "2026-12-29T10:00:00.000Z" },
+    { title: "Neu 1", occurredAt: "2026-12-31T10:00:00.000Z" },
+    { title: "Neu 2", occurredAt: "2026-12-30T10:00:00.000Z" },
+    { title: "Neu 4", occurredAt: "2026-12-28T10:00:00.000Z" },
+    { title: "Neu 5", occurredAt: "2026-12-27T10:00:00.000Z" },
+    { title: "Neu 6", occurredAt: "2026-12-26T10:00:00.000Z" }
+  ];
+  const context = buildAssistantContext({ history });
+  assert.deepEqual(context.history.map(event => event.title), ["Neu 1", "Neu 2", "Neu 3", "Neu 4", "Neu 5"]);
+});
