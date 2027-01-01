@@ -1,3 +1,10 @@
+## Gamer Place v0.99.18 – Gaming-History-Filter strenger validieren
+
+- Der History-Filter akzeptiert Details nur noch als begrenzten Text.
+- IDs und Deduplizierungsschlüssel müssen gültige, nicht aufgepolsterte Textwerte sein.
+- Spielsessions benötigen eine ganzzahlige Dauer von 1 bis 1.440 Minuten; andere Ereignistypen dürfen keine Sitzungsdauer mitbringen.
+- Neue Regressionstests decken beschädigte Filterdaten und gültige Sitzungs-/Notizereignisse ab.
+
 ## Gamer Place v0.99.17 – Doppelte Spielsessions zuverlässig herausfiltern
 
 - Wiederholte Spielsession-IDs werden in den Gaming-Statistiken nur einmal gezählt.
