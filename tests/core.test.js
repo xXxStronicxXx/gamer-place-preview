@@ -1577,3 +1577,22 @@ test("gaming streak falls back to yesterday and stops at the first missing day",
   ]);
   assert.equal(stats.currentStreakDays, 2);
 });
+
+
+test("gaming statistics preserve the longest historical play streak", () => {
+  const sessions = [];
+  const today = new Date(Date.now() - 1000);
+  for (const offset of [0, 1, 4, 5, 6, 7]) {
+    const day = new Date(today);
+    day.setDate(day.getDate() - offset);
+    sessions.push({
+      id: "longest-" + offset,
+      type: "play-session",
+      durationMinutes: 30,
+      occurredAt: day.toISOString()
+    });
+  }
+  const stats = buildGamingStats([], sessions);
+  assert.equal(stats.currentStreakDays, 2);
+  assert.equal(stats.longestStreakDays, 4);
+});
