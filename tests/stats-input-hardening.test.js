@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildGamingStats } from "../src/core/stats.js";
+import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
 test("playtime aggregation ignores malformed game IDs and names without coercion", () => {
   const hostile = { toString() { throw new Error("must not coerce"); } };
@@ -61,16 +61,24 @@ test("statistics bound game, history, objective and achievement scans", () => {
 });
 
 
-test("statistics ignore oversized session timestamps and text fields", () => {
+test("statistics ignore oversized session timestamps and game IDs", () => {
   const games = [{ id: "game-1", name: "Halo" }];
   const history = [
     { type: "play-session", gameId: "game-1", durationMinutes: 45, occurredAt: "2".repeat(100000), title: "Long date" },
-    { type: "play-session", gameId: "game-1", durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z", title: "T".repeat(161) },
-    { type: "play-session", gameId: "game-1", durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z", title: "Valid", details: "D".repeat(1001) },
+    { type: "play-session", gameId: "g".repeat(121), durationMinutes: 45, occurredAt: "2026-12-30T10:00:00.000Z", title: "Long game ID" },
     { type: "play-session", gameId: "game-1", durationMinutes: 30, occurredAt: "2026-12-30T11:00:00.000Z", title: "Valid" }
   ];
   const stats = buildGamingStats(games, history);
   assert.equal(stats.playSessions, 1);
   assert.equal(stats.sessionMinutes, 30);
   assert.equal(stats.topPlayedGames[0].minutes, 30);
+});
+
+test("game session detail view ignores oversized raw text fields", () => {
+  const events = [
+    { id: "long-title", type: "play-session", gameId: "game-1", title: "T".repeat(161), durationMinutes: 20, occurredAt: "2026-12-30T10:00:00.000Z" },
+    { id: "long-details", type: "play-session", gameId: "game-1", title: "Valid", details: "D".repeat(1001), durationMinutes: 20, occurredAt: "2026-12-30T11:00:00.000Z" },
+    { id: "valid", type: "play-session", gameId: "game-1", title: "Valid", details: "Campaign", durationMinutes: 20, occurredAt: "2026-12-30T12:00:00.000Z" }
+  ];
+  assert.deepEqual(getGamePlaySessions(events, "game-1").map(event => event.id), ["valid"]);
 });
