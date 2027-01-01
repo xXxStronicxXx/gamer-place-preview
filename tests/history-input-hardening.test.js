@@ -89,3 +89,26 @@ test("history filters bound scans of malformed oversized event arrays", () => {
   }];
   assert.deepEqual(filterHistoryEvents(withinLimit).map(event => event.id), ["within-limit"]);
 });
+
+
+test("history timestamp updates reject oversized event arrays before scanning", () => {
+  let scanned = false;
+  const events = new Proxy(Array.from({ length: 10001 }, (_, index) => ({ id: `event-${index}` })), {
+    get(target, property, receiver) {
+      if (property === "findIndex" || property === "map" || property === "sort") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  const result = updateHistoryEventTimestamp(events, "event-0", "2026-12-31T10:00:00.000Z");
+  assert.equal(result.updated, false);
+  assert.equal(result.reason, "limit");
+  assert.equal(result.events, events);
+  assert.equal(scanned, false);
+});
+
+test("history timestamp updates reject overlong event IDs", () => {
+  const events = [{ id: "event-1", occurredAt: "2026-12-30T10:00:00.000Z" }];
+  const result = updateHistoryEventTimestamp(events, "e".repeat(181), "2026-12-31T10:00:00.000Z");
+  assert.equal(result.updated, false);
+  assert.equal(result.reason, "input");
+});
