@@ -1,4 +1,4 @@
-const textValue = (value, fallback, maxLength) => typeof value === "string" ? value.trim().slice(0, maxLength) : fallback;
+const textValue = (value, fallback, maxLength) => typeof value === "string" ? value.slice(0, maxLength).trim() : fallback;
 const boundedInteger = (value, fallback, min, max) => Number.isSafeInteger(value) && value >= min && value <= max ? value : fallback;
 
 /** Builds a bounded, privacy-conscious local assistant context. */
@@ -36,7 +36,7 @@ export function buildAssistantContext(input = {}) {
 
 export function getLocalAssistantReply(message, context) {
   const safeContext = buildAssistantContext(context);
-  const query = typeof message === "string" ? message.trim().toLocaleLowerCase("de-DE") : "";
+  const query = typeof message === "string" ? message.slice(0, 1000).trim().toLocaleLowerCase("de-DE") : "";
   if (!query) return "Schreib mir kurz, wobei ich helfen soll.";
   if (/^(hi|hallo|hey|moin)\b/.test(query)) return "Hey " + safeContext.profile.name + "! Was möchtest du in Gamer Place machen?";
   if (/level|rang|prestige|xp/.test(query)) {
