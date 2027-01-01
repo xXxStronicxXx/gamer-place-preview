@@ -331,7 +331,7 @@ test("gaming history filters by type, game, source and text", () => {
 });
 
 
-import { createRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
+import { createRankState, normalizeStoredRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
 
 
 test("rank helpers safely normalize null, arrays and primitive input", () => {
@@ -405,6 +405,25 @@ test("rank progression marks the final level and final prestige correctly", () =
   assert.equal(finalPrestige.canPrestige, false);
   assert.equal(finalPrestige.isPrestigeComplete, true);
   assert.equal(prestigeRank(finalPrestige).reason, "prestige-limit");
+});
+
+test("stored rank normalization safely filters malformed XP state and bounds award keys", () => {
+  assert.deepEqual(normalizeStoredRankState(null), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [] });
+  assert.deepEqual(normalizeStoredRankState([]), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [] });
+  const normalized = normalizeStoredRankState({
+    xp: -1,
+    totalXp: 12,
+    prestige: 99,
+    awardedKeys: ["achievement:one", "achievement:one", "  ", "x".repeat(181), 7]
+  });
+  assert.deepEqual(normalized, { xp: 0, totalXp: 0, prestige: 0, awardedKeys: ["achievement:one"] });
+  const large = normalizeStoredRankState({
+    xp: 1200, totalXp: 2200, prestige: 2,
+    awardedKeys: Array.from({ length: 10001 }, (_, index) => "event:" + index)
+  });
+  assert.equal(large.awardedKeys.length, 2000);
+  assert.equal(large.awardedKeys[0], "event:8001");
+  assert.equal(large.awardedKeys.at(-1), "event:10000");
 });
 
 import { GAME_CATALOG, searchCatalog, findCatalogGame } from "../src/core/catalog.js";
