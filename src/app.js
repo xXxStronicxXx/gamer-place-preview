@@ -15,7 +15,7 @@ import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.99.19",
+  version: "0.99.20",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -563,6 +563,7 @@ function renderGamingStats(stats) {
   put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
   put("#stats-current-streak", stats.currentStreakDays + (stats.currentStreakDays === 1 ? " Tag" : " Tage"));
+  put("#stats-longest-streak", "Längste Serie: " + stats.longestStreakDays + (stats.longestStreakDays === 1 ? " Tag" : " Tage"));
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
   const topGames = document.querySelector("#stats-top-games");
   if (topGames) {
