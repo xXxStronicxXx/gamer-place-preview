@@ -1,3 +1,9 @@
+## Gamer Place v0.99.22 – Strenge Kalenderdaten auch in Statistiken
+
+- Gaming-Statistiken und Spielsession-Listen verwenden jetzt dieselbe strenge Kalenderdatenprüfung wie die Gaming-History.
+- Unmögliche Datumswerte wie der 31. Februar werden auch bei direkter Auswertung roher Session-Daten nicht mehr gezählt.
+- Gültige Zeitstempel bleiben unverändert; ein Regressionstest deckt die Statistik- und Session-Auswertung ab.
+
 ## Gamer Place v0.99.21 – Strengere Datumsprüfung in der Gaming-History
 
 - Gaming-History-Ereignisse weisen unmögliche ISO-Kalenderdaten jetzt zurück, statt sie stillschweigend auf einen anderen Tag zu verschieben.
