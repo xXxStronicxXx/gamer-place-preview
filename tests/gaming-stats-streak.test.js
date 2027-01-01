@@ -12,5 +12,8 @@ test("gaming statistics expose and render the current play-session streak", () =
   assert.match(html, /id="stats-current-streak"/);
   assert.match(app, /stats\.currentStreakDays/);
   assert.match(app, /#stats-current-streak/);
+  assert.match(html, /id="stats-longest-streak"/);
+  assert.match(app, /stats\.longestStreakDays/);
+  assert.match(app, /#stats-longest-streak/);
   assert.match(css, /\.gaming-stats-grid\{[^}]*repeat\(6,minmax\(0,1fr\)\)/);
 });
