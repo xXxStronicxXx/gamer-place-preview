@@ -14,7 +14,7 @@ Never commit real values or a populated `.env` file.
 
 ## Security model
 
-- Supabase gateway JWT verification remains enabled (`verify_jwt = true`).
+- Supabase gateway JWT verification must remain enabled (`verify_jwt = true`).
 - Requests must carry a valid Supabase user JWT and come from the exact configured browser origin.
 - Only POST requests with a short search query are accepted.
 - The function obtains and caches a Twitch app access token server-side.
@@ -26,6 +26,14 @@ Never commit real values or a populated `.env` file.
 - The current function has no distributed cache or quota store. Add both before enabling public search at scale.
 - CORS is not authentication. The JWT gateway check remains required.
 
-## Not yet live
+## Current integration status
 
-No Supabase project has been linked, configured, changed, or deployed by this preparation. Before deployment, the project owner must review the exact project, verify the current Twitch/IGDB agreement and attribution, set secrets in the dashboard, and approve deployment. The browser app is not yet wired to call this endpoint.
+- The browser client is already wired: `src/core/auth.js` calls `client.functions.invoke("game-catalog", ...)` through `searchAuthenticatedGameCatalog`.
+- The connected Supabase project is active, but its deployed Edge Function list currently contains `gamer-assistant` only. `game-catalog` is not deployed.
+- Therefore, authenticated catalog search is not live yet; the client safely reports an unavailable/not-configured result when the endpoint cannot be reached.
+
+## Deployment prerequisites
+
+Before deployment, the project owner must review the exact Supabase project, verify the current Twitch/IGDB terms and attribution requirements, configure the three secrets above, and approve deployment. The per-user quota and distributed cache should be implemented and tested before public production use.
+
+No real secret values are stored in this repository. This documentation update does not deploy or change any Supabase function.
