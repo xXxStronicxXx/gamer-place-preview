@@ -17,6 +17,21 @@ export function isValidBackupText(text) {
 const BACKUP_KEYS = new Set(["gamer-place-demo-games","gamer-place-demo-profile","gamer-place-demo-history","gamer-place-demo-feedback","gamer-place-tutorial-complete","gamer-place-settings","gamer-place-smart-sync-batch","gamer-place-cloud-game-id-map","gamer-place-scan-map-pins","gamer-place-rank-state"]);
 const BACKUP_KEYS_SET = BACKUP_KEYS;
 
+function isValidFeedbackItem(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+  const legacyMessage = typeof item.message === "string" && item.message.length > 0 && item.message.length <= 2000;
+  const currentShape = typeof item.title === "string" && item.title.trim().length > 0 && item.title.length <= 120 &&
+    typeof item.description === "string" && item.description.trim().length > 0 && item.description.length <= 2000;
+  if (!legacyMessage && !currentShape) return false;
+  if (item.type !== undefined && !["bug", "idea", "other"].includes(item.type)) return false;
+  if (item.id !== undefined && (typeof item.id !== "string" || !item.id.trim() || item.id.length > 180 || item.id.trim() !== item.id)) return false;
+  if (item.createdAt !== undefined && (typeof item.createdAt !== "string" || item.createdAt.length > 64 || !Number.isFinite(Date.parse(item.createdAt)))) return false;
+  if (item.appVersion !== undefined && (typeof item.appVersion !== "string" || item.appVersion.length > 20)) return false;
+  if (item.device !== undefined && (typeof item.device !== "string" || item.device.length > 300)) return false;
+  if (item.status !== undefined && (typeof item.status !== "string" || item.status.length > 40)) return false;
+  return true;
+}
+
 export function validateBackup(backup) {
   if (!backup || typeof backup !== "object" || backup.product !== "Gamer Place" || backup.backupVersion !== 1 || !backup.data || typeof backup.data !== "object" || Array.isArray(backup.data)) {
     return { valid: false, message: "Diese Datei ist kein unterstütztes Gamer Place-Backup." };
@@ -31,7 +46,7 @@ export function validateBackup(backup) {
     (game.achievements !== undefined && (!Array.isArray(game.achievements) || game.achievements.length > MAX_ACHIEVEMENTS_PER_GAME || game.achievements.some(item => !item || typeof item !== "object" || typeof item.id !== "string" || !item.id.trim() || item.id.trim() !== item.id || item.id.length > 180 || typeof item.name !== "string" || item.name.length > 120 || !item.name.trim() || !Number.isInteger(item.gamerscore) || item.gamerscore < 0 || item.gamerscore > 1000 || (item.unlocked !== undefined && typeof item.unlocked !== "boolean")) || new Set(game.achievements.map(item => item.id)).size !== game.achievements.length))
   )) return { valid: false, message: "Spielziele oder Erfolge im Backup sind ungültig oder zu umfangreich." };
   if (data["gamer-place-demo-history"] !== undefined && (!Array.isArray(data["gamer-place-demo-history"]) || data["gamer-place-demo-history"].length > MAX_HISTORY_EVENTS || data["gamer-place-demo-history"].some(event => !event || typeof event !== "object" || !createHistoryEvent(event, event.id).valid) || new Set(data["gamer-place-demo-history"].map(event => event.id)).size !== data["gamer-place-demo-history"].length || new Set(data["gamer-place-demo-history"].map(event => event.dedupeKey).filter(Boolean)).size !== data["gamer-place-demo-history"].filter(event => event.dedupeKey).length)) return { valid: false, message: "Die Gaming-History im Backup ist ungültig oder zu umfangreich." };
-  if (data["gamer-place-demo-feedback"] !== undefined && (!Array.isArray(data["gamer-place-demo-feedback"]) || data["gamer-place-demo-feedback"].length > 1000 || data["gamer-place-demo-feedback"].some(item => !item || typeof item !== "object" || Array.isArray(item) || typeof item.message !== "string" || item.message.length > 2000 || !item.message.trim() || (item.type !== undefined && !["bug", "idea", "other"].includes(item.type)) || (item.createdAt !== undefined && (typeof item.createdAt !== "string" || item.createdAt.length > 64 || !Number.isFinite(Date.parse(item.createdAt))))))) return { valid: false, message: "Der Feedback-Bereich im Backup ist ungültig oder zu umfangreich." };
+  if (data["gamer-place-demo-feedback"] !== undefined && (!Array.isArray(data["gamer-place-demo-feedback"]) || data["gamer-place-demo-feedback"].length > 1000 || data["gamer-place-demo-feedback"].some(item => !isValidFeedbackItem(item)))) return { valid: false, message: "Der Feedback-Bereich im Backup ist ungültig oder zu umfangreich." };
   if (data["gamer-place-smart-sync-batch"] !== undefined) {
     const batch = data["gamer-place-smart-sync-batch"];
     if (!batch || typeof batch !== "object" || Array.isArray(batch) ||
