@@ -78,7 +78,7 @@ export function buildCloudSyncPreview(input = {}) {
     const localId = typeof game?.id === "string" ? game.id : "";
     const hasCloudId = localId && Object.prototype.hasOwnProperty.call(gameIdMap, localId);
     const cloudId = hasCloudId && typeof gameIdMap[localId] === "string" ? gameIdMap[localId] : "";
-    if (!localId || localId.trim() !== localId || localId.length > 120 || reservedLocalIds.has(localId) || !UUID_RE.test(cloudId)) {
+    if (!localId || localId.length > 120 || localId.trim() !== localId || reservedLocalIds.has(localId) || !UUID_RE.test(cloudId)) {
       errors.push(`Für das lokale Spiel „${textValue(game?.name) || "Unbenannt"}“ fehlt eine stabile Cloud-UUID.`);
       continue;
     }
@@ -111,7 +111,7 @@ export function buildCloudSyncPreview(input = {}) {
     const seenObjectiveKeys = new Set();
     for (const objective of Array.isArray(game.objectives) ? game.objectives : []) {
       const key = textValue(objective?.id);
-      if (!key || key.trim() !== key || key.length > 180 || seenObjectiveKeys.has(key)) {
+      if (!key || key.length > 180 || key.trim() !== key || seenObjectiveKeys.has(key)) {
         warnings.push(`Ein Ziel in „${gameName}“ ohne eindeutige gültige ID wurde ausgelassen.`);
         continue;
       }
@@ -125,7 +125,7 @@ export function buildCloudSyncPreview(input = {}) {
     const seenAchievementKeys = new Set();
     for (const achievement of Array.isArray(game.achievements) ? game.achievements : []) {
       const key = textValue(achievement?.id);
-      if (!key || key.trim() !== key || key.length > 180 || seenAchievementKeys.has(key)) {
+      if (!key || key.length > 180 || key.trim() !== key || seenAchievementKeys.has(key)) {
         warnings.push(`Ein Erfolg in „${gameName}“ ohne eindeutige gültige ID wurde ausgelassen.`);
         continue;
       }
@@ -158,7 +158,7 @@ export function buildCloudSyncPreview(input = {}) {
       continue;
     }
     const rawDedupeKey = textValue(event?.dedupeKey);
-    const dedupeKey = rawDedupeKey && rawDedupeKey.trim() === rawDedupeKey && rawDedupeKey.length <= 180 ? rawDedupeKey : null;
+    const dedupeKey = rawDedupeKey && rawDedupeKey.length <= 180 && rawDedupeKey.trim() === rawDedupeKey ? rawDedupeKey : null;
     if (dedupeKey && seenHistoryDedupeKeys.has(dedupeKey)) {
       warnings.push("Ein doppelter Verlaufseintrag wurde anhand seines Deduplizierungsschlüssels ausgelassen.");
       continue;
