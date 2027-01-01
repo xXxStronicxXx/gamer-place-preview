@@ -10,7 +10,7 @@ Stand: 2027-01-01
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.23
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.24
 - Letzter bearbeiteter Commit: `954e09680402fda4564935d18671f60b4ea69fe2`
 
 ## Letzter bestätigter Qualitätsstand
