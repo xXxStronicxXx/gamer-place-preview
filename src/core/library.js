@@ -46,6 +46,7 @@ export function updateGameById(games, id, changes) {
 export function searchGames(games, query = "") {
   if (!Array.isArray(games)) return [];
   const boundedGames = games.slice(0, MAX_GAMES);
+  if (typeof query === "string" && query.length > 160) return [];
   const normalized = textValue(query).trim().toLocaleLowerCase();
   if (!normalized) return [...boundedGames];
   return boundedGames.filter(game => {
@@ -86,8 +87,9 @@ export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
 
 export function toggleObjective(objectives, id, done) {
   if (!Array.isArray(objectives)) return [];
+  if (objectives.length > MAX_OBJECTIVES_PER_GAME) return objectives;
   if (typeof done !== "boolean") return [...objectives];
-  return objectives.map(item => item?.id === id ? { ...item, done: Boolean(done) } : item);
+  return objectives.map(item => item?.id === id ? { ...item, done } : item);
 }
 
 export function getObjectiveProgress(objectives) {
@@ -113,6 +115,7 @@ export function addAchievement(achievements, name, gamerscore = 0, id = `achieve
 
 export function toggleAchievement(achievements, id, unlocked) {
   if (!Array.isArray(achievements)) return [];
+  if (achievements.length > MAX_ACHIEVEMENTS_PER_GAME) return achievements;
   if (typeof unlocked !== "boolean") return [...achievements];
   return achievements.map(item => item?.id === id
     ? { ...item, unlocked: Boolean(unlocked), unlockedAt: unlocked ? new Date().toISOString() : null }
@@ -141,6 +144,7 @@ export function getAchievementProgress(achievements) {
 /** Remove one manually tracked achievement without mutating the source list. */
 export function removeAchievementById(achievements, id) {
   if (!Array.isArray(achievements)) return [];
+  if (achievements.length > MAX_ACHIEVEMENTS_PER_GAME) return achievements;
   return achievements.filter(item => item?.id !== id);
 }
 
