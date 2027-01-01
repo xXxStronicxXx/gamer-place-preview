@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildProfile } from "../src/core/profile.js";
+import { buildProfile, normalizeStoredProfile } from "../src/core/profile.js";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 
 test("profile timestamps are normalized to canonical ISO strings", () => {
@@ -39,4 +39,16 @@ test("profile rejects oversized raw timestamp strings before date parsing", () =
   const result = buildProfile({ name: "Player" }, "2".repeat(100000));
   assert.equal(result.valid, false);
   assert.match(result.message, /Zeitstempel/);
+});
+
+
+test("stored profile normalization rejects malformed data before rendering", () => {
+  assert.equal(normalizeStoredProfile(null), null);
+  assert.equal(normalizeStoredProfile([]), null);
+  assert.equal(normalizeStoredProfile({ name: { toString() { throw new Error("must not coerce"); } } }), null);
+  assert.equal(normalizeStoredProfile({ name: "Player", updatedAt: "x".repeat(100000) }), null);
+  const legacy = normalizeStoredProfile({ name: "  Player  ", bio: "  Ready  " });
+  assert.equal(legacy.name, "Player");
+  assert.equal(legacy.bio, "Ready");
+  assert.equal(Number.isFinite(Date.parse(legacy.updatedAt)), true);
 });
