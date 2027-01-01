@@ -35,3 +35,12 @@ test("history event accepts values at the supported raw input limits", () => {
   assert.equal(result.value.title.length, 160);
   assert.equal(result.value.details.length, 1000);
 });
+
+
+test("history timestamp updates reject oversized raw timestamps before parsing", () => {
+  const events = [{ id: "event-1", occurredAt: "2026-12-30T10:00:00.000Z" }];
+  const result = updateHistoryEventTimestamp(events, "event-1", "2".repeat(100000));
+  assert.equal(result.updated, false);
+  assert.equal(result.reason, "date");
+  assert.equal(result.events, events);
+});
