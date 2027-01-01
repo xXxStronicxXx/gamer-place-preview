@@ -102,3 +102,27 @@ test("cloud preview accepts the Unix epoch as a numeric timestamp", () => {
   assert.equal(result.valid, true);
   assert.equal(result.preview.game_history[0].occurred_at, "1970-01-01T00:00:00.000Z");
 });
+
+
+test("cloud preview bounds raw text and date strings before normalization", () => {
+  const longText = "x".repeat(1_000_000);
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{ id: "local-1", name: longText, platform: "xbox" }],
+    history: [{ type: "note", title: longText, occurredAt: "2026-12-30T10:00:00Z" }],
+    gameIdMap: { "local-1": "123e4567-e89b-42d3-a456-426614174001" },
+    profile: { name: longText, bio: longText, updatedAt: longText }
+  });
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /gültigen Namen/);
+  assert.equal(result.preview, undefined);
+});
+
+test("cloud preview ignores oversized date strings without parsing them", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    history: [{ type: "note", title: "Bounded note", occurredAt: "2".repeat(100000) }]
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.game_history.length, 0);
+});
