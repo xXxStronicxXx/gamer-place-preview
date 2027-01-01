@@ -19,7 +19,7 @@ const BACKUP_KEYS_SET = BACKUP_KEYS;
 
 function isValidFeedbackItem(item) {
   if (!item || typeof item !== "object" || Array.isArray(item)) return false;
-  const legacyMessage = typeof item.message === "string" && item.message.length > 0 && item.message.length <= 2000;
+  const legacyMessage = typeof item.message === "string" && item.message.trim().length > 0 && item.message.length <= 2000;
   const currentShape = typeof item.title === "string" && item.title.trim().length > 0 && item.title.length <= 120 &&
     typeof item.description === "string" && item.description.trim().length > 0 && item.description.length <= 2000;
   if (!legacyMessage && !currentShape) return false;
