@@ -31,11 +31,13 @@ export function addGame(games, game) {
 
 export function removeGameById(games, id) {
   if (!Array.isArray(games)) return [];
+  if (games.length > MAX_GAMES) return games;
   return games.filter(game => game?.id !== id);
 }
 
 export function updateGameById(games, id, changes) {
   if (!Array.isArray(games)) return [];
+  if (games.length > MAX_GAMES) return games;
   return games.map(game => game?.id === id ? { ...game, ...changes, id: game.id } : game);
 }
 
@@ -165,6 +167,6 @@ export function sortGames(games, sortBy = "recent") {
     }
     const aTime = typeof a?.addedAt === "string" && a.addedAt.length <= 64 ? Date.parse(a.addedAt) || 0 : 0;
     const bTime = typeof b?.addedAt === "string" && b.addedAt.length <= 64 ? Date.parse(b.addedAt) || 0 : 0;
-    return bTime - aTime || collator.compare(textValue(a?.name), textValue(b?.name));
+    return bTime - aTime || collator.compare(boundedText(a?.name, 100), boundedText(b?.name, 100));
   });
 }
