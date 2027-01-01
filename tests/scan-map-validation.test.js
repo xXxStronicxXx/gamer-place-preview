@@ -101,3 +101,9 @@ test("scan-map pin validation rejects oversized raw labels and timestamps", () =
   assert.equal(isValidScanMapPin({ ...base, createdAt: "2".repeat(100000) }), false);
   assert.equal(isValidScanMapPin({ ...base, createdAt: "2026-12-31T12:00:00.000Z" }), true);
 });
+
+
+test("scan-map normalization rejects oversized fingerprint keys before trimming", () => {
+  const groups = { ["f".repeat(100000)]: [{ x: 0.5, y: 0.5, label: "Secret" }] };
+  assert.deepEqual({ ...normalizeScanMapPinGroups(groups) }, {});
+});
