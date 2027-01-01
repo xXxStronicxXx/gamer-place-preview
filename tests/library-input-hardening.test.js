@@ -95,3 +95,18 @@ test("duplicate objective and achievement IDs remain within the 180-character li
   assert.notEqual(objective.objectives[1].id, longId);
   assert.notEqual(achievement.achievements[1].id, longId);
 });
+
+
+test("library rejects oversized raw objective and achievement names", () => {
+  assert.equal(addObjective([], " ".repeat(100000)).added, false);
+  assert.equal(addObjective([], "x".repeat(121)).added, false);
+  assert.equal(addAchievement([], "x".repeat(121)).added, false);
+});
+
+test("library sorting ignores oversized timestamps without parsing them", () => {
+  const games = [
+    { id: "bad", name: "Bad date", addedAt: "2".repeat(100000) },
+    { id: "valid", name: "Valid date", addedAt: "2026-12-31T12:00:00.000Z" }
+  ];
+  assert.deepEqual(sortGames(games, "recent").map(game => game.id), ["valid", "bad"]);
+});
