@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHistoryEvent } from "../src/core/history.js";
+import { createHistoryEvent, updateHistoryEventTimestamp } from "../src/core/history.js";
 
 const base = {
   title: "A note",
