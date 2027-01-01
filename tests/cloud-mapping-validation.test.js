@@ -126,3 +126,30 @@ test("cloud preview ignores oversized date strings without parsing them", () => 
   assert.equal(result.valid, true);
   assert.equal(result.preview.game_history.length, 0);
 });
+
+
+test("cloud preview rejects oversized local game IDs before trimming", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    games: [{ id: " ".repeat(1) + "g".repeat(100000), name: "Halo", platform: "xbox" }],
+    gameIdMap: {}
+  });
+  assert.equal(result.valid, false);
+  assert.match(result.errors[0], /Cloud-UUID/);
+});
+
+test("cloud preview ignores oversized deduplication keys before trimming", () => {
+  const result = buildCloudSyncPreview({
+    userId: "123e4567-e89b-42d3-a456-426614174000",
+    history: [{
+      type: "note",
+      title: "A valid note",
+      source: "manual",
+      occurredAt: "2026-12-31T12:00:00.000Z",
+      dedupeKey: " ".repeat(1) + "d".repeat(100000)
+    }]
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.game_history.length, 1);
+  assert.equal(result.preview.game_history[0].dedupe_key, null);
+});
