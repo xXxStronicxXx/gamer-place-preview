@@ -1464,3 +1464,30 @@ test("stored history normalization safely handles invalid and oversized collecti
   }));
   assert.equal(normalizeStoredHistory(events).length, 10000);
 });
+
+
+test("gaming statistics ignore duplicate play-session IDs in totals, rankings and weekly activity", () => {
+  const games = [{ id: "g1", name: "Halo" }];
+  const history = [
+    { id: "session-1", type: "play-session", gameId: "g1", durationMinutes: 45, occurredAt: new Date().toISOString() },
+    { id: "session-1", type: "play-session", gameId: "g1", durationMinutes: 90, occurredAt: new Date().toISOString() },
+    { id: "session-2", type: "play-session", gameId: "g1", durationMinutes: 30, occurredAt: new Date().toISOString() }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.equal(stats.playSessions, 2);
+  assert.equal(stats.sessionMinutes, 75);
+  assert.equal(stats.topPlayedGames[0].sessions, 2);
+  assert.equal(stats.topPlayedGames[0].minutes, 75);
+  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.sessions, 0), 2);
+  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.minutes, 0), 75);
+});
+
+test("per-game session history sorts newest first and removes duplicate IDs", () => {
+  const history = [
+    { id: "same", type: "play-session", gameId: "g1", title: "Older duplicate", occurredAt: "2026-12-30T10:00:00.000Z", durationMinutes: 20 },
+    { id: "new", type: "play-session", gameId: "g1", title: "Newest", occurredAt: "2026-12-31T10:00:00.000Z", durationMinutes: 30 },
+    { id: "same", type: "play-session", gameId: "g1", title: "Newer duplicate", occurredAt: "2026-12-31T09:00:00.000Z", durationMinutes: 40 }
+  ];
+  assert.deepEqual(getGamePlaySessions(history, "g1").map(event => event.id), ["new", "same"]);
+  assert.equal(getGamePlaySessions(history, "g1")[1].title, "Newer duplicate");
+});
