@@ -1,3 +1,9 @@
+## Gamer Place v0.99.26 – Assistant-Antworten begrenzen
+
+- Antworten des Gaming Assistant werden nur akzeptiert, wenn die Rohantwort maximal 12.000 Zeichen umfasst.
+- Angezeigte Antworten werden vor dem Trimmen auf maximal 4.000 Zeichen begrenzt.
+- Regressionstests prüfen die Ablehnung übergroßer Antworten und die Begrenzung akzeptierter Antworttexte.
+
 ## Gamer Place v0.99.25 – Begrenzte Assistant-Anfragen
 
 - Rohtexte für Gaming-Assistant-Anfragen werden vor Trim- und Übergabe auf maximal 2.000 Zeichen begrenzt.
