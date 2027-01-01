@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { isValidScanMapPin, normalizeScanMapPins, removeScanMapPin } from "../src/core/scan-map-data.js";
+import { readScanMapPins } from "../src/core/scan-map.js";
 
 test("scan-map pin validation accepts bounded coordinates and optional metadata", () => {
   assert.equal(isValidScanMapPin({ x: 0, y: 1, label: "Secret" }), true);
@@ -46,4 +47,21 @@ test("scan-map normalization bounds raw pin scanning", () => {
   assert.deepEqual(normalizeScanMapPins(pins), []);
   const withinBound = [...Array(9999).fill(null), valid];
   assert.deepEqual(normalizeScanMapPins(withinBound), [valid]);
+});
+
+test("scan-map storage reads use the bounded storage adapter", () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  try {
+    let stored = JSON.stringify({ "image:1": [{ x: 0.5, y: 0.5, label: "Camp" }] });
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: { getItem: key => key === "gamer-place-scan-map-pins" ? stored : null }
+    });
+    assert.equal(readScanMapPins()["image:1"][0].label, "Camp");
+    stored = "x".repeat(5 * 1024 * 1024 + 1);
+    assert.deepEqual(readScanMapPins(), {});
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
+    else delete globalThis.localStorage;
+  }
 });
