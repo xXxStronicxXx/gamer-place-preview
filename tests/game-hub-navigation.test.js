@@ -31,7 +31,7 @@ test('Game Hub section buttons retain smooth scrolling and active state updates'
 });
 
 test('app and offline cache use the same release version', () => {
-  const version = app.match(/version:\\s*"([0-9.]+)"/)?.[1];
-  assert.ok(version, 'app must declare a release version');
-  assert.match(sw, new RegExp('gamer-place-shell-v' + version.replace(/\\./g, '\\\\.') ));
+  const version = app.match(/version:\s*"([0-9.]+)"/)?.[1];
+  assert.ok(version, "app must declare a release version");
+  assert.ok(sw.includes("gamer-place-shell-v" + version), "offline cache must match the app version");
 });
