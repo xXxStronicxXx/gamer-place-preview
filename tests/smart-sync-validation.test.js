@@ -227,3 +227,21 @@ test("Smart Sync caps inspection of invalid file collections as well as accepted
   assert.equal(result.rejected[100].reason, "limit");
   assert.equal(visited, 101);
 });
+
+
+test("Smart Sync rejects oversized raw names, IDs, fingerprints and timestamps", () => {
+  const oversizedName = { type: "image/png", size: 10, name: "n".repeat(181) };
+  assert.equal(addScanFiles(createScanBatch("batch"), [oversizedName]).added, 0);
+  const base = { id: "item-1", name: "shot.png", fingerprint: "capture", type: "image/png", size: 10, status: "pending" };
+  assert.equal(normalizeScanBatch({ id: "batch", items: [{ ...base, id: "i".repeat(81) }] }).items.length, 0);
+  assert.equal(normalizeScanBatch({ id: "batch", items: [{ ...base, name: "n".repeat(181) }] }).items.length, 0);
+  assert.equal(normalizeScanBatch({ id: "batch", items: [{ ...base, fingerprint: "f".repeat(501) }] }).items.length, 0);
+  assert.notEqual(normalizeScanBatch({ id: "batch", createdAt: "2".repeat(100000), items: [] }).createdAt, "2".repeat(100000));
+});
+
+test("Smart Sync detection text is sliced before trimming", () => {
+  const batch = { id: "batch", items: [{ id: "item-1", name: "shot.png", fingerprint: "capture", type: "image/png", size: 10, status: "pending" }] };
+  const result = setScanDetection(batch, "item-1", { gameName: " ".repeat(100000), summary: " ".repeat(100000), confidence: 0.5 });
+  assert.equal(result.items[0].detected.gameName, "");
+  assert.equal(result.items[0].detected.summary, "");
+});
