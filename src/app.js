@@ -2,7 +2,7 @@ import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame, validateGameCover } from "./core/validation.js";
 import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "./core/backup.js";
 import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
-import { buildProfile } from "./core/profile.js";
+import { buildProfile, normalizeStoredProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
@@ -119,7 +119,7 @@ function initNavigation() {
 }
 
 function readProfile() {
-  return readJson(app.profileKey, null);
+  return normalizeStoredProfile(readJson(app.profileKey, null));
 }
 
 function initials(name) {
