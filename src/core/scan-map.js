@@ -24,8 +24,8 @@ export function initScanMap(picker) {
   function refreshGameOptions() {
     if (!gameSelect) return;
     const selected = gameSelect.value;
-    let games = [];
-    const saved = readJson("gamer-place-demo-games", []); games = Array.isArray(saved) ? saved : [];
+    const saved = readJson("gamer-place-demo-games", []);
+    const games = Array.isArray(saved) ? saved.slice(0, 2000) : [];
     gameSelect.replaceChildren(new Option("Kein Spiel zugeordnet", ""));
     games.slice(0, 2000).forEach(game => { if (game && typeof game.id === "string" && typeof game.name === "string") gameSelect.add(new Option(game.name, game.id)); });
     if (games.some(game => game?.id === selected)) gameSelect.value = selected;
