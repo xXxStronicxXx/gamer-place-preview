@@ -562,6 +562,7 @@ function renderGamingStats(stats) {
   put("#stats-session-time", stats.sessionHours + " Std. " + stats.sessionRemainingMinutes + " Min.");
   put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
+  put("#stats-current-streak", stats.currentStreakDays + (stats.currentStreakDays === 1 ? " Tag" : " Tage"));
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
   const topGames = document.querySelector("#stats-top-games");
   if (topGames) {
