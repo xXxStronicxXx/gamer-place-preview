@@ -9,7 +9,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 import { initAuthUI, getAuthenticatedUser, askGamingAssistant, searchAuthenticatedGameCatalog } from "./core/auth.js";
-import { mergeExternalCatalogSuggestions } from "./core/external-catalog.js";
+import { mergeExternalCatalogSuggestions, storeExternalCatalogCache } from "./core/external-catalog.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
@@ -1495,7 +1495,7 @@ function initGames() {
           return;
         }
         const remoteGames = Array.isArray(result.games) ? result.games : [];
-        remoteSearchCache.set(cacheKey, remoteGames);
+        storeExternalCatalogCache(remoteSearchCache, cacheKey, remoteGames, 50);
         renderOptions(remoteGames);
         if (hint) {
           if (remoteGames.length) {
