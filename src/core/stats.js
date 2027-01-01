@@ -2,16 +2,21 @@
 export function getGamePlaySessions(history = [], gameId, limit = 8) {
   if (!Array.isArray(history) || typeof gameId !== "string" || gameId.length > 120 || !gameId.trim() || gameId.trim() !== gameId) return [];
   const safeLimit = Number.isSafeInteger(limit) ? Math.max(0, Math.min(50, limit)) : 8;
-  return history.slice(0, 10000)
+  const valid = history.slice(0, 10000)
     .filter(event => event?.type === "play-session" && event.gameId === gameId
-      && typeof event.id === "string" && typeof event.title === "string"
-      && (event.details === undefined || typeof event.details === "string")
+      && typeof event.id === "string" && event.id.length <= 180 && event.id.trim() && event.id.trim() === event.id
+      && typeof event.title === "string" && event.title.length <= 160
+      && (event.details === undefined || (typeof event.details === "string" && event.details.length <= 1000))
       && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440
-      && typeof event.occurredAt === "string" && event.occurredAt.length <= 64 && Number.isFinite(Date.parse(event.occurredAt))
-      && event.title.length <= 160 && (event.details === undefined || event.details.length <= 1000))
+      && typeof event.occurredAt === "string" && event.occurredAt.length <= 64 && Number.isFinite(Date.parse(event.occurredAt)))
     .slice()
-    .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
-    .slice(0, safeLimit)
+    .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt));
+  const seen = new Set();
+  return valid.filter(event => {
+    if (seen.has(event.id)) return false;
+    seen.add(event.id);
+    return true;
+  }).slice(0, safeLimit)
     .map(event => ({ id: event.id, title: event.title, details: event.details || "", occurredAt: new Date(event.occurredAt).toISOString(), durationMinutes: event.durationMinutes }));
 }
 
@@ -19,6 +24,18 @@ export function getGamePlaySessions(history = [], gameId, limit = 8) {
 export function buildGamingStats(games = [], history = []) {
   const list = Array.isArray(games) ? games.slice(0, 2000) : [];
   const events = Array.isArray(history) ? history.slice(0, 10000) : [];
+  // A repeated play-session ID must never inflate totals, rankings or the weekly chart.
+  const seenSessionIds = new Set();
+  const uniqueEvents = events.filter(event => {
+    if (event?.type !== "play-session" || typeof event.id !== "string" ||
+      !event.id.trim() || event.id.length > 180 || event.id.trim() !== event.id ||
+      !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440 ||
+      typeof event.occurredAt !== "string" || event.occurredAt.length > 64 || !Number.isFinite(Date.parse(event.occurredAt)) ||
+      (event.gameId != null && (typeof event.gameId !== "string" || event.gameId.length > 120 || !event.gameId.trim() || event.gameId.trim() !== event.gameId))) return true;
+    if (seenSessionIds.has(event.id)) return false;
+    seenSessionIds.add(event.id);
+    return true;
+  });
   const stats = { totalGames:list.length, inProgress:0, completed:0, notStarted:0, totalObjectives:0, completedObjectives:0, totalAchievements:0, unlockedAchievements:0, totalGamerscore:0, unlockedGamerscore:0, totalPlaytimeMinutes:0, playSessions:0, sessionMinutes:0, platforms:Object.create(null), activeDays:new Set(), recentEvents:0 };
   for (const game of list) {
     const status = game?.progress || "Nicht begonnen";
@@ -46,7 +63,7 @@ export function buildGamingStats(games = [], history = []) {
   }
   const gameById = new Map(list.filter(game => typeof game?.id === "string" && game.id.length <= 120 && game.id.trim() && game.id.trim() === game.id).map(game => [game.id, game]));
   const playtimeByGame = new Map();
-  for (const event of events) {
+  for (const event of uniqueEvents) {
     if (event?.type !== "play-session" || (event.gameId != null && (typeof event.gameId !== "string" || event.gameId.length > 120 || !event.gameId.trim() || event.gameId.trim() !== event.gameId)) || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440 || (typeof event.occurredAt !== "string" || event.occurredAt.length > 64 || !Number.isFinite(Date.parse(event.occurredAt)))) continue;
     const game = typeof event.gameId === "string" ? gameById.get(event.gameId) : null;
     if (!game) continue;
@@ -76,7 +93,7 @@ export function buildGamingStats(games = [], history = []) {
     return { date: localDateKey(date), label: new Intl.DateTimeFormat("de-DE", { weekday:"short" }).format(date).replace(".", ""), sessions:0, minutes:0 };
   });
   const activityByDate = new Map(weeklyPlayActivity.map(day => [day.date, day]));
-  for (const event of events) {
+  for (const event of uniqueEvents) {
     if (event?.type === "play-session" && (event.gameId == null || (typeof event.gameId === "string" && event.gameId.length <= 120 && event.gameId.trim() && event.gameId.trim() === event.gameId)) && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440) {
       const sessionTime = typeof event.occurredAt === "string" && event.occurredAt.length <= 64 ? Date.parse(event.occurredAt) : NaN;
       if (Number.isFinite(sessionTime)) {
