@@ -20,3 +20,21 @@ export function removeScanMapPin(pins, index) {
   if (!Number.isSafeInteger(index) || index < 0 || index >= visiblePins.length) return visiblePins;
   return visiblePins.filter((_, position) => position !== index);
 }
+
+/** Normalize the complete local map index to the same bounds used by backups. */
+export function normalizeScanMapPinGroups(groups) {
+  if (!groups || typeof groups !== "object" || Array.isArray(groups)) return {};
+  const normalized = Object.create(null);
+  const seen = new Set();
+  let totalPins = 0;
+  for (const [fingerprint, pins] of Object.entries(groups).slice(0, 2000)) {
+    if (typeof fingerprint !== "string" || !fingerprint.trim() || fingerprint.trim() !== fingerprint ||
+      fingerprint.length > 500 || seen.has(fingerprint.toLowerCase()) || !Array.isArray(pins)) continue;
+    if (totalPins + Math.min(pins.length, 500) > 10000) break;
+    seen.add(fingerprint.toLowerCase());
+    const validPins = normalizeScanMapPins(pins);
+    normalized[fingerprint] = validPins;
+    totalPins += Math.min(pins.length, 500);
+  }
+  return normalized;
+}
