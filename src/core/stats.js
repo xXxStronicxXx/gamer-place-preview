@@ -7,7 +7,8 @@ export function getGamePlaySessions(history = [], gameId, limit = 8) {
       && typeof event.id === "string" && typeof event.title === "string"
       && (event.details === undefined || typeof event.details === "string")
       && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440
-      && typeof event.occurredAt === "string" && Number.isFinite(Date.parse(event.occurredAt)))
+      && typeof event.occurredAt === "string" && event.occurredAt.length <= 64 && Number.isFinite(Date.parse(event.occurredAt))
+      && event.title.length <= 160 && (event.details === undefined || event.details.length <= 1000))
     .slice()
     .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
     .slice(0, safeLimit)
@@ -46,7 +47,7 @@ export function buildGamingStats(games = [], history = []) {
   const gameById = new Map(list.filter(game => typeof game?.id === "string" && game.id.trim() && game.id.trim() === game.id).map(game => [game.id, game]));
   const playtimeByGame = new Map();
   for (const event of events) {
-    if (event?.type !== "play-session" || (event.gameId != null && (typeof event.gameId !== "string" || !event.gameId.trim() || event.gameId.trim() !== event.gameId)) || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440 || (typeof event.occurredAt !== "string" || !Number.isFinite(Date.parse(event.occurredAt)))) continue;
+    if (event?.type !== "play-session" || (event.gameId != null && (typeof event.gameId !== "string" || event.gameId.length > 120 || !event.gameId.trim() || event.gameId.trim() !== event.gameId)) || !Number.isSafeInteger(event.durationMinutes) || event.durationMinutes < 1 || event.durationMinutes > 1440 || (typeof event.occurredAt !== "string" || event.occurredAt.length > 64 || !Number.isFinite(Date.parse(event.occurredAt)))) continue;
     const game = typeof event.gameId === "string" ? gameById.get(event.gameId) : null;
     if (!game) continue;
     const current = playtimeByGame.get(game.id) || { id:game.id, name:typeof game.name === "string" && game.name.trim() ? game.name : "Unbekanntes Spiel", sessions:0, minutes:0, lastPlayedAt:null };
@@ -76,8 +77,8 @@ export function buildGamingStats(games = [], history = []) {
   });
   const activityByDate = new Map(weeklyPlayActivity.map(day => [day.date, day]));
   for (const event of events) {
-    if (event?.type === "play-session" && (event.gameId == null || (typeof event.gameId === "string" && event.gameId.trim() && event.gameId.trim() === event.gameId)) && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440) {
-      const sessionTime = typeof event.occurredAt === "string" ? Date.parse(event.occurredAt) : NaN;
+    if (event?.type === "play-session" && (event.gameId == null || (typeof event.gameId === "string" && event.gameId.length <= 120 && event.gameId.trim() && event.gameId.trim() === event.gameId)) && Number.isSafeInteger(event.durationMinutes) && event.durationMinutes >= 1 && event.durationMinutes <= 1440) {
+      const sessionTime = typeof event.occurredAt === "string" && event.occurredAt.length <= 64 ? Date.parse(event.occurredAt) : NaN;
       if (Number.isFinite(sessionTime)) {
         stats.playSessions++;
         stats.sessionMinutes += event.durationMinutes;
@@ -87,7 +88,7 @@ export function buildGamingStats(games = [], history = []) {
         if (day) { day.sessions++; day.minutes += event.durationMinutes; }
       }
     }
-    const time = typeof event?.occurredAt === "string" ? Date.parse(event.occurredAt) : NaN;
+    const time = typeof event?.occurredAt === "string" && event.occurredAt.length <= 64 ? Date.parse(event.occurredAt) : NaN;
     if (!Number.isFinite(time) || time < weekStart || time > now) continue;
     stats.activeDays.add(localDateKey(new Date(time)));
     stats.recentEvents++;
