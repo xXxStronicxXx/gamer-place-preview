@@ -1,4 +1,6 @@
-const cleanText = value => typeof value === "string" ? value.trim() : "";
+const cleanText = (value, limit) => typeof value === "string" ? value.slice(0, limit + 1).trim().slice(0, limit) : "";
+const normalizeNameKey = value => cleanText(value, 160)
+  .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const safeInteger = value => Number.isSafeInteger(value) && value > 0 ? value : null;
 
@@ -9,20 +11,20 @@ const safeInteger = value => Number.isSafeInteger(value) && value > 0 ? value : 
 export function normalizeExternalGame(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) return null;
   const id = safeInteger(record.id);
-  const name = cleanText(record.name).slice(0, 160);
+  const name = cleanText(record.name, 160);
   if (!id || !name) return null;
 
   const platforms = Array.isArray(record.platforms)
     ? [...new Set(record.platforms.slice(0, 100).filter(safeInteger))]
     : [];
   const releaseDate = safeInteger(record.first_release_date);
-  const summary = cleanText(record.summary);
+  const summary = cleanText(record.summary, 1200);
 
   return Object.freeze({
     source: "igdb",
     externalId: id,
     name,
-    summary: summary.slice(0, 1200),
+    summary,
     firstReleaseDate: releaseDate,
     platforms: Object.freeze(platforms),
     // Deliberately do not expose cover, artworks, screenshots or image URLs.
