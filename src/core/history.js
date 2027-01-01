@@ -12,6 +12,7 @@ const ALLOWED_SOURCES = new Set(["manual", "screenshot", "video", "xbox"]);
 const textValue = value => typeof value === "string" ? value : "";
 const safeTimestamp = value => {
   if (typeof value !== "string") return -Infinity;
+  if (value.length > 64) return -Infinity;
   const timestamp = Date.parse(value);
   return Number.isFinite(timestamp) ? timestamp : -Infinity;
 };
@@ -74,7 +75,9 @@ export function filterHistoryEvents(events, filters = {}) {
   const type = textValue(filters.type);
   const gameId = textValue(filters.gameId);
   const source = textValue(filters.source);
-  const query = textValue(filters.query).trim().toLocaleLowerCase();
+  const rawQuery = textValue(filters.query);
+  if (rawQuery.length > 160) return [];
+  const query = rawQuery.trim().toLocaleLowerCase();
   const localDayBoundary = (value, addDays = 0) => {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
     const [year, month, day] = value.split("-").map(Number);
@@ -87,9 +90,12 @@ export function filterHistoryEvents(events, filters = {}) {
   const to = filters.to ? (localDayBoundary(filters.to, 1) ?? Infinity) : Infinity;
   return events.slice(0, MAX_HISTORY_EVENTS).filter(event =>
     event && typeof event === "object" &&
-    typeof event.title === "string" && event.title.trim().length > 0 &&
+    typeof event.title === "string" && event.title.length <= 160 && event.title.trim().length > 0 &&
+    (event.details === undefined || (typeof event.details === "string" && event.details.length <= 1000)) &&
+    (event.gameId === undefined || event.gameId === null || (typeof event.gameId === "string" && event.gameId.length <= 120 && event.gameId.trim() === event.gameId)) &&
+    (typeof event.id === "string" && event.id.length > 0 && event.id.length <= 180) &&
     ALLOWED_TYPES.has(event.type) && ALLOWED_SOURCES.has(event.source) &&
-    typeof event.occurredAt === "string" && Number.isFinite(Date.parse(event.occurredAt)) &&
+    typeof event.occurredAt === "string" && event.occurredAt.length <= 64 && Number.isFinite(Date.parse(event.occurredAt)) &&
     (!type || event.type === type) &&
     (!gameId || event.gameId === gameId) &&
     (!source || event.source === source) &&
