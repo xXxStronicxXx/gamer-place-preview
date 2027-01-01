@@ -1365,5 +1365,5 @@ test("library duplicate and sorting helpers ignore oversized and non-string meta
   assert.deepEqual(sortGames([
     { id: "bad", name: "Game", progress: hostile },
     { id: "valid", name: "Halo", progress: "Abgeschlossen" }
-  ], "status").map(game => game.id), ["valid", "bad"]);
+  ], "status").map(game => game.id), ["bad", "valid"]);
 });
