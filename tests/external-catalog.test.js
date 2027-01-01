@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog, mergeExternalCatalogSuggestions } from "../src/core/external-catalog.js";
+import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog, mergeExternalCatalogSuggestions, storeExternalCatalogCache } from "../src/core/external-catalog.js";
 
 test("normalizes IGDB metadata without exposing image assets", () => {
   const result = normalizeExternalGame({
@@ -159,4 +159,19 @@ test("external catalog bounds raw provider and local names before normalization"
 test("external catalog summary text is bounded before trimming", () => {
   const result = normalizeExternalGame({ id: 33, name: "Game", summary: " ".repeat(1_000_000) });
   assert.equal(result.summary, "");
+});
+
+
+test("external catalog cache is bounded and refreshes recently used entries", () => {
+  const cache = new Map();
+  const games = [{ id: 1, name: "Game One" }];
+  assert.equal(storeExternalCatalogCache(cache, "one", games, 2), true);
+  assert.equal(storeExternalCatalogCache(cache, "two", games, 2), true);
+  assert.equal(storeExternalCatalogCache(cache, "one", games, 2), true);
+  assert.equal(storeExternalCatalogCache(cache, "three", games, 2), true);
+  assert.deepEqual([...cache.keys()], ["one", "three"]);
+  assert.equal(cache.get("one")[0].name, "Game One");
+  assert.equal(storeExternalCatalogCache(cache, "x".repeat(101), games, 2), false);
+  assert.equal(storeExternalCatalogCache(cache, "invalid", "not-an-array", 2), false);
+  assert.equal(cache.size, 2);
 });
