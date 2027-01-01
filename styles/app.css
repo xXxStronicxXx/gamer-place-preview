@@ -1688,7 +1688,7 @@ body{background:radial-gradient(ellipse at 60% -20%,#19352a 0,transparent 36%),#
 
 /* v0.39.15 — live gaming statistics */
 .gaming-stats-panel{margin:28px 0;padding:20px;border:1px solid #293b3d;border-radius:14px;background:linear-gradient(145deg,#10191a,#0b1113)}
-.gaming-stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.gaming-stats-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
 .gaming-stat-card,.gaming-stats-detail{min-width:0;padding:15px;border:1px solid #293b3d;border-radius:10px;background:#111b1c}
 .gaming-stat-card>span{display:block;color:#9eafa5;font-size:9px;font-weight:800;letter-spacing:.12em}
 .gaming-stat-card>strong{display:block;margin:10px 0 4px;color:#f2f7f3;font-size:28px}
