@@ -21,3 +21,14 @@ test("authentication validation rejects oversized email before normalization", (
   assert.equal(validateAuthInput({ email: "a".repeat(255) }).valid, false);
   assert.equal(validateAuthInput({ email: " player@example.com " }).valid, true);
 });
+
+test("resend and sign-out handlers recover from rejected network requests", async () => {
+  const source = await (await import("node:fs/promises")).readFile(new URL("../src/core/auth.js", import.meta.url), "utf8");
+  const resend = source.slice(source.indexOf('resend.addEventListener("click"'), source.indexOf('deleteAccount.addEventListener("click"'));
+  const signOut = source.slice(source.indexOf('signOut.addEventListener("click"'), source.indexOf('document.addEventListener("keydown"'));
+  for (const handler of [resend, signOut]) {
+    assert.match(handler, /catch\s*\(error\)/);
+    assert.match(handler, /finally\s*\{/);
+    assert.match(handler, /disabled\s*=\s*false/);
+  }
+});
