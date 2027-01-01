@@ -1,3 +1,9 @@
+## Gamer Place v0.99.27 – Backup-Text nach UTF-8-Bytes begrenzen
+
+- Die Backup-Textprüfung berücksichtigt jetzt die tatsächliche UTF-8-Byte-Größe statt nur die JavaScript-Zeichenlänge.
+- Die Prüfung bricht bereits beim Überschreiten des Limits ab und erzeugt keine zusätzliche große Byte-Kopie.
+- Regressionstest ergänzt, der mehrbyteige Zeichen über dem Dateigrößenlimit abweist.
+
 ## Gamer Place v0.99.26 – Assistant-Antworten begrenzen
 
 - Antworten des Gaming Assistant werden nur akzeptiert, wenn die Rohantwort maximal 12.000 Zeichen umfasst.
