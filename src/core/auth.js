@@ -115,7 +115,7 @@ export async function askGamingAssistant(input = {}, client = activeAuthClient) 
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const { message, context } = input;
   if (!client) return { error: "unauthorized" };
-  const prompt = typeof message === "string" ? message.trim().slice(0, 500) : "";
+  const prompt = typeof message === "string" && message.length <= 2000 ? message.trim().slice(0, 500) : "";
   if (!prompt) return { error: "invalid_message" };
   try {
     const { data: sessionData, error: sessionError } = await client.auth.getSession();
