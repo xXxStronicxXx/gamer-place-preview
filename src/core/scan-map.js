@@ -96,7 +96,7 @@ export function initScanMap(picker) {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => {
   const picker = document.querySelector("#sync-files");
   initScanMap(picker);
   const camera = document.querySelector("#sync-camera-input");
