@@ -171,6 +171,8 @@ test("external catalog cache is bounded and refreshes recently used entries", ()
   assert.equal(storeExternalCatalogCache(cache, "three", games, 2), true);
   assert.deepEqual([...cache.keys()], ["one", "three"]);
   assert.equal(cache.get("one")[0].name, "Game One");
+  assert.equal(storeExternalCatalogCache(cache, "normalized", [{ externalId: 7, name: "Normalized Game", platforms: [49] }], 2), true);
+  assert.equal(cache.get("normalized")[0].name, "Normalized Game");
   assert.equal(storeExternalCatalogCache(cache, "x".repeat(101), games, 2), false);
   assert.equal(storeExternalCatalogCache(cache, "invalid", "not-an-array", 2), false);
   assert.equal(cache.size, 2);
