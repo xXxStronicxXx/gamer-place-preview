@@ -18,8 +18,15 @@ Stand: 2027-01-01
 - v0.99.21: 376 Tests bestanden, 0 Fehler.
 - v0.99.22: GitHub-Push-Workflow Nr. 1023 (Run-ID `53088556453`) wurde durch einen neueren Push abgebrochen.
 - Der nachfolgende Lauf Nr. 1025 (Run-ID `53088970370`) wurde ebenfalls durch den nächsten Entwicklungsblock abgebrochen.
-- Für v0.99.22/v0.99.23 liegt deshalb noch kein bestätigtes neues Testergebnis vor.
-- Nach Abschluss des aktuellen Workflows die vollständigen Testergebnisse und die App-Dateiprüfung dokumentieren.
+- Der Lauf Nr. 1037 (Run-ID `53089060511`) für v0.99.23 wurde ausgeführt: 378 Tests, davon 374 bestanden und 4 fehlgeschlagen. Die vier Fehler waren ausschließlich veraltete, fest auf v0.99.21 codierte Versionsassertionen in vier Game-Hub-/Bibliotheks-Testdateien; die übrigen 374 Tests einschließlich der neuen Kalender-Regressionstests bestanden.
+- Die vier Versionsassertionen wurden anschließend so umgebaut, dass sie die App-Version dynamisch auslesen und den Service-Worker-Cache dagegen prüfen. Alle vier Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
+- Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
+
+## Zuletzt umgesetzt: v0.99.23 + CI-Korrektur
+
+- Vier ältere Game-Hub-/Bibliotheks-Tests hatten noch die Versionsnummer v0.99.21 fest einprogrammiert. Diese Tests wurden auf dynamischen Abgleich zwischen App-Version und Service-Worker-Cache umgestellt, damit zukünftige Versionssprünge nicht erneut vier veraltete Testfehler auslösen.
+- Betroffene Dateien: `tests/game-hub-hero.test.js`, `tests/game-hub-navigation.test.js`, `tests/game-hub-overview.test.js`, `tests/game-library-overview.test.js`.
+- Der erste CI-Lauf für v0.99.23 meldete 374/378 bestanden; alle vier Fehlschläge waren diese veralteten Versionsassertionen. Die Korrektur ist gespeichert und nachgelesen; der korrigierte CI-Lauf steht noch aus.
 
 ## Zuletzt umgesetzt: v0.99.23
 
