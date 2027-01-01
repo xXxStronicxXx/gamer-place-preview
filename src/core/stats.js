@@ -110,7 +110,11 @@ export function buildGamingStats(games = [], history = []) {
     stats.activeDays.add(localDateKey(new Date(time)));
     stats.recentEvents++;
   }
+  // Count a current streak through today, or through yesterday if today is not over yet.
+  const streakEnd = weeklyPlayActivity[6].sessions > 0 ? 6 : weeklyPlayActivity[5].sessions > 0 ? 5 : -1;
+  let currentStreakDays = 0;
+  for (let index = streakEnd; index >= 0 && weeklyPlayActivity[index].sessions > 0; index -= 1) currentStreakDays += 1;
   const names = { xbox:"Xbox", playstation:"PlayStation", pc:"PC", nintendo:"Nintendo", other:"Andere" };
   const platforms = Object.entries(stats.platforms).map(([id,count]) => ({id,name:names[id] || "Andere",count,percent:stats.totalGames ? Math.round(count/stats.totalGames*100) : 0})).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"de"));
-  return {...stats,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,topPlayedGames,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
+  return {...stats,currentStreakDays,totalPlaytimeHours:Math.floor(stats.totalPlaytimeMinutes/60),sessionHours:Math.floor(stats.sessionMinutes/60),sessionRemainingMinutes:stats.sessionMinutes%60,averageSessionMinutes:stats.playSessions ? Math.round(stats.sessionMinutes/stats.playSessions) : 0,weeklyPlayActivity,topPlayedGames,remainingPlaytimeMinutes:stats.totalPlaytimeMinutes%60,activeDays:stats.activeDays.size,platforms,objectivePercent:stats.totalObjectives ? Math.round(stats.completedObjectives/stats.totalObjectives*100):0,achievementPercent:stats.totalAchievements ? Math.round(stats.unlockedAchievements/stats.totalAchievements*100):0,completionPercent:stats.totalGames ? Math.round(stats.completed/stats.totalGames*100):0};
 }
