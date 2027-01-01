@@ -112,3 +112,29 @@ test("history timestamp updates reject overlong event IDs", () => {
   assert.equal(result.updated, false);
   assert.equal(result.reason, "input");
 });
+
+
+test("history filters reject oversized queries before trimming or scanning", () => {
+  let scanned = false;
+  const events = new Proxy([{ id: "valid", title: "Halo", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00.000Z" }], {
+    get(target, property, receiver) {
+      if (property === "slice") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  assert.deepEqual(filterHistoryEvents(events, { query: "x".repeat(100000) }), []);
+  assert.equal(scanned, false);
+});
+
+test("history filters ignore stored event fields outside supported raw bounds", () => {
+  const valid = { id: "valid", title: "Halo", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00.000Z" };
+  const events = [
+    valid,
+    { ...valid, id: "long-title", title: "T".repeat(161) },
+    { ...valid, id: "long-details", details: "D".repeat(1001) },
+    { ...valid, id: "long-date", occurredAt: "2".repeat(65) },
+    { ...valid, id: "long-game", gameId: "g".repeat(121) },
+    { ...valid, id: "long-id", id: "i".repeat(181) }
+  ];
+  assert.deepEqual(filterHistoryEvents(events).map(event => event.id), ["valid"]);
+});
