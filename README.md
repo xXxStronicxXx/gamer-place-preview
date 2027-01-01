@@ -1,3 +1,10 @@
+## Gamer Place v0.99.15 – Gespeicherten Rang- und XP-Stand normalisieren
+
+- Der lokal gespeicherte Rang wird vor der Anzeige durch dieselbe zentrale Normalisierung geführt wie XP-Vergaben und Prestige-Aktionen.
+- Ungültige XP-/Prestige-Werte, doppelte oder beschädigte Award-Schlüssel werden sicher aufbereitet; die Zahl der geprüften Schlüssel bleibt begrenzt.
+- Die Rohdaten im lokalen Speicher werden dabei nicht überschrieben.
+- Regressionstests decken beschädigte Werte, doppelte Schlüssel und übergroße Award-Listen ab.
+
 ## Gamer Place v0.99.14 – Gaming-History vor Anzeige validieren
 
 - Gespeicherte History-Ereignisse werden vor der Anzeige geprüft; ungültige Datensätze, doppelte IDs und doppelte Dedupe-Schlüssel werden ausgelassen.
