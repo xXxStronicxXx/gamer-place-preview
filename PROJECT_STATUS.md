@@ -133,7 +133,8 @@ Stand: 2027-01-02
 - Supabase read-only geprüft: `gamer-assistant` ist aktiv (Version 1, `verify_jwt=true`); `game-catalog` ist nicht deployed.
 - Der aktive Assistant-Endpunkt ist im Repository bislang nicht als Function-Quelldatei versioniert. Die aktuell deployed Version muss vor Änderungen als Quelle gesichert und mit dem lokalen Client-Vertrag abgeglichen werden.
 - Die deployed Funktion prüft User-JWT und Origin und verwendet serverseitig `OPENAI_API_KEY`; keine privilegierte Service-Role-Key-Verwendung festgestellt.
-- Vor Backend-Ausbau: Kontextvalidierung serverseitig auf strikte Typen prüfen (die deployed Version wandelt numerische Felder mit `Number(...)` um), Output-Zeilenumbruch prüfen und Rate-Limit-Konzept festlegen. Änderungen am aktiven Backend nur nach ausdrücklicher Freigabe.
+- Lokaler Kandidat ergänzt: gestreamte 12-KiB-Request-Begrenzung, strikte sichere Integer-Prüfung statt `Number(...)`-Koercion, Ausschluss von Array-Objekten aus Kontextdaten und echte Zeilenumbrüche beim Zusammenführen der Antwort. Neue Regressionstests decken diese Verträge ab. Die Änderungen sind noch nicht deployed.
+- Vor einem Deployment: OpenAI-Modellname/Verfügbarkeit prüfen, verteiltes Per-User-Rate-Limit festlegen und die Kandidatenänderungen reviewen. Änderungen am aktiven Backend nur nach ausdrücklicher Freigabe.
 
 
 ## Verbindliche Arbeitsweise
