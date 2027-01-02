@@ -1,3 +1,10 @@
+## Gamer Place v0.99.29 – Smart-Sync-OCR absichern
+
+- OCR startet nur mit einem vollständig geladenen, sichtbaren Kartenbild.
+- Wenn während der Erkennung das Kartenbild gewechselt wird, werden veraltete OCR-Ergebnisse verworfen.
+- Erkannter Text wird auf 10.000 Zeichen begrenzt; neue Regressionstests prüfen Textgrenze, Bildquelle und Bildbereitschaft.
+- App-Version und Offline-Cache wurden auf 0.99.29 aktualisiert.
+
 ## Gamer Place v0.99.28 – Assistant-Regressionskorrektur
 
 - History-Testdaten verwenden gültige Zeitstempel und entsprechen damit der strengen Assistant-Kontextvalidierung.
