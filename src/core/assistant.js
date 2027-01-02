@@ -1,4 +1,6 @@
-const textValue = (value, fallback, maxLength) => typeof value === "string" ? value.trim().slice(0, maxLength) : fallback;
+import { isValidHistoryTimestamp } from "./history.js";
+
+const textValue = (value, fallback, maxLength) => typeof value === "string" ? value.slice(0, maxLength).trim() : fallback;
 const boundedInteger = (value, fallback, min, max) => Number.isSafeInteger(value) && value >= min && value <= max ? value : fallback;
 
 /** Builds a bounded, privacy-conscious local assistant context. */
@@ -13,8 +15,11 @@ export function buildAssistantContext(input = {}) {
       platform: textValue(game.platform, "unbekannt", 30),
       progress: textValue(game.progress, "Nicht begonnen", 40)
     })) : [];
-  const history = Array.isArray(input.history) ? input.history
-    .filter(event => event && typeof event === "object" && !Array.isArray(event)).slice(0, 5)
+  const history = Array.isArray(input.history) ? input.history.slice(0, 500)
+    .filter(event => event && typeof event === "object" && !Array.isArray(event) &&
+      isValidHistoryTimestamp(event.occurredAt))
+    .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))
+    .slice(0, 5)
     .map(event => ({
       title: textValue(event.title, "Aktivität", 100),
       occurredAt: textValue(event.occurredAt, "", 40)
@@ -36,7 +41,7 @@ export function buildAssistantContext(input = {}) {
 
 export function getLocalAssistantReply(message, context) {
   const safeContext = buildAssistantContext(context);
-  const query = typeof message === "string" ? message.trim().toLocaleLowerCase("de-DE") : "";
+  const query = typeof message === "string" ? message.slice(0, 1000).trim().toLocaleLowerCase("de-DE") : "";
   if (!query) return "Schreib mir kurz, wobei ich helfen soll.";
   if (/^(hi|hallo|hey|moin)\b/.test(query)) return "Hey " + safeContext.profile.name + "! Was möchtest du in Gamer Place machen?";
   if (/level|rang|prestige|xp/.test(query)) {

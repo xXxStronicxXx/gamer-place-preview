@@ -1,11 +1,12 @@
 const MAX_ITEMS = 30;
+const MAX_INPUT_FILES_TO_INSPECT = 100;
 export const MAX_SCAN_FILE_BYTES = 20 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime"]);
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export function validateScanFile(file) {
   if (!file || typeof file !== "object" || Array.isArray(file) || typeof file.type !== "string" || !ALLOWED_TYPES.has(file.type)) return { valid: false, reason: "type" };
-  if (!Number.isFinite(file.size) || file.size <= 0 || file.size > MAX_SCAN_FILE_BYTES) return { valid: false, reason: "size" };
+  if (!Number.isSafeInteger(file.size) || file.size <= 0 || file.size > MAX_SCAN_FILE_BYTES) return { valid: false, reason: "size" };
   return { valid: true };
 }
 
@@ -14,20 +15,24 @@ export function isSupportedScanImage(file) {
 }
 
 export function createScanBatch(id = `scan-${Date.now()}`) {
-  const safeId = typeof id === "string" && id.trim() ? id.trim().slice(0, 100) : `scan-${Date.now()}`;
+  const safeId = typeof id === "string" && id.length <= 100 && id.trim() ? id.trim() : `scan-${Date.now()}`;
   return { id: safeId, createdAt: new Date().toISOString(), status: "collecting", items: [] };
 }
 
 export function addScanFiles(batch, files) {
-  const current = batch && Array.isArray(batch.items) ? batch : createScanBatch();
+  // Treat previously stored batch contents as untrusted, just like imported backups.
+  const current = batch && Array.isArray(batch.items) ? normalizeScanBatch(batch) : createScanBatch();
   const next = [...current.items];
   const rejected = [];
   const seen = new Set(next.map(item => item.fingerprint));
-  for (const file of Array.from(files || [])) {
-    if (next.length >= MAX_ITEMS) { rejected.push({ name: file?.name || "Datei", reason: "limit" }); continue; }
+  const source = files && typeof files[Symbol.iterator] === "function" ? files : [];
+  let inspected = 0;
+  for (const file of source) {
+    inspected += 1;
+    if (inspected > MAX_INPUT_FILES_TO_INSPECT || next.length >= MAX_ITEMS) { rejected.push({ name: "Weitere Dateien", reason: "limit" }); break; }
     const validation = validateScanFile(file);
     if (!validation.valid) { rejected.push({ name: file?.name || "Datei", reason: validation.reason }); continue; }
-    if (typeof file.name !== "string" || !file.name.trim()) { rejected.push({ name: "Datei", reason: "name" }); continue; }
+    if (typeof file.name !== "string" || file.name.length > 180 || !file.name.trim()) { rejected.push({ name: "Datei", reason: "name" }); continue; }
     const modified = Number.isSafeInteger(file.lastModified) && file.lastModified >= 0 ? file.lastModified : 0;
     const fingerprint = [file.name, file.size, file.type, modified].join(":").toLowerCase();
     if (seen.has(fingerprint)) { rejected.push({ name: file.name, reason: "duplicate" }); continue; }
@@ -40,26 +45,26 @@ export function addScanFiles(batch, files) {
 }
 
 export function setScanDetection(batch, itemId, detection) {
-  if (!batch || !Array.isArray(batch.items) || !batch.items.some(item => item.id === itemId)) return batch;
+  if (!batch || !Array.isArray(batch.items) || batch.items.length > MAX_ITEMS || !batch.items.some(item => item && typeof item === "object" && item.id === itemId)) return batch;
   const allowed = detection && typeof detection === "object" && !Array.isArray(detection) ? detection : {};
   const confidence = allowed.confidence;
-  return { ...batch, items: batch.items.map(item => item.id === itemId ? {
+  return { ...batch, items: batch.items.map(item => item && item.id === itemId ? {
     ...item, status: "review", detected: {
-      gameName: typeof allowed.gameName === "string" ? allowed.gameName.trim().slice(0, 100) : "",
-      summary: typeof allowed.summary === "string" ? allowed.summary.trim().slice(0, 300) : "",
+      gameName: typeof allowed.gameName === "string" ? allowed.gameName.slice(0, 101).trim().slice(0, 100) : "",
+      summary: typeof allowed.summary === "string" ? allowed.summary.slice(0, 301).trim().slice(0, 300) : "",
       confidence: typeof confidence === "number" && Number.isFinite(confidence) ? Math.min(1, Math.max(0, confidence)) : 0
     }
   } : item) };
 }
 
 export function getScanBatchSummary(batch) {
-  const items = Array.isArray(batch?.items) ? batch.items : [];
+  const items = normalizeScanBatch(batch).items;
   return { total: items.length, pending: items.filter(item => item.status === "pending").length, review: items.filter(item => item.status === "review").length, confirmed: items.filter(item => item.status === "confirmed").length };
 }
 
 export function removeScanItem(batch, itemId) {
-  if (!batch || !Array.isArray(batch.items)) return batch;
-  return { ...batch, items: batch.items.filter(item => item.id !== itemId) };
+  if (!batch || !Array.isArray(batch.items) || batch.items.length > MAX_ITEMS) return batch;
+  return { ...batch, items: batch.items.filter(item => !item || typeof item !== "object" || item.id !== itemId) };
 }
 
 export function clearScanBatch(batch) {
@@ -68,19 +73,20 @@ export function clearScanBatch(batch) {
 }
 
 export function normalizeScanBatch(input) {
-  if (!input || typeof input !== "object" || !Array.isArray(input.items)) return createScanBatch();
+  if (!input || typeof input !== "object" || Array.isArray(input) || !Array.isArray(input.items)) return createScanBatch();
   const seenIds = new Set();
   const seenFingerprints = new Set();
   const items = [];
   for (const item of input.items.slice(0, MAX_ITEMS)) {
-    if (!item || typeof item.id !== "string" || !item.id.trim() ||
-      typeof item.name !== "string" || typeof item.fingerprint !== "string" ||
-      !ALLOWED_TYPES.has(item.type) || !Number.isFinite(item.size) ||
+    if (!item || typeof item.id !== "string" || item.id.length > 80 || !item.id.trim() ||
+      typeof item.name !== "string" || item.name.length > 180 || typeof item.fingerprint !== "string" ||
+      item.fingerprint.length > 500 || !item.fingerprint.trim() ||
+      !ALLOWED_TYPES.has(item.type) || !Number.isSafeInteger(item.size) ||
       item.size <= 0 || item.size > MAX_SCAN_FILE_BYTES ||
       !["pending", "review", "confirmed"].includes(item.status)) continue;
     const id = item.id.trim().slice(0, 80);
     const name = item.name.trim().slice(0, 180);
-    const fingerprint = item.fingerprint.trim().slice(0, 500).toLowerCase();
+    const fingerprint = item.fingerprint.trim().toLowerCase();
     if (!id || !name || !fingerprint || seenIds.has(id) || seenFingerprints.has(fingerprint)) continue;
     seenIds.add(id);
     seenFingerprints.add(fingerprint);
@@ -88,15 +94,15 @@ export function normalizeScanBatch(input) {
       id, name, fingerprint,
       type: item.type, size: item.size, status: item.status,
       detected: ["review", "confirmed"].includes(item.status) && item.detected && typeof item.detected === "object" && !Array.isArray(item.detected) ? {
-        gameName: typeof item.detected.gameName === "string" ? item.detected.gameName.trim().slice(0, 100) : "",
-        summary: typeof item.detected.summary === "string" ? item.detected.summary.trim().slice(0, 300) : "",
+        gameName: typeof item.detected.gameName === "string" ? item.detected.gameName.slice(0, 101).trim().slice(0, 100) : "",
+        summary: typeof item.detected.summary === "string" ? item.detected.summary.slice(0, 301).trim().slice(0, 300) : "",
         confidence: typeof item.detected.confidence === "number" && Number.isFinite(item.detected.confidence) ? Math.min(1, Math.max(0, item.detected.confidence)) : 0
       } : null
     });
   }
   return {
-    id: typeof input.id === "string" ? input.id.slice(0, 100) : "scan-restored",
-    createdAt: typeof input.createdAt === "string" && Number.isFinite(Date.parse(input.createdAt)) ? input.createdAt : new Date().toISOString(),
+    id: typeof input.id === "string" && input.id.length <= 100 && input.id.trim() && input.id.trim() === input.id ? input.id : "scan-restored",
+    createdAt: typeof input.createdAt === "string" && input.createdAt.length <= 64 && Number.isFinite(Date.parse(input.createdAt)) ? input.createdAt : new Date().toISOString(),
     status: "collecting", items
   };
 }

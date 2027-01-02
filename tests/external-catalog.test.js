@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog, mergeExternalCatalogSuggestions } from "../src/core/external-catalog.js";
+import { normalizeExternalGame, normalizeExternalGameResults, searchExternalGameCatalog, mergeExternalCatalogSuggestions, storeExternalCatalogCache } from "../src/core/external-catalog.js";
 
 test("normalizes IGDB metadata without exposing image assets", () => {
   const result = normalizeExternalGame({
@@ -115,4 +115,65 @@ test("merges online suggestions without replacing curated matches or duplicating
   assert.deepEqual(merged[0].platforms, ["xbox", "pc"]);
   assert.equal(merged[2].source, "igdb");
   assert.deepEqual(merged[2].platforms, []);
+});
+
+test("external catalog bounds record and platform scanning", () => {
+  const oversizedPlatforms = normalizeExternalGame({ id: 20, name: "Game", platforms: [...Array(100).fill(0), 49] });
+  assert.deepEqual(oversizedPlatforms.platforms, []);
+  const rows = [...Array(500).fill(null), { id: 21, name: "Beyond scan cap" }];
+  assert.deepEqual(normalizeExternalGameResults(rows), []);
+});
+
+test("external catalog rejects oversized raw queries before trimming", async () => {
+  let invoked = false;
+  const result = await searchExternalGameCatalog(" ".repeat(1_000_000), async () => {
+    invoked = true;
+    return { data: { games: [] }, error: null };
+  });
+  assert.equal(result.error, "invalid_query");
+  assert.equal(invoked, false);
+});
+
+test("external catalog merge bounds local suggestion scanning", () => {
+  const local = [...Array(500).fill(null), { name: "Beyond local scan cap", platforms: ["xbox"] }];
+  const merged = mergeExternalCatalogSuggestions(local, [], 20);
+  assert.equal(merged.some(game => game.name === "Beyond local scan cap"), false);
+});
+
+
+test("external catalog bounds raw provider and local names before normalization", () => {
+  const huge = " ".repeat(1_000_000) + "Game";
+  assert.equal(normalizeExternalGame({ id: 30, name: huge }), null);
+  const local = [{ name: "G".repeat(1_000_000), platforms: ["xbox"] }];
+  assert.doesNotThrow(() => mergeExternalCatalogSuggestions(local, [
+    { id: 31, name: "G".repeat(1_000_000) },
+    { id: 32, name: "Safe Game" }
+  ], 5));
+  const merged = mergeExternalCatalogSuggestions(local, [
+    { id: 31, name: "G".repeat(1_000_000) },
+    { id: 32, name: "Safe Game" }
+  ], 5);
+  assert.equal(merged.some(game => game.name === "Safe Game"), true);
+});
+
+test("external catalog summary text is bounded before trimming", () => {
+  const result = normalizeExternalGame({ id: 33, name: "Game", summary: " ".repeat(1_000_000) });
+  assert.equal(result.summary, "");
+});
+
+
+test("external catalog cache is bounded and refreshes recently used entries", () => {
+  const cache = new Map();
+  const games = [{ id: 1, name: "Game One" }];
+  assert.equal(storeExternalCatalogCache(cache, "one", games, 2), true);
+  assert.equal(storeExternalCatalogCache(cache, "two", games, 2), true);
+  assert.equal(storeExternalCatalogCache(cache, "one", games, 2), true);
+  assert.equal(storeExternalCatalogCache(cache, "three", games, 2), true);
+  assert.deepEqual([...cache.keys()], ["one", "three"]);
+  assert.equal(cache.get("one")[0].name, "Game One");
+  assert.equal(storeExternalCatalogCache(cache, "normalized", [{ externalId: 7, name: "Normalized Game", platforms: [49] }], 2), true);
+  assert.equal(cache.get("normalized")[0].name, "Normalized Game");
+  assert.equal(storeExternalCatalogCache(cache, "x".repeat(101), games, 2), false);
+  assert.equal(storeExternalCatalogCache(cache, "invalid", "not-an-array", 2), false);
+  assert.equal(cache.size, 2);
 });

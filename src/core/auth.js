@@ -10,7 +10,7 @@ export function validateAuthInput(input = {}, { requirePassword = false } = {}) 
   const email = input.email;
   const password = typeof input.password === "string" ? input.password : "";
   const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
-  if (typeof email !== "string") return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
+  if (typeof email !== "string" || email.length > 254) return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
   const normalizedEmail = email.trim().toLowerCase();
   const hasPassword = Object.prototype.hasOwnProperty.call(input, "password");
   if (requirePassword && !hasPassword) return { valid: false, message: "Bitte gib dein Passwort ein." };
@@ -24,8 +24,9 @@ export function validateAuthInput(input = {}, { requirePassword = false } = {}) 
 }
 
 export function getAuthErrorMessage(error) {
-  const code = error?.code || error?.message || "";
-  if (error?.code === "auth_validation" && error?.message) return error.message;
+  const safeError = error && typeof error === "object" ? error : {};
+  const code = typeof safeError.code === "string" ? safeError.code : typeof safeError.message === "string" ? safeError.message : "";
+  if (safeError.code === "auth_validation" && typeof safeError.message === "string" && safeError.message) return safeError.message;
   if (/invalid_credentials|invalid login credentials/i.test(code)) return "E-Mail-Adresse oder Passwort ist nicht korrekt.";
   if (/user_already_exists|already registered/i.test(code)) return "Für diese E-Mail-Adresse besteht bereits ein Konto.";
   if (/email_not_confirmed/i.test(code)) return "Bitte bestätige zuerst deine E-Mail-Adresse. Wir können dir die Bestätigung erneut senden.";
@@ -114,7 +115,7 @@ export async function askGamingAssistant(input = {}, client = activeAuthClient) 
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const { message, context } = input;
   if (!client) return { error: "unauthorized" };
-  const prompt = typeof message === "string" ? message.trim().slice(0, 500) : "";
+  const prompt = typeof message === "string" && message.length <= 2000 ? message.trim().slice(0, 500) : "";
   if (!prompt) return { error: "invalid_message" };
   try {
     const { data: sessionData, error: sessionError } = await client.auth.getSession();
@@ -129,9 +130,9 @@ export async function askGamingAssistant(input = {}, client = activeAuthClient) 
       if (status === 503 || status === 404) return { error: "ai_not_configured" };
       return { error: "ai_unavailable" };
     }
-    return typeof data?.answer === "string" && data.answer.trim()
-      ? { answer: data.answer.trim() }
-      : { error: "ai_unavailable" };
+    if (typeof data?.answer !== "string" || data.answer.length > 12000) return { error: "ai_unavailable" };
+    const answer = data.answer.trim().slice(0, 4000);
+    return answer ? { answer } : { error: "ai_unavailable" };
   } catch {
     return { error: "ai_unavailable" };
   }
@@ -286,9 +287,14 @@ export function initAuthUI({ openOnStart = false } = {}) {
   resend.addEventListener("click", async () => {
     if (!client || !email.value.trim()) { showStatus("Gib zuerst deine E-Mail-Adresse ein.", "warning"); return; }
     resend.disabled = true;
-    const { error } = await client.auth.resend({ type: "signup", email: email.value.trim().toLowerCase(), options: { emailRedirectTo: redirectUrl() } });
-    resend.disabled = false;
-    showStatus(error ? getAuthErrorMessage(error) : "Wenn die Adresse noch bestätigt werden muss, wurde eine neue Bestätigungs-E-Mail versendet.", error ? "error" : "success");
+    try {
+      const { error } = await client.auth.resend({ type: "signup", email: email.value.trim().toLowerCase(), options: { emailRedirectTo: redirectUrl() } });
+      showStatus(error ? getAuthErrorMessage(error) : "Wenn die Adresse noch bestätigt werden muss, wurde eine neue Bestätigungs-E-Mail versendet.", error ? "error" : "success");
+    } catch (error) {
+      showStatus(getAuthErrorMessage(error), "error");
+    } finally {
+      resend.disabled = false;
+    }
   });
 
   deleteAccount.addEventListener("click", async () => {
@@ -313,10 +319,15 @@ export function initAuthUI({ openOnStart = false } = {}) {
   signOut.addEventListener("click", async () => {
     if (!client) return;
     signOut.disabled = true;
-    const { error } = await signOutAccount(client);
-    signOut.disabled = false;
-    if (error) showStatus(getAuthErrorMessage(error), "error");
-    else { updateAccountUI(null); showStatus("Du wurdest abgemeldet.", "success"); }
+    try {
+      const { error } = await signOutAccount(client);
+      if (error) showStatus(getAuthErrorMessage(error), "error");
+      else { updateAccountUI(null); showStatus("Du wurdest abgemeldet.", "success"); }
+    } catch (error) {
+      showStatus(getAuthErrorMessage(error), "error");
+    } finally {
+      signOut.disabled = false;
+    }
   });
 
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) close(); });

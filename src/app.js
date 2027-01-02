@@ -1,20 +1,21 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame, validateGameCover } from "./core/validation.js";
-import { validateBackup } from "./core/backup.js";
-import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
-import { buildProfile } from "./core/profile.js";
-import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp } from "./core/history.js";
-import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
+import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "./core/backup.js";
+import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, normalizeStoredGames } from "./core/library.js";
+import { buildProfile, normalizeStoredProfile } from "./core/profile.js";
+import { addHistoryEvent, filterHistoryEvents, updateHistoryEventTimestamp, normalizeStoredHistory } from "./core/history.js";
+import { getRankProgress, awardRankXp, prestigeRank, normalizeStoredRankState } from "./core/ranks.js";
+import { normalizeStoredSettings, normalizeStoredFeedback } from "./core/local-state.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 import { initAuthUI, getAuthenticatedUser, askGamingAssistant, searchAuthenticatedGameCatalog } from "./core/auth.js";
-import { mergeExternalCatalogSuggestions } from "./core/external-catalog.js";
+import { mergeExternalCatalogSuggestions, storeExternalCatalogCache } from "./core/external-catalog.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 import { buildGamingStats, getGamePlaySessions } from "./core/stats.js";
 
 const app = {
-  version: "0.99.10",
+  version: "0.99.30",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -119,7 +120,7 @@ function initNavigation() {
 }
 
 function readProfile() {
-  return readJson(app.profileKey, null);
+  return normalizeStoredProfile(readJson(app.profileKey, null));
 }
 
 function initials(name) {
@@ -223,7 +224,7 @@ const rankKey = "gamer-place-rank-state";
 
 function readRankState() {
   const saved = readJson(rankKey, {});
-  return saved && typeof saved === "object" ? saved : {};
+  return normalizeStoredRankState(saved);
 }
 
 function renderRank() {
@@ -314,14 +315,14 @@ function initRank() {
 }
 function readGames() {
   const games = readJson("gamer-place-demo-games", []);
-  return Array.isArray(games) ? games : [];
+  return normalizeStoredGames(games);
 }
 
 const historyKey = "gamer-place-demo-history";
 
 function readHistory() {
   const events = readJson(historyKey, []);
-  return Array.isArray(events) ? events : [];
+  return normalizeStoredHistory(events);
 }
 
 function recordHistory(input) {
@@ -561,6 +562,8 @@ function renderGamingStats(stats) {
   put("#stats-session-time", stats.sessionHours + " Std. " + stats.sessionRemainingMinutes + " Min.");
   put("#stats-session-average", stats.averageSessionMinutes + " Min. im Schnitt");
   put("#stats-active-days", stats.activeDays + " / 7");
+  put("#stats-current-streak", stats.currentStreakDays + (stats.currentStreakDays === 1 ? " Tag" : " Tage"));
+  put("#stats-longest-streak", "Längste Serie: " + stats.longestStreakDays + (stats.longestStreakDays === 1 ? " Tag" : " Tage"));
   put("#stats-recent-events", stats.recentEvents + " Aktionen in 7 Tagen");
   const topGames = document.querySelector("#stats-top-games");
   if (topGames) {
@@ -1495,7 +1498,7 @@ function initGames() {
           return;
         }
         const remoteGames = Array.isArray(result.games) ? result.games : [];
-        remoteSearchCache.set(cacheKey, remoteGames);
+        storeExternalCatalogCache(remoteSearchCache, cacheKey, remoteGames, 50);
         renderOptions(remoteGames);
         if (hint) {
           if (remoteGames.length) {
@@ -1558,9 +1561,13 @@ function exportLocalBackup() {
 const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins", "gamer-place-rank-state"];
 async function importLocalBackup(file) {
   if (!file) return;
-  if (file.size > 5 * 1024 * 1024) { showAppMessage("Die Backup-Datei ist größer als 5 MB.", "error"); return; }
+  if (!isValidBackupFileSize(file.size)) { showAppMessage(`Die Backup-Datei muss größer als 0 und darf höchstens ${Math.round(MAX_BACKUP_FILE_BYTES / (1024 * 1024))} MB sein.`, "error"); return; }
   let backup;
-  try { backup = JSON.parse(await file.text()); }
+  try {
+    const backupText = await file.text();
+    if (!isValidBackupText(backupText)) { showAppMessage("Die Backup-Datei enthält keine gültige oder zu große Textdatei.", "error"); return; }
+    backup = JSON.parse(backupText);
+  }
   catch { showAppMessage("Die Datei konnte nicht als gültiges JSON gelesen werden.", "error"); return; }
   const validation = validateBackup(backup);
   if (!validation.valid) { showAppMessage(validation.message, "error"); return; }
@@ -1595,7 +1602,7 @@ async function importLocalBackup(file) {
 
 function readFeedback() {
   const reports = readJson("gamer-place-demo-feedback", []);
-  return Array.isArray(reports) ? reports : [];
+  return normalizeStoredFeedback(reports);
 }
 
 function renderSupportTickets() {
@@ -1876,7 +1883,7 @@ const defaultSettings = { theme: "graphite", reducedMotion: false, sounds: false
 
 function readSettings() {
   const saved = readJson(settingsKey, {});
-  return { ...defaultSettings, ...(saved && typeof saved === "object" ? saved : {}) };
+  return normalizeStoredSettings(saved);
 }
 
 function applySettings(settings) {

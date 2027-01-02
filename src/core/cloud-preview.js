@@ -9,7 +9,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
  */
 export function prepareLocalCloudPreview(input = {}, storage, createUuid) {
   input = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  if (!UUID_RE.test(String(input.userId || ""))) {
+  const userId = typeof input.userId === "string" ? input.userId : "";
+  if (!UUID_RE.test(userId)) {
     return { valid: false, errors: ["Eine gültige angemeldete Benutzer-ID fehlt."], warnings: [] };
   }
   const games = Array.isArray(input.games) ? input.games : [];

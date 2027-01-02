@@ -1,3 +1,144 @@
+## Gamer Place v0.99.30 – Präzise Karten-Pins in Smart Sync
+
+- Pin-Koordinaten beziehen sich jetzt auf den tatsächlich sichtbaren Bildbereich statt auf den gesamten Bildrahmen.
+- Letterbox-Ränder bei `object-fit: contain` werden erkannt; dort gesetzte Pins werden abgewiesen.
+- Die Pin-Ebene wird an den sichtbaren Kartenbereich angepasst und nach Bildladung sowie Größenänderung aktualisiert.
+- Temporäre Kartenbild-URLs werden beim Verlassen der Seite freigegeben.
+- Regressionstests decken Letterbox-Ränder, Bildgrenzen und normalisierte Koordinaten ab.
+- App-Version und Offline-Cache wurden auf 0.99.30 aktualisiert.
+
+## Gamer Place v0.99.29 – Smart-Sync-OCR absichern
+
+- OCR startet nur mit einem vollständig geladenen, sichtbaren Kartenbild.
+- Wenn während der Erkennung das Kartenbild gewechselt wird, werden veraltete OCR-Ergebnisse verworfen.
+- Erkannter Text wird auf 10.000 Zeichen begrenzt; neue Regressionstests prüfen Textgrenze, Bildquelle und Bildbereitschaft.
+- App-Version und Offline-Cache wurden auf 0.99.29 aktualisiert.
+
+## Gamer Place v0.99.28 – Assistant-Regressionskorrektur
+
+- History-Testdaten verwenden gültige Zeitstempel und entsprechen damit der strengen Assistant-Kontextvalidierung.
+- Assistant-Antworten werden nach dem Entfernen äußerer Leerzeichen auf maximal 4.000 Zeichen begrenzt; gültiger Inhalt wird nicht durch führende Leerzeichen verkürzt.
+- Regressionstests decken gültige History-Ereignisse und die Antwortbegrenzung ab.
+
+## Gamer Place v0.99.27 – Backup-Text nach UTF-8-Bytes begrenzen
+
+- Die Backup-Textprüfung berücksichtigt jetzt die tatsächliche UTF-8-Byte-Größe statt nur die JavaScript-Zeichenlänge.
+- Die Prüfung bricht bereits beim Überschreiten des Limits ab und erzeugt keine zusätzliche große Byte-Kopie.
+- Regressionstest ergänzt, der mehrbyteige Zeichen über dem Dateigrößenlimit abweist.
+
+## Gamer Place v0.99.26 – Assistant-Antworten begrenzen
+
+- Antworten des Gaming Assistant werden nur akzeptiert, wenn die Rohantwort maximal 12.000 Zeichen umfasst.
+- Angezeigte Antworten werden vor dem Trimmen auf maximal 4.000 Zeichen begrenzt.
+- Regressionstests prüfen die Ablehnung übergroßer Antworten und die Begrenzung akzeptierter Antworttexte.
+
+## Gamer Place v0.99.25 – Begrenzte Assistant-Anfragen
+
+- Rohtexte für Gaming-Assistant-Anfragen werden vor Trim- und Übergabe auf maximal 2.000 Zeichen begrenzt.
+- Akzeptierte Prompts werden weiterhin auf 500 Zeichen begrenzt.
+- Regressionstests prüfen, dass übergroße Anfragen vor dem Session-Aufruf abgewiesen werden und gültige Prompts korrekt begrenzt beim Endpoint ankommen.
+
+## Gamer Place v0.99.24 – Verlässlicher Kontext für den Gaming Assistant
+
+- Der Assistant-Kontext sortiert die letzten Aktivitäten selbst nach Zeitstempel und übermittelt höchstens die fünf neuesten gültigen Einträge.
+- Unmögliche Kalenderdaten werden nicht mehr in den Assistant-Kontext übernommen.
+- Die gemeinsame strenge History-Datumsprüfung wird wiederverwendet; gültige Einträge bleiben unverändert.
+
+## Gamer Place v0.99.23 – Kalenderdaten auch in der Cloud-Vorschau absichern
+
+- Die Cloud-Vorschau verwendet für Gaming-History-Einträge jetzt dieselbe strenge ISO-Kalenderdatenprüfung wie History und Statistiken.
+- Unmögliche Datumswerte wie der 31. Februar werden ausgelassen statt auf einen anderen Tag verschoben.
+- Gültige Schaltjahrestage bleiben erlaubt; numerische Unix-Zeitstempel bleiben kompatibel.
+- Regressionstest deckt ungültige und gültige Schaltjahresdaten ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.23 aktualisiert.
+
+## Gamer Place v0.99.22 – Strenge Kalenderdaten auch in Statistiken
+
+- Gaming-Statistiken und Spielsession-Listen verwenden jetzt dieselbe strenge Kalenderdatenprüfung wie die Gaming-History.
+- Unmögliche Datumswerte wie der 31. Februar werden auch bei direkter Auswertung roher Session-Daten nicht mehr gezählt.
+- Gültige Zeitstempel bleiben unverändert; ein Regressionstest deckt die Statistik- und Session-Auswertung ab.
+
+## Gamer Place v0.99.21 – Strengere Datumsprüfung in der Gaming-History
+
+- Gaming-History-Ereignisse weisen unmögliche ISO-Kalenderdaten jetzt zurück, statt sie stillschweigend auf einen anderen Tag zu verschieben.
+- Dieselbe Prüfung gilt beim Filtern gespeicherter Ereignisse und beim Ändern eines Ereigniszeitpunkts.
+- Gültige Schaltjahrestage bleiben akzeptiert; Regressionstests decken ungültige Monats- und Tageswerte ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.21 aktualisiert.
+
+## Gamer Place v0.99.21 – Längste Gaming-Serie anzeigen
+
+- Zusätzlich zur aktuellen Serie wird jetzt auch die längste zusammenhängende Spielserie aus dem gesamten gültigen Session-Verlauf berechnet.
+- Historische Serien bleiben sichtbar, auch wenn sie nicht mehr aktuell sind.
+- Die Statistik-Karte zeigt aktuelle und längste Serie gemeinsam.
+- Regressionstests prüfen historische Serien mit Unterbrechungen sowie die Anzeige im UI.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.21 aktualisiert.
+
+## Gamer Place v0.99.19 – Gaming-Serien ohne Sieben-Tage-Grenze
+
+- Die aktuelle Spielserie wird jetzt aus allen gültigen Spieltagen berechnet und nicht mehr auf die sieben Tage der Aktivitätsgrafik begrenzt.
+- Wenn heute noch keine Session erfasst wurde, beginnt die Serie rückwirkend bei gestern.
+- Ein spielfreier Tag beendet die Serie zuverlässig; zukünftige Zeitstempel verlängern sie nicht.
+- Regressionstests decken Serien über zwölf Tage, den Rückgriff auf gestern und Unterbrechungen ab.
+- App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.19 aktualisiert.
+
+## Gamer Place v0.99.18 – Gaming-History-Filter strenger validieren
+
+- Der History-Filter akzeptiert Details nur noch als begrenzten Text.
+- IDs und Deduplizierungsschlüssel müssen gültige, nicht aufgepolsterte Textwerte sein.
+- Spielsessions benötigen eine ganzzahlige Dauer von 1 bis 1.440 Minuten; andere Ereignistypen dürfen keine Sitzungsdauer mitbringen.
+- Neue Regressionstests decken beschädigte Filterdaten und gültige Sitzungs-/Notizereignisse ab.
+
+## Gamer Place v0.99.17 – Doppelte Spielsessions zuverlässig herausfiltern
+
+- Wiederholte Spielsession-IDs werden in den Gaming-Statistiken nur einmal gezählt.
+- Sitzungsdauer, meistgespielte Spiele und die 7-Tage-Aktivität bleiben dadurch konsistent.
+- Die Game-Hub-Sitzungsliste entfernt doppelte IDs nach Sortierung und behält jeweils den neuesten gültigen Eintrag.
+- Regressionstests decken doppelte IDs in Gesamtstatistik, Rangliste, Wochenübersicht und Game-Hub-Liste ab.
+
+## Gamer Place v0.99.16 – Lokale Einstellungen und Feedback absichern
+
+- Gespeicherte Einstellungen werden auf bekannte Themes und echte Boolean-Werte begrenzt; beschädigte Werte fallen auf sichere Standardwerte zurück.
+- Feedback-Einträge werden vor Anzeige und Sortierung auf gültige IDs, Titel, Beschreibungen und Zeitstempel geprüft.
+- Doppelte IDs und übergroße Feedback-Sammlungen werden begrenzt; nur die jüngsten maximal 1.000 Einträge werden geprüft.
+- Die Normalisierung überschreibt gespeicherte Rohdaten nicht und ist mit Regressionstests abgesichert.
+- Backup-Import akzeptiert jetzt sowohl das aktuelle Feedback-Format der App als auch ältere `message`-Einträge; beide Formate werden streng auf Typen und Feldlängen geprüft.
+
+## Gamer Place v0.99.15 – Gespeicherten Rang- und XP-Stand normalisieren
+
+- Der lokal gespeicherte Rang wird vor der Anzeige durch dieselbe zentrale Normalisierung geführt wie XP-Vergaben und Prestige-Aktionen.
+- Ungültige XP-/Prestige-Werte, doppelte oder beschädigte Award-Schlüssel werden sicher aufbereitet; die Zahl der geprüften Schlüssel bleibt begrenzt.
+- Die Rohdaten im lokalen Speicher werden dabei nicht überschrieben.
+- Regressionstests decken beschädigte Werte, doppelte Schlüssel und übergroße Award-Listen ab.
+
+## Gamer Place v0.99.14 – Gaming-History vor Anzeige validieren
+
+- Gespeicherte History-Ereignisse werden vor der Anzeige geprüft; ungültige Datensätze, doppelte IDs und doppelte Dedupe-Schlüssel werden ausgelassen.
+- Ereignistyp, Quelle, Zeitstempel, Titel und optionale Details werden mit den bestehenden History-Regeln validiert.
+- Die Normalisierung erfolgt nur im Speicher; der ursprüngliche Backup-Inhalt wird nicht überschrieben.
+- Neue Regressionstests decken beschädigte und übergroße History-Daten ab.
+
+## Gamer Place v0.99.13 – Validierung gespeicherter Spiele
+
+- Die lokale Spielebibliothek wird jetzt vor dem Rendern normalisiert: ungültige Datensätze, doppelte IDs und überlange Felder werden sicher ausgefiltert.
+- Status, Notizen sowie Ziele und Erfolge erhalten begrenzte, kompatible Standardwerte; gültige zusätzliche Spieldaten bleiben erhalten.
+- Die Normalisierung verändert oder löscht den gespeicherten Roh-Backup-Inhalt nicht und ist mit Regressionstests abgesichert.
+
+## Gamer Place v0.99.12 – Katalog-, Bibliotheks- und Profilstabilität
+
+- Die Online-Spielesuche verwendet jetzt einen begrenzten LRU-Zwischenspeicher mit maximal 50 Suchanfragen pro Sitzung.
+- Externe Spielnamen und Beschreibungen werden vor der Normalisierung begrenzt; doppelte Katalogeinträge werden mit begrenzten Vergleichsschlüsseln erkannt.
+- Bibliothekssuche lehnt überlange Suchanfragen ab, bevor sie gespeicherte Spiele kopiert oder durchsucht.
+- Spielziele, Erfolge und Bibliotheksmutationen brechen bei übergroßen Sammlungen frühzeitig ab; Sortierung und Duplikatprüfung vergleichen nur begrenzte Textwerte.
+- Gespeicherte Spielerprofile werden vor der Darstellung validiert und normalisiert; beschädigte Profile führen nicht mehr zu fehlerhaften UI-Zugriffen.
+- Regressionstests decken Cache-Limits, überlange Eingaben, übergroße Sammlungen und beschädigte Profilwerte ab.
+
+## Gamer Place v0.99.11 – Backup-Importgrenze
+
+- Der Backup-Import akzeptiert jetzt Dateien bis 60 MiB statt der bisherigen 5 MiB. Damit können größere lokale Exporte mit mehreren Datenbereichen wiederhergestellt werden.
+- Dateigröße wird vor dem Lesen als positive sichere Ganzzahl geprüft; der gelesene Text wird vor JSON.parse zusätzlich auf Typ und Größe begrenzt.
+- Regressionstests decken ungültige, zu große und gültige Grenzwerte ab.
+- App-Version und Offline-Cache wurden auf 0.99.11 angehoben.
+
 ## Gamer Place v0.99.10 – Assistant-, Auth- und Smart-Sync-Validierung
 
 - Der echte Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht automatisch in Text umgewandelt.
@@ -6,6 +147,9 @@
 - Smart Sync übernimmt Erkennungsnamen und Zusammenfassungen nur als echte Textwerte und Confidence nur als echte Zahl.
 - Wiederhergestellte Erkennungsdaten werden ohne implizite Typumwandlung bereinigt; fehlerhafte Dateiobjekte und Dateinamen werden abgewiesen.
 - Regressionstests decken Datenminimierung, Eingabevalidierung und manipulierte Scan-Metadaten ab.
+- Cloud-Sync-Vorschauen akzeptieren lokale Spiel-IDs und Cloud-UUIDs nur als sichere Textwerte; implizite Objekt-Konvertierung und geerbte Mapping-Einträge werden abgewiesen.
+- Cloud-UUID-Duplikate werden unabhängig von Groß-/Kleinschreibung erkannt; Backup-Prüfung und Vorschau verwenden dieselben strengen Regeln.
+- Neue Regressionstests prüfen manipulierte IDs, geerbte Zuordnungen, doppelte UUIDs und ungültige Backup-Mappings.
 - App-Version, sichtbare Versionsanzeige und Offline-Cache wurden auf 0.99.10 angehoben.
 
 - Der Assistant-Endpunkt akzeptiert nur Textnachrichten; fremde Objekte werden nicht mehr automatisch in Text umgewandelt.

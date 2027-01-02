@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile, validateGameCover } from "../src/core/validation.js";
-import { validateBackup } from "../src/core/backup.js";
+import { validateBackup, isValidBackupFileSize, isValidBackupText, MAX_BACKUP_FILE_BYTES } from "../src/core/backup.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
+import { MAX_GAMES, MAX_OBJECTIVES_PER_GAME, MAX_ACHIEVEMENTS_PER_GAME, normalizeStoredGames, addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
+import { normalizeStoredHistory } from "../src/core/history.js";
 import { buildGamingStats, getGamePlaySessions } from "../src/core/stats.js";
 
 
@@ -330,7 +331,7 @@ test("gaming history filters by type, game, source and text", () => {
 });
 
 
-import { createRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
+import { createRankState, normalizeStoredRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
 
 
 test("rank helpers safely normalize null, arrays and primitive input", () => {
@@ -404,6 +405,25 @@ test("rank progression marks the final level and final prestige correctly", () =
   assert.equal(finalPrestige.canPrestige, false);
   assert.equal(finalPrestige.isPrestigeComplete, true);
   assert.equal(prestigeRank(finalPrestige).reason, "prestige-limit");
+});
+
+test("stored rank normalization safely filters malformed XP state and bounds award keys", () => {
+  assert.deepEqual(normalizeStoredRankState(null), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [] });
+  assert.deepEqual(normalizeStoredRankState([]), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [] });
+  const normalized = normalizeStoredRankState({
+    xp: -1,
+    totalXp: 12,
+    prestige: 99,
+    awardedKeys: ["achievement:one", "achievement:one", "  ", "x".repeat(181), 7]
+  });
+  assert.deepEqual(normalized, { xp: 0, totalXp: 12, prestige: 0, awardedKeys: ["achievement:one"] });
+  const large = normalizeStoredRankState({
+    xp: 1200, totalXp: 2200, prestige: 2,
+    awardedKeys: Array.from({ length: 10001 }, (_, index) => "event:" + index)
+  });
+  assert.equal(large.awardedKeys.length, 2000);
+  assert.equal(large.awardedKeys[0], "event:8001");
+  assert.equal(large.awardedKeys.at(-1), "event:10000");
 });
 
 import { GAME_CATALOG, searchCatalog, findCatalogGame } from "../src/core/catalog.js";
@@ -1260,4 +1280,342 @@ test("storage adapter preserves valid keys and string values", () => {
   assert.equal(writeJson("gamer-place-rank-state", { xp: 100 }), true);
   assert.deepEqual(readJson("gamer-place-rank-state"), { xp: 100 });
   assert.equal(values.size, 2);
+});
+
+
+test("profile validation rejects non-string optional avatar values instead of treating them as empty", () => {
+  for (const avatarData of [false, 0, 1, {}, [], ["data:image/png;base64,AAECAw=="]]) {
+    assert.equal(validateProfile({ name: "Player", avatarData }).valid, false);
+  }
+  for (const avatarData of [undefined, null, ""]) {
+    assert.equal(validateProfile({ name: "Player", avatarData }).valid, true);
+  }
+});
+
+
+test("storage adapter rejects oversized stored values before JSON parsing or text use", async () => {
+  const { MAX_STORAGE_VALUE_LENGTH } = await import("../src/core/storage.js");
+  const oversized = "x".repeat(MAX_STORAGE_VALUE_LENGTH + 1);
+  installStorage({ hugeJson: oversized, hugeText: oversized, normal: JSON.stringify({ ok: true }) });
+  assert.equal(readJson("hugeJson", "fallback"), "fallback");
+  assert.equal(readText("hugeText", "fallback"), "fallback");
+  assert.deepEqual(readJson("normal"), { ok: true });
+});
+
+test("storage adapter refuses oversized writes without touching local storage", async () => {
+  const { MAX_STORAGE_VALUE_LENGTH } = await import("../src/core/storage.js");
+  const values = installStorage();
+  const oversized = "x".repeat(MAX_STORAGE_VALUE_LENGTH + 1);
+  assert.equal(writeText("hugeText", oversized), false);
+  assert.equal(writeJson("hugeJson", { value: oversized }), false);
+  assert.equal(values.has("hugeText"), false);
+  assert.equal(values.has("hugeJson"), false);
+  assert.equal(writeText("boundary", "x".repeat(MAX_STORAGE_VALUE_LENGTH)), true);
+});
+
+
+test("backup file size validation accepts positive files up to the supported limit", () => {
+  assert.equal(isValidBackupFileSize(1), true);
+  assert.equal(isValidBackupFileSize(MAX_BACKUP_FILE_BYTES), true);
+  assert.equal(isValidBackupFileSize(MAX_BACKUP_FILE_BYTES + 1), false);
+  assert.equal(isValidBackupFileSize(0), false);
+  assert.equal(isValidBackupFileSize(-1), false);
+  assert.equal(isValidBackupFileSize(1.5), false);
+  assert.equal(isValidBackupFileSize(Number.MAX_SAFE_INTEGER + 1), false);
+  assert.equal(isValidBackupText("{}"), true);
+  assert.equal(isValidBackupText(""), false);
+  assert.equal(isValidBackupText({}), false);
+  assert.equal(isValidBackupText("x".repeat(MAX_BACKUP_FILE_BYTES + 1)), false);
+  assert.equal(isValidBackupText("€".repeat(Math.floor(MAX_BACKUP_FILE_BYTES / 3) + 1)), false);
+});
+
+
+test("library search rejects oversized raw queries before scanning saved games", () => {
+  let scanned = false;
+  const games = new Proxy([{ name: "Halo", platform: "xbox" }], {
+    get(target, property, receiver) {
+      if (property === "slice" || property === "filter") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  assert.deepEqual(searchGames(games, "x".repeat(161)), []);
+  assert.equal(scanned, false);
+});
+
+test("library mutators stop before scanning oversized objective and achievement arrays", () => {
+  let scanned = false;
+  const objectives = new Proxy(Array.from({ length: MAX_OBJECTIVES_PER_GAME + 1 }, () => ({ text: "existing" })), {
+    get(target, property, receiver) {
+      if (property === "some" || property === "map") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  const achievements = new Proxy(Array.from({ length: MAX_ACHIEVEMENTS_PER_GAME + 1 }, () => ({ name: "existing" })), {
+    get(target, property, receiver) {
+      if (property === "some" || property === "map" || property === "filter") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  const games = new Proxy(Array.from({ length: MAX_GAMES + 1 }, () => ({ id: "existing" })), {
+    get(target, property, receiver) {
+      if (property === "map" || property === "filter") scanned = true;
+      return Reflect.get(target, property, receiver);
+    }
+  });
+  assert.equal(addObjective(objectives, "New goal").reason, "limit");
+  assert.equal(addAchievement(achievements, "New achievement").reason, "limit");
+  assert.equal(toggleObjective(objectives, "id", true), objectives);
+  assert.equal(toggleAchievement(achievements, "id", true), achievements);
+  assert.equal(removeAchievementById(achievements, "id"), achievements);
+  assert.equal(removeGameById(games, "id"), games);
+  assert.equal(updateGameById(games, "id", { name: "changed" }), games);
+  assert.equal(scanned, false);
+});
+
+
+test("library duplicate and sorting helpers ignore oversized and non-string metadata", () => {
+  const hostile = { toString() { throw new Error("must not coerce"); } };
+  assert.equal(isDuplicateGame([{ name: "Halo", platform: "xbox" }], {
+    name: "Halo", platform: "x".repeat(100000)
+  }), false);
+  assert.doesNotThrow(() => sortGames([
+    { id: "bad", name: "Game", progress: hostile },
+    { id: "long", name: "N".repeat(100000), progress: "In Arbeit" },
+    { id: "valid", name: "Halo", progress: "Abgeschlossen" }
+  ], "status"));
+  assert.deepEqual(sortGames([
+    { id: "bad", name: "Game", progress: hostile },
+    { id: "valid", name: "Halo", progress: "Abgeschlossen" }
+  ], "status").map(game => game.id), ["bad", "valid"]);
+});
+
+
+test("stored game normalization filters malformed records and keeps valid legacy data", () => {
+  const games = normalizeStoredGames([
+    null,
+    [],
+    { id: "missing-name", platform: "xbox" },
+    { id: "bad-platform", name: "Game", platform: "cloud" },
+    { id: "bad-name", name: "x".repeat(101), platform: "xbox" },
+    { id: "valid-1", name: "  Halo  ", platform: "xbox", addedAt: "2026-12-30T10:00:00Z", customField: "kept" },
+    { id: "valid-1", name: "Duplicate ID", platform: "pc" },
+    { id: "valid-2", name: "Forza", platform: "pc", progress: "unknown", notes: "x".repeat(2001) }
+  ]);
+  assert.equal(games.length, 2);
+  assert.deepEqual(games[0], {
+    id: "valid-1", name: "Halo", platform: "xbox", addedAt: "2026-12-30T10:00:00Z",
+    customField: "kept", progress: "Nicht begonnen", notes: "", objectives: [], achievements: []
+  });
+  assert.equal(games[1].progress, "Nicht begonnen");
+  assert.equal(games[1].notes, "");
+});
+
+test("stored game normalization bounds nested objective and achievement collections", () => {
+  const games = normalizeStoredGames([{
+    id: "game-1", name: "Game", platform: "pc",
+    objectives: [
+      { id: "goal-1", text: "Valid", done: 1 },
+      { id: "bad-goal", text: "x".repeat(121) },
+      null
+    ],
+    achievements: [
+      { id: "achievement-1", name: "Valid", gamerscore: 9999, unlocked: 1 },
+      { id: "bad-achievement", name: "x".repeat(121) }
+    ]
+  }]);
+  assert.equal(games[0].objectives.length, 1);
+  assert.equal(games[0].objectives[0].done, false);
+  assert.equal(games[0].achievements.length, 1);
+  assert.equal(games[0].achievements[0].gamerscore, 0);
+  assert.equal(games[0].achievements[0].unlocked, false);
+});
+
+test("stored game normalization safely rejects non-arrays and caps the library", () => {
+  assert.deepEqual(normalizeStoredGames(null), []);
+  assert.deepEqual(normalizeStoredGames({}), []);
+  const many = Array.from({ length: MAX_GAMES + 1 }, (_, index) => ({
+    id: "game-" + index, name: "Game " + index, platform: "pc"
+  }));
+  assert.equal(normalizeStoredGames(many).length, MAX_GAMES);
+});
+
+
+test("stored history normalization rejects malformed and duplicate events safely", () => {
+  const events = normalizeStoredHistory([
+    null,
+    [],
+    { id: "missing-type", title: "No type", occurredAt: "2026-12-30T10:00:00Z", source: "manual" },
+    { id: "bad-date", title: "Bad date", type: "note", source: "manual", occurredAt: "x".repeat(65) },
+    { id: "valid-1", title: "  Found item  ", type: "collectible-found", source: "manual", occurredAt: "2026-12-30T10:00:00Z", dedupeKey: "collectible-1" },
+    { id: "valid-1", title: "Duplicate ID", type: "note", source: "manual", occurredAt: "2026-12-30T11:00:00Z" },
+    { id: "valid-2", title: "Duplicate key", type: "note", source: "manual", occurredAt: "2026-12-30T12:00:00Z", dedupeKey: "collectible-1" },
+    { id: "valid-3", title: "Later note", type: "note", source: "manual", occurredAt: "2026-12-31T10:00:00Z" }
+  ]);
+  assert.deepEqual(events.map(event => event.id), ["valid-3", "valid-1"]);
+  assert.equal(events[1].title, "Found item");
+  assert.equal(events[1].dedupeKey, "collectible-1");
+});
+
+test("stored history normalization safely handles invalid and oversized collections", () => {
+  assert.deepEqual(normalizeStoredHistory(null), []);
+  assert.deepEqual(normalizeStoredHistory({}), []);
+  const events = Array.from({ length: 10002 }, (_, index) => ({
+    id: "event-" + index, title: "Event " + index, type: "note",
+    source: "manual", occurredAt: "2026-12-31T10:00:00Z"
+  }));
+  assert.equal(normalizeStoredHistory(events).length, 10000);
+});
+
+
+test("gaming statistics ignore duplicate play-session IDs in totals, rankings and weekly activity", () => {
+  const games = [{ id: "g1", name: "Halo" }];
+  const history = [
+    { id: "session-1", type: "play-session", gameId: "g1", durationMinutes: 45, occurredAt: new Date().toISOString() },
+    { id: "session-1", type: "play-session", gameId: "g1", durationMinutes: 90, occurredAt: new Date().toISOString() },
+    { id: "session-2", type: "play-session", gameId: "g1", durationMinutes: 30, occurredAt: new Date().toISOString() }
+  ];
+  const stats = buildGamingStats(games, history);
+  assert.equal(stats.playSessions, 2);
+  assert.equal(stats.sessionMinutes, 75);
+  assert.equal(stats.topPlayedGames[0].sessions, 2);
+  assert.equal(stats.topPlayedGames[0].minutes, 75);
+  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.sessions, 0), 2);
+  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.minutes, 0), 75);
+});
+
+test("per-game session history sorts newest first and removes duplicate IDs", () => {
+  const history = [
+    { id: "same", type: "play-session", gameId: "g1", title: "Older duplicate", occurredAt: "2026-12-30T10:00:00.000Z", durationMinutes: 20 },
+    { id: "new", type: "play-session", gameId: "g1", title: "Newest", occurredAt: "2026-12-31T10:00:00.000Z", durationMinutes: 30 },
+    { id: "same", type: "play-session", gameId: "g1", title: "Newer duplicate", occurredAt: "2026-12-31T09:00:00.000Z", durationMinutes: 40 }
+  ];
+  assert.deepEqual(getGamePlaySessions(history, "g1").map(event => event.id), ["new", "same"]);
+  assert.equal(getGamePlaySessions(history, "g1")[1].title, "Newer duplicate");
+});
+
+
+test("history filters reject malformed details, padded identifiers and invalid session durations", () => {
+  const valid = { id: "session-1", title: "Session", type: "play-session", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", durationMinutes: 45 };
+  const invalid = [
+    { ...valid, id: " session-2" },
+    { ...valid, details: "D".repeat(1001) },
+    { ...valid, dedupeKey: " padded " },
+    { ...valid, durationMinutes: 0 },
+    { ...valid, durationMinutes: 1441 },
+    { ...valid, durationMinutes: "45" },
+    { ...valid, type: "note", durationMinutes: 45 }
+  ];
+  for (const event of invalid) {
+    assert.equal(filterHistoryEvents([event]).length, 0);
+  }
+  assert.equal(filterHistoryEvents([valid]).length, 1);
+});
+
+test("history filters accept valid optional details and valid non-session events", () => {
+  const events = [
+    { id: "note-1", title: "Note", type: "note", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", details: "Safe details" },
+    { id: "session-1", title: "Session", type: "play-session", source: "manual", occurredAt: "2026-12-31T12:00:00.000Z", durationMinutes: 60 }
+  ];
+  assert.deepEqual(filterHistoryEvents(events).map(event => event.id), ["note-1", "session-1"]);
+});
+
+
+test("gaming statistics calculate the active play-session streak through today or yesterday", () => {
+  const today = new Date(Date.now() - 1000);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const twoDaysAgo = new Date(today);
+  twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+  const stats = buildGamingStats([], [
+    { type: "play-session", durationMinutes: 45, occurredAt: today.toISOString() },
+    { type: "play-session", durationMinutes: 30, occurredAt: yesterday.toISOString() },
+    { type: "play-session", durationMinutes: 20, occurredAt: twoDaysAgo.toISOString() }
+  ]);
+  assert.equal(stats.currentStreakDays, 3);
+});
+
+test("gaming statistics reset the active streak after a day without a session", () => {
+  const today = new Date(Date.now() - 1000);
+  const threeDaysAgo = new Date(today);
+  threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+  const stats = buildGamingStats([], [
+    { type: "play-session", durationMinutes: 45, occurredAt: today.toISOString() },
+    { type: "play-session", durationMinutes: 30, occurredAt: threeDaysAgo.toISOString() }
+  ]);
+  assert.equal(stats.currentStreakDays, 1);
+});
+
+
+test("gaming statistics count streaks beyond the seven-day activity chart", () => {
+  const sessions = [];
+  const today = new Date(Date.now() - 1000);
+  for (let offset = 0; offset < 12; offset++) {
+    const day = new Date(today);
+    day.setDate(day.getDate() - offset);
+    sessions.push({
+      id: "streak-" + offset,
+      type: "play-session",
+      durationMinutes: 25,
+      occurredAt: day.toISOString()
+    });
+  }
+  const stats = buildGamingStats([], sessions);
+  assert.equal(stats.currentStreakDays, 12);
+  assert.equal(stats.weeklyPlayActivity.reduce((sum, day) => sum + day.sessions, 0), 7);
+});
+
+test("gaming streak falls back to yesterday and stops at the first missing day", () => {
+  const yesterday = new Date(Date.now() - 1000);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const twoDaysAgo = new Date(yesterday);
+  twoDaysAgo.setDate(twoDaysAgo.getDate() - 1);
+  const fourDaysAgo = new Date(yesterday);
+  fourDaysAgo.setDate(fourDaysAgo.getDate() - 3);
+  const stats = buildGamingStats([], [
+    { id: "yesterday", type: "play-session", durationMinutes: 20, occurredAt: yesterday.toISOString() },
+    { id: "two-days", type: "play-session", durationMinutes: 20, occurredAt: twoDaysAgo.toISOString() },
+    { id: "gap", type: "play-session", durationMinutes: 20, occurredAt: fourDaysAgo.toISOString() }
+  ]);
+  assert.equal(stats.currentStreakDays, 2);
+});
+
+
+test("gaming statistics preserve the longest historical play streak", () => {
+  const sessions = [];
+  const today = new Date(Date.now() - 1000);
+  for (const offset of [0, 1, 4, 5, 6, 7]) {
+    const day = new Date(today);
+    day.setDate(day.getDate() - offset);
+    sessions.push({
+      id: "longest-" + offset,
+      type: "play-session",
+      durationMinutes: 30,
+      occurredAt: day.toISOString()
+    });
+  }
+  const stats = buildGamingStats([], sessions);
+  assert.equal(stats.currentStreakDays, 2);
+  assert.equal(stats.longestStreakDays, 4);
+});
+
+
+test("gaming history rejects impossible ISO calendar dates without shifting them", () => {
+  for (const occurredAt of [
+    "2026-02-29T12:00:00.000Z",
+    "2026-02-31T12:00:00.000Z",
+    "2026-04-31T12:00:00.000Z",
+    "2026-13-01T12:00:00.000Z"
+  ]) {
+    assert.equal(createHistoryEvent({ title: "Bad date", type: "note", occurredAt }).valid, false, occurredAt);
+    assert.equal(filterHistoryEvents([{
+      id: "bad-date", title: "Bad date", type: "note", source: "manual", occurredAt
+    }]).length, 0, occurredAt);
+    assert.equal(updateHistoryEventTimestamp([{
+      id: "event-1", title: "Existing", type: "note", source: "manual",
+      occurredAt: "2026-01-01T12:00:00.000Z"
+    }], "event-1", occurredAt).updated, false, occurredAt);
+  }
+  assert.equal(createHistoryEvent({
+    title: "Leap day", type: "note", occurredAt: "2028-02-29T12:00:00.000Z"
+  }).valid, true);
 });
