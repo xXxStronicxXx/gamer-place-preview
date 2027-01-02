@@ -10,8 +10,17 @@ Stand: 2027-01-02
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.28
-- Letzter bestätigter HEAD: `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.29 (CI für diesen Block läuft nach dem Push)
+- Vorheriger bestätigter Code-HEAD: `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`
+
+## Aktueller Arbeitsblock: v0.99.29 – Smart-Sync-OCR
+
+- OCR wird nur gestartet, wenn ein sichtbares und vollständig geladenes Kartenbild vorliegt.
+- Ein Bildwechsel während der Erkennung verwirft das Ergebnis, damit keine Beschriftungen der vorherigen Karte übernommen werden.
+- OCR-Ausgabe wird nach dem Trimmen auf 10.000 Zeichen begrenzt.
+- Vier Regressionstests ergänzen die bestehende Importprüfung: Textbegrenzung, aktuelle Bildquelle, fehlendes/unsichtbares/nicht geladenes Bild.
+- `src/app.js`, sichtbare Versionsanzeige, Service-Worker-Cache und README auf v0.99.29 aktualisiert.
+- CI für diesen neuen Block steht noch aus; die zuletzt bestätigten 381/381 Tests beziehen sich weiterhin auf Code-HEAD `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`.
 
 ## Letzter bestätigter Qualitätsstand
 
