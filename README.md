@@ -1,3 +1,9 @@
+## Gamer Place v0.99.28 – Assistant-Regressionskorrektur
+
+- History-Testdaten verwenden gültige Zeitstempel und entsprechen damit der strengen Assistant-Kontextvalidierung.
+- Assistant-Antworten werden nach dem Entfernen äußerer Leerzeichen auf maximal 4.000 Zeichen begrenzt; gültiger Inhalt wird nicht durch führende Leerzeichen verkürzt.
+- Regressionstests decken gültige History-Ereignisse und die Antwortbegrenzung ab.
+
 ## Gamer Place v0.99.27 – Backup-Text nach UTF-8-Bytes begrenzen
 
 - Die Backup-Textprüfung berücksichtigt jetzt die tatsächliche UTF-8-Byte-Größe statt nur die JavaScript-Zeichenlänge.
