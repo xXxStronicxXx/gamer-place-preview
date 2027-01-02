@@ -119,7 +119,7 @@ test("scan-map image layout accounts for object-fit contain letterboxing", () =>
 test("scan-map pointer coordinates reject letterbox space and normalize the image area", () => {
   const image = { complete: true, naturalWidth: 1000, naturalHeight: 500, getBoundingClientRect: () => ({ left: 10, top: 20, width: 400, height: 400 }) };
   assert.equal(getScanMapImagePoint(image, 210, 70), null);
-  assert.equal(getScanMapImagePoint(image, 210, 320), null);
+  assert.equal(getScanMapImagePoint(image, 210, 321), null);
   assert.deepEqual(getScanMapImagePoint(image, 10, 120), { x: 0, y: 0 });
   assert.deepEqual(getScanMapImagePoint(image, 210, 220), { x: 0.5, y: 0.5 });
   assert.deepEqual(getScanMapImagePoint(image, 410, 320), { x: 1, y: 1 });
