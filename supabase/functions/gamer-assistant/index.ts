@@ -22,6 +22,39 @@ const APP_ORIGIN = "https://xxxstronicxxx.github.io";
 const asText = (value: unknown, max: number, fallback = "") =>
   typeof value === "string" ? value.trim().slice(0, max) : fallback;
 
+const boundedInteger = (value: unknown, fallback: number, min: number, max: number) =>
+  Number.isSafeInteger(value) && (value as number) >= min && (value as number) <= max
+    ? value as number
+    : fallback;
+
+async function readBoundedBody(request: Request, maxBytes: number): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 Deno.serve(async (request: Request) => {
   const appOrigin = APP_ORIGIN;
   const requestOrigin = request.headers.get("Origin") || "";
@@ -52,15 +85,13 @@ Deno.serve(async (request: Request) => {
   const { data: { user }, error: authError } = await authClient.auth.getUser(token);
   if (authError || !user) return json({ error: "unauthorized" }, 401, appOrigin);
 
-  let rawBody: string;
+  let rawBody: string | null;
   try {
-    rawBody = await request.text();
+    rawBody = await readBoundedBody(request, 12000);
   } catch {
     return json({ error: "invalid_request" }, 400, appOrigin);
   }
-  if (new TextEncoder().encode(rawBody).byteLength > 12000) {
-    return json({ error: "request_too_large" }, 413, appOrigin);
-  }
+  if (rawBody === null) return json({ error: "request_too_large" }, 413, appOrigin);
 
   let body: Record<string, unknown>;
   try {
@@ -73,22 +104,34 @@ Deno.serve(async (request: Request) => {
   const message = asText(body.message, 500);
   if (!message) return json({ error: "message_required" }, 400, appOrigin);
 
-  const raw = body.context && typeof body.context === "object" ? body.context as Record<string, unknown> : {};
-  const rawGames = Array.isArray(raw.games) ? raw.games.slice(0, 25) : [];
-  const rawHistory = Array.isArray(raw.history) ? raw.history.slice(0, 5) : [];
+  const raw = body.context && typeof body.context === "object" && !Array.isArray(body.context)
+    ? body.context as Record<string, unknown>
+    : {};
+  const rawGames = Array.isArray(raw.games)
+    ? raw.games.slice(0, 25).filter(item => item && typeof item === "object" && !Array.isArray(item))
+    : [];
+  const rawHistory = Array.isArray(raw.history)
+    ? raw.history.slice(0, 5).filter(item => item && typeof item === "object" && !Array.isArray(item))
+    : [];
   const context = {
     profile: {
-      name: asText((raw.profile as Record<string, unknown> | null)?.name, 40, "Spieler")
+      name: asText(
+        raw.profile && typeof raw.profile === "object" && !Array.isArray(raw.profile)
+          ? (raw.profile as Record<string, unknown>).name
+          : undefined,
+        40,
+        "Spieler"
+      )
     },
     rank: (() => {
       const rank = raw.rank && typeof raw.rank === "object" ? raw.rank as Record<string, unknown> : {};
       return {
-        level: Number.isFinite(Number(rank.level)) ? Number(rank.level) : 1,
+        level: boundedInteger(rank.level, 1, 1, 70),
         title: asText(rank.title, 60, "Rekrut"),
-        prestige: Number.isFinite(Number(rank.prestige)) ? Number(rank.prestige) : 0,
-        totalXp: Number.isFinite(Number(rank.totalXp)) ? Number(rank.totalXp) : 0,
-        progress: Number.isFinite(Number(rank.progress)) ? Number(rank.progress) : 0,
-        xpToNextLevel: Number.isFinite(Number(rank.xpToNextLevel)) ? Number(rank.xpToNextLevel) : 0
+        prestige: boundedInteger(rank.prestige, 0, 0, 10),
+        totalXp: boundedInteger(rank.totalXp, 0, 0, Number.MAX_SAFE_INTEGER),
+        progress: boundedInteger(rank.progress, 0, 0, 100),
+        xpToNextLevel: boundedInteger(rank.xpToNextLevel, 0, 0, 1000000)
       };
     })(),
     games: rawGames.map((item) => {
