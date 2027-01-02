@@ -1,3 +1,12 @@
+## Gamer Place v0.99.30 – Präzise Karten-Pins in Smart Sync
+
+- Pin-Koordinaten beziehen sich jetzt auf den tatsächlich sichtbaren Bildbereich statt auf den gesamten Bildrahmen.
+- Letterbox-Ränder bei `object-fit: contain` werden erkannt; dort gesetzte Pins werden abgewiesen.
+- Die Pin-Ebene wird an den sichtbaren Kartenbereich angepasst und nach Bildladung sowie Größenänderung aktualisiert.
+- Temporäre Kartenbild-URLs werden beim Verlassen der Seite freigegeben.
+- Regressionstests decken Letterbox-Ränder, Bildgrenzen und normalisierte Koordinaten ab.
+- App-Version und Offline-Cache wurden auf 0.99.30 aktualisiert.
+
 ## Gamer Place v0.99.29 – Smart-Sync-OCR absichern
 
 - OCR startet nur mit einem vollständig geladenen, sichtbaren Kartenbild.
