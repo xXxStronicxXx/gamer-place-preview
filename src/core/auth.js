@@ -130,9 +130,9 @@ export async function askGamingAssistant(input = {}, client = activeAuthClient) 
       if (status === 503 || status === 404) return { error: "ai_not_configured" };
       return { error: "ai_unavailable" };
     }
-    return typeof data?.answer === "string" && data.answer.length <= 12000 && data.answer.slice(0, 4000).trim()
-      ? { answer: data.answer.slice(0, 4000).trim() }
-      : { error: "ai_unavailable" };
+    if (typeof data?.answer !== "string" || data.answer.length > 12000) return { error: "ai_unavailable" };
+    const answer = data.answer.trim().slice(0, 4000);
+    return answer ? { answer } : { error: "ai_unavailable" };
   } catch {
     return { error: "ai_unavailable" };
   }
