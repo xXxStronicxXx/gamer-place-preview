@@ -186,7 +186,7 @@ Deno.serve(async (request: Request) => {
         Array.isArray(item.content) ? item.content : [])
         .filter((item: { type?: string; text?: string }) => item.type === "output_text" && typeof item.text === "string")
         .map((item: { text?: string }) => item.text || "")
-        .join("\\n").trim()
+        .join("\n").trim()
     : "";
   if (!answer) return json({ error: "empty_ai_response" }, 502, appOrigin);
   return json({ answer }, 200, appOrigin);
