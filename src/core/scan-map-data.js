@@ -45,3 +45,28 @@ export function normalizeScanMapPinGroups(groups) {
   }
   return normalized;
 }
+
+/** Return the visible image content box for an object-fit:contain image. */
+export function getScanMapImageLayout(image) {
+  if (!image || image.complete === false ||
+    !Number.isFinite(image.naturalWidth) || image.naturalWidth <= 0 ||
+    !Number.isFinite(image.naturalHeight) || image.naturalHeight <= 0) return null;
+  const bounds = image.getBoundingClientRect?.();
+  if (!bounds || !Number.isFinite(bounds.width) || !Number.isFinite(bounds.height) ||
+    bounds.width <= 0 || bounds.height <= 0) return null;
+  const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+  const width = image.naturalWidth * scale;
+  const height = image.naturalHeight * scale;
+  return { left: (bounds.width - width) / 2, top: (bounds.height - height) / 2, width, height };
+}
+
+/** Convert a viewport pointer to normalized coordinates on the actual image, rejecting letterbox space. */
+export function getScanMapImagePoint(image, clientX, clientY) {
+  const layout = getScanMapImageLayout(image);
+  if (!layout || !Number.isFinite(clientX) || !Number.isFinite(clientY)) return null;
+  const bounds = image.getBoundingClientRect();
+  const x = clientX - bounds.left - layout.left;
+  const y = clientY - bounds.top - layout.top;
+  if (x < 0 || y < 0 || x > layout.width || y > layout.height) return null;
+  return { x: x / layout.width, y: y / layout.height };
+}
