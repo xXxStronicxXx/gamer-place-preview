@@ -22,7 +22,7 @@ test("assistant answers rank, game and history questions from supplied context",
     profile: { name: "Arno" },
     games: [{ name: "Halo Infinite", platform: "xbox", progress: "In Arbeit" }],
     rank: { level: 12, title: "Veteran", prestige: 1, totalXp: 11100, xpToNextLevel: 500 },
-    history: [{ title: "Spiel hinzugefügt" }]
+    history: [{ title: "Spiel hinzugefügt", occurredAt: "2026-12-31T12:00:00.000Z" }]
   });
   assert.match(getLocalAssistantReply("Wie ist mein Rang?", context), /Level 12/);
   assert.match(getLocalAssistantReply("Zeig meine Spiele", context), /Halo Infinite/);
@@ -45,7 +45,7 @@ test("assistant safely handles malformed context and limits exposed data", () =>
   const context = buildAssistantContext({
     profile: { name: { toString() { throw new Error("unsafe coercion"); } } },
     games: [null, [], { name: { toString() { throw new Error("unsafe coercion"); } }, platform: "xbox" }],
-    history: [null, [], { title: "Valid" }],
+    history: [null, [], { title: "Valid", occurredAt: "2026-12-31T12:00:00.000Z" }],
     rank: { level: "70", totalXp: -1, progress: 120, prestige: 99 }
   });
   assert.equal(context.profile.name, "Spieler");
