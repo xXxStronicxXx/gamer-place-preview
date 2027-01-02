@@ -1,5 +1,5 @@
 import { isSupportedScanImage } from "./smart-sync.js";
-import { normalizeScanMapPinGroups, normalizeScanMapPins, removeScanMapPin } from "./scan-map-data.js";
+import { getScanMapImageLayout, getScanMapImagePoint, normalizeScanMapPinGroups, normalizeScanMapPins, removeScanMapPin } from "./scan-map-data.js";
 import { readJson, writeJson } from "./storage.js";
 
 const PINS_KEY = "gamer-place-scan-map-pins";
@@ -34,6 +34,20 @@ export function initScanMap(picker) {
   window.addEventListener("focus", refreshGameOptions);
 
   function renderPins() {
+    const layout = getScanMapImageLayout(image);
+    const imageBounds = image.getBoundingClientRect();
+    const stageBounds = stage.getBoundingClientRect();
+    if (layout && stageBounds.width && stageBounds.height) {
+      markerLayer.style.left = (imageBounds.left - stageBounds.left - stage.clientLeft + layout.left) + "px";
+      markerLayer.style.top = (imageBounds.top - stageBounds.top - stage.clientTop + layout.top) + "px";
+      markerLayer.style.width = layout.width + "px";
+      markerLayer.style.height = layout.height + "px";
+    } else {
+      markerLayer.style.left = "0px";
+      markerLayer.style.top = "0px";
+      markerLayer.style.width = "0px";
+      markerLayer.style.height = "0px";
+    }
     const allPins = readScanMapPins();
     const pins = normalizeScanMapPins(allPins[activeFingerprint]);
     markerLayer.replaceChildren();
@@ -75,12 +89,15 @@ export function initScanMap(picker) {
     renderPins();
   });
 
+  image.addEventListener("load", renderPins);
+  window.addEventListener("resize", renderPins);
+  window.addEventListener("pagehide", () => { if (objectUrl) URL.revokeObjectURL(objectUrl); }, { once: true });
+
   stage.addEventListener("click", event => {
     if (!activeFingerprint) return;
-    const bounds = image.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    const point = getScanMapImagePoint(image, event.clientX, event.clientY);
+    if (!point) return;
+    const { x, y } = point;
     const suggestedLabel = ocrLabel?.value.trim() || "";
     const label = window.prompt("Wie heißt dieser Fundort oder Sammelpunkt?", suggestedLabel);
     if (!label || !label.trim()) return;
