@@ -11,9 +11,11 @@ Stand: 2027-01-02
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
 - Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.28
-- Letzter bestätigter HEAD: `2f78eba496a990cb62f74f9ca99bbe17806bfa66`
+- Letzter bestätigter HEAD: `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`
 
 ## Letzter bestätigter Qualitätsstand
+
+- CI-Lauf 1114 (Run-ID `53283012028`) für exakten HEAD `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`: **381 Tests bestanden, 0 fehlgeschlagen**; App-Dateiprüfung erfolgreich. Darin enthalten sind fünf neue Regressionstests für den lokalen Gamer-Assistant-Function-Kandidaten. Deploy-Job übersprungen; keine Supabase-Änderung und kein Deployment.
 
 - CI-Lauf 1099 (Run-ID `53282835434`) für exakten HEAD `2f78eba496a990cb62f74f9ca99bbe17806bfa66`: **376 Tests bestanden, 0 fehlgeschlagen**; App-Dateiprüfung einschließlich JavaScript-Syntax und Manifest-JSON erfolgreich. Deploy-Job übersprungen; es wurde nichts veröffentlicht.
 - Der vorherige CI-Lauf 1097 hatte fünf Versionsabgleichstests fehlschlagen lassen, weil `src/app.js` noch `0.99.27` meldete, während der Service Worker bereits `0.99.28` nutzte. Die App-Version wurde korrigiert und der nachfolgende Lauf 1099 bestätigte alle Tests.
@@ -28,6 +30,10 @@ Stand: 2027-01-02
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
 
 ## Zuletzt umgesetzt: v0.99.28 – Assistant-Regressionskorrektur
+
+- Lokale Function-Kandidatenprüfung ergänzt: gestreamte Request-Grenze, JWT-/Origin-Vertrag, strikte numerische Rangwerte, serverseitiger API-Key und echte Antwort-Zeilenumbrüche werden automatisiert geprüft.
+- CI-Lauf 1114 bestätigte 381/381 Tests und App-Dateiprüfung; Deploy übersprungen.
+
 
 - Nachträgliche Versionsprüfung: `src/app.js`, sichtbare Version und Service-Worker-Cache stimmen jetzt auf `0.99.28` überein.
 - CI-Lauf 1099 bestätigte 376/376 Tests sowie die App-Dateiprüfung; kein Deployment.
