@@ -10,8 +10,8 @@ Stand: 2027-01-02
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.30 (CI für diesen Block steht noch aus)
-- Vorheriger bestätigter Code-HEAD: `c9f96f3eb1ee1376600e3fa4dbcafc70a7c04f8f`
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.30
+- Letzter bestätigter Code-HEAD: `e55e7523f8ad7cb4bf3baf9d0e7c37639151692c`
 
 ## Aktueller Arbeitsblock: v0.99.30 – Präzise Smart-Sync-Karten-Pins
 
@@ -21,7 +21,9 @@ Stand: 2027-01-02
 - Temporäre Object-URLs werden beim Verlassen der Seite freigegeben.
 - Neue Regressionstests decken Letterbox-Ränder, Bildgrenzen und normalisierte Eck-/Mittelpunktkoordinaten ab.
 - App-Version, sichtbare Anzeige, Offline-Cache und README auf v0.99.30 aktualisiert.
-- CI für diesen Block steht noch aus.
+- Der erste PR-CI-Lauf deckte eine zu strenge Testannahme an der unteren Bildkante auf; die Testkoordinate wurde außerhalb des Bildbereichs gesetzt. Der Code ließ den gültigen Randpunkt korrekt zu. Die Testkoordinate wurde korrigiert.
+- PR-CI für exakten Code-HEAD `e55e7523f8ad7cb4bf3baf9d0e7c37639151692c`: Run `53283901786` erfolgreich – **386 Tests bestanden, 0 fehlgeschlagen**; App-Dateiprüfung erfolgreich, Deploy übersprungen.
+- Push-CI für denselben HEAD war zum Zeitpunkt dieser Statuspflege noch ausstehend.
 
 ## Zuvor umgesetzt: v0.99.29 – Smart-Sync-OCR
 
