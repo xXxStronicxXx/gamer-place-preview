@@ -1,6 +1,6 @@
 # Gamer Place – Projektstand
 
-Stand: 2027-01-01
+Stand: 2027-01-02
 
 ## Aktueller Git-Stand
 
@@ -10,10 +10,12 @@ Stand: 2027-01-01
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.27
-- Letzter bearbeiteter Commit: `954e09680402fda4564935d18671f60b4ea69fe2`
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.28
+- Letzter bestätigter Ausgangs-HEAD vor diesem Block: `9b43312117b1a4f50c2a173c32c8001f935f8309`
 
 ## Letzter bestätigter Qualitätsstand
+
+- CI-Lauf 1091 (Run-ID `53094559516`) für v0.99.27: 376 Tests, 373 bestanden und 3 fehlgeschlagen. Zwei Assistant-Tests verwendeten History-Ereignisse ohne gültigen Zeitstempel; ein Antworttest deckte ab, dass führende Leerzeichen die 4.000-Zeichen-Grenze unnötig verkürzten. Diese drei Ursachen wurden im v0.99.28-Block korrigiert; der neue CI-Lauf steht noch aus.
 
 - v0.99.21: 376 Tests bestanden, 0 Fehler.
 - v0.99.22: GitHub-Push-Workflow Nr. 1023 (Run-ID `53088556453`) wurde durch einen neueren Push abgebrochen.
@@ -21,6 +23,13 @@ Stand: 2027-01-01
 - Der Lauf Nr. 1037 (Run-ID `53089060511`) für v0.99.23 wurde ausgeführt: 378 Tests, davon 374 bestanden und 4 fehlgeschlagen. Die vier Fehler waren ausschließlich veraltete, fest auf v0.99.21 codierte Versionsassertionen in vier Game-Hub-/Bibliotheks-Testdateien; die übrigen 374 Tests einschließlich der neuen Kalender-Regressionstests bestanden.
 - Die vier Versionsassertionen wurden anschließend so umgebaut, dass sie die App-Version dynamisch auslesen und den Service-Worker-Cache dagegen prüfen. Alle vier Dateien wurden nach dem Schreiben erneut von GitHub gelesen und verifiziert.
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
+
+## Zuletzt umgesetzt: v0.99.28 – Assistant-Regressionskorrektur
+
+- Assistant-Testfixtures enthalten gültige Zeitstempel und entsprechen der strengen History-Prüfung.
+- Assistant-Antworten werden nach trimmen auf 4.000 Zeichen begrenzt; gültiger Antwortinhalt wird vollständig ausgeschöpft.
+- Sichtbare App-Version und Service-Worker-Cache auf v0.99.28 angehoben.
+- CI-Lauf für diesen Stand noch ausstehend.
 
 ## Zuletzt umgesetzt: v0.99.27 – UTF-8-Backup-Größenprüfung
 
@@ -83,7 +92,7 @@ Stand: 2027-01-01
 
 ### Direkt als Nächstes
 
-1. GitHub-Actions-Lauf für den aktuellen v0.99.27-Stand abrufen und das Ergebnis festhalten.
+1. CI-Lauf für v0.99.28 abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
 2. Falls der Lauf fehlschlägt, Ursache aus den Job-Logs ermitteln und nur auf dem Arbeitszweig korrigieren.
 3. Den offenen Draft-PR #1 und seine umfangreichen Änderungen weiter prüfen. `main` bleibt unangetastet.
 
