@@ -10,8 +10,8 @@ Stand: 2027-01-02
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.29 (CI für diesen Block läuft nach dem Push)
-- Vorheriger bestätigter Code-HEAD: `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.29
+- Letzter bestätigter Code-HEAD: `c9f96f3eb1ee1376600e3fa4dbcafc70a7c04f8f`
 
 ## Aktueller Arbeitsblock: v0.99.29 – Smart-Sync-OCR
 
@@ -20,7 +20,7 @@ Stand: 2027-01-02
 - OCR-Ausgabe wird nach dem Trimmen auf 10.000 Zeichen begrenzt.
 - Vier Regressionstests ergänzen die bestehende Importprüfung: Textbegrenzung, aktuelle Bildquelle, fehlendes/unsichtbares/nicht geladenes Bild.
 - `src/app.js`, sichtbare Versionsanzeige, Service-Worker-Cache und README auf v0.99.29 aktualisiert.
-- CI für diesen neuen Block steht noch aus; die zuletzt bestätigten 381/381 Tests beziehen sich weiterhin auf Code-HEAD `4ea3966c5fd8440f6f28c6cc58ea43d1ed9a321d`.
+- CI-Lauf 1126 (Run-ID `53283499758`) und PR-Lauf 1127 (Run-ID `53283506066`) für Code-HEAD `c9f96f3eb1ee1376600e3fa4dbcafc70a7c04f8f`: jeweils **384 Tests bestanden, 0 fehlgeschlagen**; App-Dateiprüfung erfolgreich, Deploy-Job übersprungen. Die anschließende Statuspflege ist eine reine Dokumentationsänderung.
 
 ## Letzter bestätigter Qualitätsstand
 
