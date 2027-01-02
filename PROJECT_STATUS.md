@@ -11,9 +11,12 @@ Stand: 2027-01-02
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
 - Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.28
-- Letzter bestätigter Ausgangs-HEAD vor diesem Block: `9b43312117b1a4f50c2a173c32c8001f935f8309`
+- Letzter bestätigter HEAD: `2f78eba496a990cb62f74f9ca99bbe17806bfa66`
 
 ## Letzter bestätigter Qualitätsstand
+
+- CI-Lauf 1099 (Run-ID `53282835434`) für exakten HEAD `2f78eba496a990cb62f74f9ca99bbe17806bfa66`: **376 Tests bestanden, 0 fehlgeschlagen**; App-Dateiprüfung einschließlich JavaScript-Syntax und Manifest-JSON erfolgreich. Deploy-Job übersprungen; es wurde nichts veröffentlicht.
+- Der vorherige CI-Lauf 1097 hatte fünf Versionsabgleichstests fehlschlagen lassen, weil `src/app.js` noch `0.99.27` meldete, während der Service Worker bereits `0.99.28` nutzte. Die App-Version wurde korrigiert und der nachfolgende Lauf 1099 bestätigte alle Tests.
 
 - CI-Lauf 1091 (Run-ID `53094559516`) für v0.99.27: 376 Tests, 373 bestanden und 3 fehlgeschlagen. Zwei Assistant-Tests verwendeten History-Ereignisse ohne gültigen Zeitstempel; ein Antworttest deckte ab, dass führende Leerzeichen die 4.000-Zeichen-Grenze unnötig verkürzten. Diese drei Ursachen wurden im v0.99.28-Block korrigiert; der neue CI-Lauf steht noch aus.
 
@@ -25,6 +28,10 @@ Stand: 2027-01-02
 - Für den korrigierten Stand liegt noch kein neuer Workflow-Lauf vor. Nächster Schritt: aktuellen Push-Lauf abrufen und vollständige Testergebnisse sowie App-Dateiprüfung dokumentieren.
 
 ## Zuletzt umgesetzt: v0.99.28 – Assistant-Regressionskorrektur
+
+- Nachträgliche Versionsprüfung: `src/app.js`, sichtbare Version und Service-Worker-Cache stimmen jetzt auf `0.99.28` überein.
+- CI-Lauf 1099 bestätigte 376/376 Tests sowie die App-Dateiprüfung; kein Deployment.
+
 
 - Assistant-Testfixtures enthalten gültige Zeitstempel und entsprechen der strengen History-Prüfung.
 - Assistant-Antworten werden nach trimmen auf 4.000 Zeichen begrenzt; gültiger Antwortinhalt wird vollständig ausgeschöpft.
@@ -88,6 +95,14 @@ Stand: 2027-01-02
 - README-Changelog ergänzt.
 - Alle geänderten Dateien wurden nach dem Schreiben erneut von GitHub gelesen und inhaltlich verifiziert.
 
+## Supabase read-only Prüfung – 2027-01-02
+
+- Projektstatus: `ACTIVE_HEALTHY`, Region `eu-west-1`.
+- Sechs Tabellen in `public` gefunden; alle sechs haben RLS aktiviert. Die sechs vorhandenen Policies beschränken den Zugriff auf `auth.uid()` des jeweiligen Benutzers; Ledger-Tabellen sind nur lesbar.
+- Security-Hinweis: Supabase meldet `auth_leaked_password_protection` als Warnung, weil der Schutz gegen kompromittierte Passwörter deaktiviert ist. Nicht geändert; muss in Auth-Einstellungen bewusst aktiviert werden.
+- Sieben Indizes werden derzeit als ungenutzt gemeldet. Keine Indizes entfernt, da geringe Nutzung/Projektalter nicht automatisch bedeutet, dass sie entbehrlich sind.
+- Keine Datenbank-, Auth-, Secret-, Function- oder Deployment-Änderung vorgenommen.
+
 ## Bekannte offene Arbeiten
 
 ### Direkt als Nächstes
@@ -115,8 +130,11 @@ Stand: 2027-01-02
 ### Gaming Assistant
 
 - Der lokale Vorschau-Assistent kann Bibliothek, Rang und jüngste Aktivitäten zusammenfassen.
-- Freie KI-Antworten benötigen die geschützte Backend-Verbindung; der Client enthält bereits einen Aufruf an `gamer-assistant`.
-- Vor Ausbau den tatsächlichen Deployment- und Sicherheitsstatus des Backends prüfen; keine Annahmen über aktive Konfiguration oder Modellanbieter treffen.
+- Supabase read-only geprüft: `gamer-assistant` ist aktiv (Version 1, `verify_jwt=true`); `game-catalog` ist nicht deployed.
+- Der aktive Assistant-Endpunkt ist im Repository bislang nicht als Function-Quelldatei versioniert. Die aktuell deployed Version muss vor Änderungen als Quelle gesichert und mit dem lokalen Client-Vertrag abgeglichen werden.
+- Die deployed Funktion prüft User-JWT und Origin und verwendet serverseitig `OPENAI_API_KEY`; keine privilegierte Service-Role-Key-Verwendung festgestellt.
+- Vor Backend-Ausbau: Kontextvalidierung serverseitig auf strikte Typen prüfen (die deployed Version wandelt numerische Felder mit `Number(...)` um), Output-Zeilenumbruch prüfen und Rate-Limit-Konzept festlegen. Änderungen am aktiven Backend nur nach ausdrücklicher Freigabe.
+
 
 ## Verbindliche Arbeitsweise
 
