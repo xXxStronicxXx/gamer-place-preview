@@ -10,10 +10,20 @@ Stand: 2027-01-02
 - PR-Status: offen, Draft
 - `main`: nicht verändert
 - Merge und Deployment: nicht ausgeführt und weiterhin nicht freigegeben
-- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.29
-- Letzter bestätigter Code-HEAD: `c9f96f3eb1ee1376600e3fa4dbcafc70a7c04f8f`
+- Aktueller Entwicklungsstand auf dem Arbeitszweig: v0.99.30 (CI für diesen Block steht noch aus)
+- Vorheriger bestätigter Code-HEAD: `c9f96f3eb1ee1376600e3fa4dbcafc70a7c04f8f`
 
-## Aktueller Arbeitsblock: v0.99.29 – Smart-Sync-OCR
+## Aktueller Arbeitsblock: v0.99.30 – Präzise Smart-Sync-Karten-Pins
+
+- Neue Geometrie-Helfer berechnen den sichtbaren Bildbereich bei `object-fit: contain` aus den intrinsischen Bildmaßen.
+- Pin-Klicks in Letterbox-Rändern werden ignoriert; gültige Koordinaten werden relativ zum tatsächlichen Bildinhalt normalisiert.
+- Marker-Ebene passt sich nach dem Laden des Bildes und bei Fenstergrößenänderungen an den sichtbaren Kartenbereich an.
+- Temporäre Object-URLs werden beim Verlassen der Seite freigegeben.
+- Neue Regressionstests decken Letterbox-Ränder, Bildgrenzen und normalisierte Eck-/Mittelpunktkoordinaten ab.
+- App-Version, sichtbare Anzeige, Offline-Cache und README auf v0.99.30 aktualisiert.
+- CI für diesen Block steht noch aus.
+
+## Zuvor umgesetzt: v0.99.29 – Smart-Sync-OCR
 
 - OCR wird nur gestartet, wenn ein sichtbares und vollständig geladenes Kartenbild vorliegt.
 - Ein Bildwechsel während der Erkennung verwirft das Ergebnis, damit keine Beschriftungen der vorherigen Karte übernommen werden.
