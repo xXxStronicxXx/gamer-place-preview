@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidScanMapPin, normalizeScanMapPinGroups, normalizeScanMapPins, removeScanMapPin } from "../src/core/scan-map-data.js";
+import { getScanMapImageLayout, getScanMapImagePoint, isValidScanMapPin, normalizeScanMapPinGroups, normalizeScanMapPins, removeScanMapPin } from "../src/core/scan-map-data.js";
 import { readScanMapPins } from "../src/core/scan-map.js";
 
 test("scan-map pin validation accepts bounded coordinates and optional metadata", () => {
@@ -106,4 +106,22 @@ test("scan-map pin validation rejects oversized raw labels and timestamps", () =
 test("scan-map normalization rejects oversized fingerprint keys before trimming", () => {
   const groups = { ["f".repeat(100000)]: [{ x: 0.5, y: 0.5, label: "Secret" }] };
   assert.deepEqual({ ...normalizeScanMapPinGroups(groups) }, {});
+});
+
+ 
+test("scan-map image layout accounts for object-fit contain letterboxing", () => {
+  const image = { complete: true, naturalWidth: 1000, naturalHeight: 500, getBoundingClientRect: () => ({ left: 10, top: 20, width: 400, height: 400 }) };
+  assert.deepEqual(getScanMapImageLayout(image), { left: 0, top: 100, width: 400, height: 200 });
+  assert.equal(getScanMapImageLayout({ ...image, complete: false }), null);
+  assert.equal(getScanMapImageLayout({ ...image, naturalWidth: 0 }), null);
+});
+
+test("scan-map pointer coordinates reject letterbox space and normalize the image area", () => {
+  const image = { complete: true, naturalWidth: 1000, naturalHeight: 500, getBoundingClientRect: () => ({ left: 10, top: 20, width: 400, height: 400 }) };
+  assert.equal(getScanMapImagePoint(image, 210, 70), null);
+  assert.equal(getScanMapImagePoint(image, 210, 320), null);
+  assert.deepEqual(getScanMapImagePoint(image, 10, 120), { x: 0, y: 0 });
+  assert.deepEqual(getScanMapImagePoint(image, 210, 220), { x: 0.5, y: 0.5 });
+  assert.deepEqual(getScanMapImagePoint(image, 410, 320), { x: 1, y: 1 });
+  assert.equal(getScanMapImagePoint(image, 411, 320), null);
 });
